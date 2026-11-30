@@ -150,16 +150,6 @@
     "status": "active"
   },
   {
-    "id": 44,
-    "leagueId": 1,
-    "name": "DC",
-    "coach": "Alex Matsikoudis",
-    "teamshort": "DC",
-    "nickname": "D-Trains",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
     "id": 41,
     "leagueId": 1,
     "name": "Amalfi",
@@ -336,6 +326,16 @@
     "coach": "Anthony Carter",
     "teamshort": "DC",
     "nickname": "Capital",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 44,
+    "leagueId": 1,
+    "name": "DC",
+    "coach": "Alex Matsikoudis",
+    "teamshort": "DC",
+    "nickname": "D-Trains",
     "isCommissioner": false,
     "status": "active"
   },
