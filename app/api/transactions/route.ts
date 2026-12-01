@@ -452,7 +452,7 @@ export async function POST(req: Request) {
     });
     revalidateTag('transactions', 'max');
     revalidateTag('players', 'max');
-    revalidateTag('trade-block', 'max'); // player may have been delisted above
+    revalidateTag('trade-block', { expire: 0 }); // player may have been delisted above
     await logSystemEvent(actorName, resolvedFromTeam, type, `${details || identity}${irOverrideNote}`, leagueId);
 
     if (type === 'IR' || type === 'IR MOVE') {

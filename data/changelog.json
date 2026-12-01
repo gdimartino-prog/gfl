@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-01-trade-block-clear-all-and-delete-fix",
+    "date": "2026-12-01",
+    "category": "Transactions",
+    "title": "Clear All Option & Removal Fix on the Trade Block",
+    "summary": "Commissioners can now clear the entire Trade Block at once with a confirmation prompt. Also fixed an issue where removing a player from the Trade Block or Rosters page could keep showing the removed player until the page refreshed."
+  },
+  {
     "id": "2026-11-23-whats-new-changelog",
     "date": "2026-11-23",
     "category": "General",

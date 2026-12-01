@@ -65,9 +65,12 @@ function RosterContent() {
     setTimeout(() => setToast(null), 3000);
   }, []);
 
-  const fetchTradeBlockStatus = useCallback(async () => {
+  const fetchTradeBlockStatus = useCallback(async (fresh = false) => {
     try {
-      const res = await fetch('/api/trade-block');
+      const res = await fetch(
+        '/api/trade-block',
+        fresh ? { cache: 'reload', headers: { 'x-fresh': '1' } } : undefined
+      );
       if (res.ok) {
         const players: { playerId: string }[] = await res.json();
         setTradeBlock(new Set(players.map(p => p.playerId)));
@@ -245,10 +248,10 @@ function RosterContent() {
 
   const handleConfirmRemove = useCallback(async (player: Player) => {
     try {
-      const response = await fetch(`/api/trade-block?playerId=${player.identity}`, { method: 'DELETE' });
+      const response = await fetch(`/api/trade-block?playerId=${encodeURIComponent(player.identity)}`, { method: 'DELETE' });
       if (response.ok) {
         showToast(`${player.name} removed from the trade block.`);
-        fetchTradeBlockStatus();
+        await fetchTradeBlockStatus(true);
       } else {
         showToast('Failed to remove player from trade block.', 'error');
       }
@@ -274,7 +277,7 @@ function RosterContent() {
       });
       if (response.ok) {
         showToast(`${player.name} added to the trade block.`);
-        fetchTradeBlockStatus();
+        await fetchTradeBlockStatus(true);
       } else {
         const errorData = await response.json();
         showToast(`Failed: ${errorData.message}`, 'error');

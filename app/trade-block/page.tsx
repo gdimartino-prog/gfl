@@ -27,6 +27,9 @@ export default function TradeBlockPage() {
   const [season, setSeason] = useState('');
   const [sortCol, setSortCol] = useState<'playerName' | 'team' | 'position'>('playerName');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [clearingAll, setClearingAll] = useState(false);
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/rules').then(r => r.json()).then((rules: { setting: string; value: string }[]) => {
@@ -61,10 +64,13 @@ export default function TradeBlockPage() {
     fetchTeamNames();
   }, [session]);
 
-  const fetchTradeBlock = async () => {
+  const fetchTradeBlock = async (fresh = false) => {
     try {
       setLoading(true);
-      const res = await fetch('/api/trade-block');
+      const res = await fetch(
+        '/api/trade-block',
+        fresh ? { cache: 'reload', headers: { 'x-fresh': '1' } } : undefined
+      );
       if (!res.ok) {
         console.error("Failed to fetch trade block:", await res.text());
         setPlayers([]);
@@ -90,23 +96,27 @@ export default function TradeBlockPage() {
   }, []);
 
   const handleRemoveFromBlock = async (playerId: string) => {
+    if (removingId !== null || clearingAll) return;
     if (!await confirm("Remove this player from the trade block?", { confirmLabel: 'Remove', destructive: true })) return;
 
     try {
-      const response = await fetch(`/api/trade-block?playerId=${playerId}`, {
+      setRemovingId(playerId);
+      setActionError(null);
+      const response = await fetch(`/api/trade-block?playerId=${encodeURIComponent(playerId)}`, {
         method: 'DELETE',
       });
 
       if (response.ok) {
-        alert("Player removed from the trade block.");
-        fetchTradeBlock();
+        await fetchTradeBlock(true);
       } else {
-        const errorData = await response.json();
-        alert(`Failed to remove player: ${errorData.message}`);
+        const errorData = await response.json().catch(() => ({}));
+        setActionError(errorData.message || 'Failed to remove player from the trade block.');
       }
     } catch (error) {
       console.error("Failed to remove from trade block:", error);
-      alert("An error occurred while removing the player from the trade block.");
+      setActionError("An error occurred while removing the player from the trade block.");
+    } finally {
+      setRemovingId(null);
     }
   };
 
@@ -145,11 +155,48 @@ export default function TradeBlockPage() {
       : <ChevronDown size={10} className="ml-1 inline" />;
   };
 
+  const canClearAll = ((session?.user as { role?: string })?.role === 'superuser') || isCommissioner;
+
+  const handleClearAll = async () => {
+    if (clearingAll || sortedPlayers.length === 0) return;
+
+    const count = sortedPlayers.length;
+    const confirmed = await confirm(
+      `Remove all ${count} player${count === 1 ? '' : 's'} from the trade block? This cannot be undone.`,
+      {
+        title: 'Clear Trade Block',
+        confirmLabel: 'Delete All',
+        destructive: true,
+      }
+    );
+    if (!confirmed) return;
+
+    try {
+      setClearingAll(true);
+      setActionError(null);
+      const response = await fetch('/api/trade-block?all=true', {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        await fetchTradeBlock(true);
+      } else {
+        const errorData = await response.json().catch(() => ({}));
+        setActionError(errorData.message || 'Failed to clear trade block.');
+      }
+    } catch (error) {
+      console.error("Failed to clear trade block:", error);
+      setActionError('An error occurred while clearing the trade block.');
+    } finally {
+      setClearingAll(false);
+    }
+  };
+
   const canManage = (team: string) => {
     if (!session?.user) return false;
     if (isPrivileged() || isCommissioner) return true;
     const sessionUserId = (session.user as { id?: string })?.id;
-    return sessionUserId === team;
+    return (sessionUserId || '').toUpperCase() === (team || '').toUpperCase();
   };
 
   return (
@@ -162,7 +209,27 @@ export default function TradeBlockPage() {
           <h1 className="text-6xl font-black italic uppercase tracking-tighter text-slate-900 leading-none">Trade <span className="text-blue-600">Block</span></h1>
           <p className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] italic mt-3 flex items-center gap-2"><ShoppingCart size={14} className="text-emerald-500" /> Open Market{season ? ` • Season ${season}` : ''}</p>
         </div>
+        {!loading && canClearAll && sortedPlayers.length > 0 && (
+          <button
+            type="button"
+            onClick={handleClearAll}
+            disabled={clearingAll}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs font-black uppercase tracking-wider shadow-sm active:scale-95"
+          >
+            <Trash2 size={14} />
+            {clearingAll ? 'Clearing...' : `Delete All (${sortedPlayers.length})`}
+          </button>
+        )}
       </header>
+
+      {actionError && (
+        <div role="alert" className="flex items-center justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-5 py-3.5 text-sm font-bold text-red-700">
+          <span>{actionError}</span>
+          <button type="button" onClick={() => setActionError(null)} className="text-xs uppercase tracking-wider text-red-500 hover:text-red-800">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div className="text-center p-20 font-black animate-pulse text-slate-400 uppercase italic">Loading Trade Block...</div>
@@ -224,8 +291,10 @@ export default function TradeBlockPage() {
                       <div className="flex items-center justify-end gap-2">
                         {canManage(player.team) && (
                           <button
+                            type="button"
                             onClick={() => handleRemoveFromBlock(player.playerId)}
-                            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition-colors text-xs font-bold"
+                            disabled={removingId === player.playerId || clearingAll}
+                            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs font-bold"
                             title="Remove from Trade Block"
                           >
                             <Trash2 size={14} />

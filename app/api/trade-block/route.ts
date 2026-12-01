@@ -6,38 +6,42 @@ import { and, eq, sql } from 'drizzle-orm';
 import { getLeagueId } from '@/lib/getLeagueId';
 import { notifyTradeBlock } from '@/lib/notify';
 import { isPrivileged } from '@/lib/auth';
+import { logSystemEvent } from '@/lib/db-helpers';
 import { unstable_cache, revalidateTag } from 'next/cache';
 
 // Tiny, rarely-mutated table fetched on every rosters-page visit — cache it.
 // POST/DELETE bust the 'trade-block' tag below.
+async function queryTradeBlock(leagueId: number) {
+  return db
+    .select({
+      playerId: tradeBlock.playerId,
+      playerName: tradeBlock.playerName,
+      team: tradeBlock.team,
+      position: tradeBlock.position,
+      asking: tradeBlock.asking,
+      espnId: players.espnId,
+    })
+    .from(tradeBlock)
+    .leftJoin(players, and(eq(players.identity, tradeBlock.playerId), eq(players.leagueId, leagueId)))
+    .where(eq(tradeBlock.leagueId, leagueId))
+    .orderBy(tradeBlock.touch_dt);
+}
+
 const _getTradeBlock = unstable_cache(
-  async (leagueId: number) => {
-    return db
-      .select({
-        playerId: tradeBlock.playerId,
-        playerName: tradeBlock.playerName,
-        team: tradeBlock.team,
-        position: tradeBlock.position,
-        asking: tradeBlock.asking,
-        espnId: players.espnId,
-      })
-      .from(tradeBlock)
-      .leftJoin(players, and(eq(players.identity, tradeBlock.playerId), eq(players.leagueId, leagueId)))
-      .where(eq(tradeBlock.leagueId, leagueId))
-      .orderBy(tradeBlock.touch_dt);
-  },
+  async (leagueId: number) => queryTradeBlock(leagueId),
   ['trade-block-v1'],
   { revalidate: 300, tags: ['trade-block'] },
 );
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
   try {
     const leagueId = await getLeagueId();
-    const rows = await _getTradeBlock(leagueId);
+    const bypassCache = req.headers.get('x-fresh') === '1';
+    const rows = bypassCache ? await queryTradeBlock(leagueId) : await _getTradeBlock(leagueId);
     return NextResponse.json(
       rows.map(r => ({
         playerId: r.playerId,
@@ -119,7 +123,7 @@ export async function POST(req: NextRequest) {
       position: tradeBlock.position,
       asking: tradeBlock.asking,
     }).from(tradeBlock).where(eq(tradeBlock.leagueId, leagueId)).orderBy(tradeBlock.touch_dt);
-    revalidateTag('trade-block', 'max');
+    revalidateTag('trade-block', { expire: 0 });
 
     await notifyTradeBlock({
       newPlayer: { playerName, team, position: position || null, asking: asking || null },
@@ -144,8 +148,12 @@ export async function DELETE(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const playerId = searchParams.get('playerId');
+  const deleteAll = searchParams.get('all') === 'true';
 
-  if (!playerId) {
+  if (deleteAll && playerId) {
+    return NextResponse.json({ message: "Specify either playerId or all=true, not both" }, { status: 400 });
+  }
+  if (!deleteAll && !playerId) {
     return NextResponse.json({ message: "Player ID is required" }, { status: 400 });
   }
 
@@ -154,20 +162,52 @@ export async function DELETE(req: NextRequest) {
     const teamCode = (session.user as { id?: string }).id || '';
     const privileged = await isPrivileged();
 
+    if (deleteAll) {
+      if (!privileged) {
+        return NextResponse.json({ message: "Forbidden: commissioner access required" }, { status: 403 });
+      }
+      const deleted = await db
+        .delete(tradeBlock)
+        .where(eq(tradeBlock.leagueId, leagueId))
+        .returning({ id: tradeBlock.id });
+      revalidateTag('trade-block', { expire: 0 });
+      const actor = session.user.name || teamCode || 'Commissioner';
+      await logSystemEvent(
+        actor,
+        'admin',
+        'TRADE_BLOCK_CLEAR_ALL',
+        `Cleared all ${deleted.length} player(s) from trade block`,
+        leagueId
+      );
+      return NextResponse.json({ message: "Trade block cleared", deletedCount: deleted.length });
+    }
+
     // Verify ownership unless admin or commissioner
     if (!privileged) {
       const existing = await db.select({ team: tradeBlock.team }).from(tradeBlock)
-        .where(and(eq(tradeBlock.playerId, playerId), eq(tradeBlock.leagueId, leagueId)))
+        .where(and(eq(tradeBlock.playerId, playerId!), eq(tradeBlock.leagueId, leagueId)))
         .limit(1);
       if (!existing[0] || existing[0].team?.toUpperCase() !== teamCode.toUpperCase()) {
         return NextResponse.json({ message: "Forbidden" }, { status: 403 });
       }
     }
 
-    await db.delete(tradeBlock).where(
-      and(eq(tradeBlock.playerId, playerId), eq(tradeBlock.leagueId, leagueId))
+    const deleted = await db
+      .delete(tradeBlock)
+      .where(and(eq(tradeBlock.playerId, playerId!), eq(tradeBlock.leagueId, leagueId)))
+      .returning({ id: tradeBlock.id });
+    if (deleted.length === 0) {
+      return NextResponse.json({ message: "Player not found on trade block" }, { status: 404 });
+    }
+    revalidateTag('trade-block', { expire: 0 });
+    const actor = session.user.name || teamCode || 'Unknown';
+    await logSystemEvent(
+      actor,
+      privileged ? 'admin' : teamCode,
+      'TRADE_BLOCK_REMOVE',
+      `Removed ${playerId} from trade block`,
+      leagueId
     );
-    revalidateTag('trade-block', 'max');
     return NextResponse.json({ message: "Player removed from trade block" });
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
