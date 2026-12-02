@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
       `Acknowledged failed email alerts up to #${ackId}`,
       leagueId,
     );
-    revalidateTag('email-alerts', 'max');
+    revalidateTag('email-alerts', { expire: 0 });
     return NextResponse.json({ success: true, ackId });
   }
 
@@ -108,9 +108,9 @@ export async function POST(req: NextRequest) {
   }
   const result = await runScheduleReminderForLeague(leagueId, { emailOnly });
   if (!result.emailSent) {
-    revalidateTag('email-alerts', 'max');
+    revalidateTag('email-alerts', { expire: 0 });
     return NextResponse.json(
-      { error: result.skipped || 'Weekly email failed — check SMTP credentials.' },
+      { error: result.skipped || 'Weekly email failed — check email provider credentials (Resend / Gmail).' },
       { status: 502 },
     );
   }
@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       : `Manually sent weekly update email & WhatsApp (Week ${result.week ?? 'preseason'})`,
     leagueId,
   );
-  revalidateTag('email-alerts', 'max');
+  revalidateTag('email-alerts', { expire: 0 });
   return NextResponse.json({
     success: true,
     week: result.week,

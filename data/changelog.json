@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-01-reliable-email-delivery",
+    "date": "2026-12-01",
+    "category": "General",
+    "title": "More Reliable League & Password-Reset Emails",
+    "summary": "Upgraded league alerts, weekly schedule emails, and password-reset emails to a dedicated delivery service so notifications arrive reliably without being blocked."
+  },
+  {
     "id": "2026-12-01-trade-block-clear-all-and-delete-fix",
     "date": "2026-12-01",
     "category": "Transactions",

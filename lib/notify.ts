@@ -1,13 +1,14 @@
 import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { revalidateTag } from 'next/cache';
 import { logSystemEvent } from './db-helpers';
 import { redactEmailAddresses } from './passwordResetRules';
+import { selectEmailProvider, resolveFromAddress, isPermanentEmailError } from './emailTransport';
 
 const MY_EMAIL = process.env.NOTIFY_MY_EMAIL || 'gdimartino@gmail.com';
 const GROUP_EMAIL = process.env.NOTIFY_GROUP_EMAIL || MY_EMAIL;
 const SEND_WHATSAPP = process.env.SEND_WHATSAPP !== 'false';
 export const GFL_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://afl.gddevco.com';
-const FROM_EMAIL = process.env.NOTIFY_FROM_EMAIL || `GFL <${MY_EMAIL}>`;
 
 /** Escape DB/user-sourced strings before interpolating into email HTML —
  *  team names, player names, and trade-block "asking" text are all
@@ -18,6 +19,14 @@ export function escapeHtml(s: string | null | undefined): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+let _resend: { key: string; client: Resend } | null = null;
+function getResendClient(apiKey: string): Resend {
+  if (!_resend || _resend.key !== apiKey) {
+    _resend = { key: apiKey, client: new Resend(apiKey) };
+  }
+  return _resend.client;
 }
 
 let _transporter: nodemailer.Transporter | null = null;
@@ -43,42 +52,69 @@ export async function sendEmail({ subject, html, text, leagueId }: {
   leagueId?: number;
 }): Promise<boolean> {
   const targetLeague = leagueId ?? 1;
-  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
-  if (!appPassword) {
-    console.warn('[notify] GMAIL_APP_PASSWORD not set — skipping email');
-    await logSystemEvent('System', 'EMAIL', 'ALERT_SKIPPED', `No App Password: ${subject}`, targetLeague);
+  const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '') || '';
+  const provider = selectEmailProvider({ resendApiKey, gmailAppPassword });
+
+  if (provider === 'none') {
+    console.warn('[notify] Neither RESEND_API_KEY nor GMAIL_APP_PASSWORD set — skipping email');
+    await logSystemEvent('System', 'EMAIL', 'ALERT_SKIPPED', `No email credentials: ${subject}`, targetLeague);
     return false;
   }
-  console.log('[notify] sending email:', subject);
+
+  const from = resolveFromAddress(provider, {
+    notifyFromEmail: process.env.NOTIFY_FROM_EMAIL,
+    notifyMyEmail: MY_EMAIL,
+  });
+  console.log(`[notify] sending email via ${provider}:`, subject);
   const ccRecipient = GROUP_EMAIL.toLowerCase() === MY_EMAIL.toLowerCase() ? undefined : MY_EMAIL;
+  const htmlBody = html || `<pre>${escapeHtml(text)}</pre>`;
   const plainText = text || (html ? html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : undefined);
 
   const MAX_RETRIES = 3;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      await getTransporter().sendMail({
-        from: FROM_EMAIL,
-        to: GROUP_EMAIL,
-        ...(ccRecipient ? { cc: ccRecipient } : {}),
-        subject,
-        html: html || `<pre>${escapeHtml(text)}</pre>`,
-        text: plainText,
-      });
+      if (provider === 'resend') {
+        const { error } = await getResendClient(resendApiKey).emails.send({
+          from,
+          to: [GROUP_EMAIL],
+          ...(ccRecipient ? { cc: [ccRecipient] } : {}),
+          replyTo: MY_EMAIL,
+          subject,
+          html: htmlBody,
+          ...(plainText ? { text: plainText } : {}),
+        });
+        if (error) {
+          throw Object.assign(new Error(error.message || 'Resend API error'), {
+            statusCode: error.statusCode,
+          });
+        }
+      } else {
+        await getTransporter().sendMail({
+          from,
+          to: GROUP_EMAIL,
+          ...(ccRecipient ? { cc: ccRecipient } : {}),
+          subject,
+          html: htmlBody,
+          text: plainText,
+        });
+      }
       await logSystemEvent('System', 'EMAIL', 'ALERT_SENT', subject, targetLeague);
       return true;
     } catch (e) {
-      // Invalidate cached transporter on failure to force fresh socket connection on retry
-      _transporter = null;
+      if (provider === 'gmail') _transporter = null;
       const errMsg = e instanceof Error ? e.message : String(e);
-      console.error(`[notify] Email send attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, errMsg);
+      const safeErr = redactEmailAddresses(errMsg);
+      const permanent = isPermanentEmailError(provider, e);
+      console.error(`[notify] Email (${provider}) send attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, safeErr);
 
-      if (attempt < MAX_RETRIES) {
+      if (!permanent && attempt < MAX_RETRIES) {
         await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
         continue;
       }
 
-      await logSystemEvent('System', 'EMAIL', 'ALERT_FAILED', `${subject} (${errMsg})`.slice(0, 1000), targetLeague);
-      try { revalidateTag('email-alerts', 'max'); } catch {}
+      await logSystemEvent('System', 'EMAIL', 'ALERT_FAILED', `${subject} (${safeErr})`.slice(0, 1000), targetLeague);
+      try { revalidateTag('email-alerts', { expire: 0 }); } catch {}
       return false;
     }
   }
@@ -104,37 +140,59 @@ export async function sendDirectEmail({
     return false;
   }
 
-  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
-  if (!appPassword) {
-    console.warn('[notify] GMAIL_APP_PASSWORD not set — skipping direct email');
-    await logSystemEvent('System', 'EMAIL', 'ALERT_SKIPPED', `No App Password: ${auditDetail}`, leagueId);
+  const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '') || '';
+  const provider = selectEmailProvider({ resendApiKey, gmailAppPassword });
+
+  if (provider === 'none') {
+    console.warn('[notify] Neither RESEND_API_KEY nor GMAIL_APP_PASSWORD set — skipping direct email');
+    await logSystemEvent('System', 'EMAIL', 'ALERT_SKIPPED', `No email credentials: ${auditDetail}`, leagueId);
     return false;
   }
 
+  const from = resolveFromAddress(provider, {
+    notifyFromEmail: process.env.NOTIFY_FROM_EMAIL,
+    notifyMyEmail: MY_EMAIL,
+  });
   const cleanTo = to.trim();
   const plainText = text || html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
   const MAX_RETRIES = 2;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      await getTransporter().sendMail({
-        from: FROM_EMAIL,
-        to: cleanTo,
-        subject,
-        html,
-        text: plainText,
-      });
+      if (provider === 'resend') {
+        const { error } = await getResendClient(resendApiKey).emails.send({
+          from,
+          to: [cleanTo],
+          replyTo: MY_EMAIL,
+          subject,
+          html,
+          text: plainText,
+        });
+        if (error) {
+          throw Object.assign(new Error(error.message || 'Resend API error'), {
+            statusCode: error.statusCode,
+          });
+        }
+      } else {
+        await getTransporter().sendMail({
+          from,
+          to: cleanTo,
+          subject,
+          html,
+          text: plainText,
+        });
+      }
       await logSystemEvent('System', 'EMAIL', 'DIRECT_EMAIL_SENT', auditDetail, leagueId);
       return true;
     } catch (e) {
-      _transporter = null;
+      if (provider === 'gmail') _transporter = null;
       const errMsg = e instanceof Error ? e.message : String(e);
       const safeErr = redactEmailAddresses(errMsg);
-      const responseCode = (e as { responseCode?: number })?.responseCode;
-      const isPermanent5xx = typeof responseCode === 'number' && responseCode >= 500 && responseCode < 600;
-      console.error(`[notify] Direct email attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, safeErr);
+      const permanent = isPermanentEmailError(provider, e);
+      console.error(`[notify] Direct email (${provider}) attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, safeErr);
 
-      if (!isPermanent5xx && attempt < MAX_RETRIES) {
+      if (!permanent && attempt < MAX_RETRIES) {
         await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
         continue;
       }
