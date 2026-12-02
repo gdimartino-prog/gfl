@@ -20320,5 +20320,149 @@
     "team": "EMAIL",
     "action": "ALERT_SENT",
     "details": "GFL Update: 2026 Week 11"
+  },
+  {
+    "id": 2259,
+    "leagueId": 1,
+    "timestamp": "2026-11-30T21:01:23.016Z",
+    "coach": "Alex Matsikoudis",
+    "team": "DC",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2260,
+    "leagueId": 1,
+    "timestamp": "2026-11-30T22:02:01.003Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_STANDINGS",
+    "details": "Imported standings: TEMPAPC.TXT"
+  },
+  {
+    "id": 2261,
+    "leagueId": 1,
+    "timestamp": "2026-11-30T22:02:30.444Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_SCHEDULE",
+    "details": "Imported schedule: TEMPAPC.TXT"
+  },
+  {
+    "id": 2262,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T01:59:04.521Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_SCHEDULE",
+    "details": "Imported schedule: TEMPAPC.TXT"
+  },
+  {
+    "id": 2263,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T01:59:14.678Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_STANDINGS",
+    "details": "Imported standings: TEMPAPC.TXT"
+  },
+  {
+    "id": 2264,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T04:22:13.409Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n🏈 Tetbury @ Newark Bay - PENDING"
+  },
+  {
+    "id": 2265,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T04:22:22.449Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL Update: 2026 Week 11 (Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-949bb38319asm2735269185a.16 - gsmtp)"
+  },
+  {
+    "id": 2266,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T13:00:16.194Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n🏈 Tetbury @ Newark Bay - PENDING"
+  },
+  {
+    "id": 2267,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T13:00:25.781Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL Update: 2026 Week 11 (Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials 00721157ae682-8b5202b085bsm144470637b3.16 - gsmtp)"
+  },
+  {
+    "id": 2268,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:02:08.371Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL Update: 2026 Week 11 (Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-949bb34a8d3sm2868385185a.10 - gsmtp)"
+  },
+  {
+    "id": 2269,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:04:16.607Z",
+    "coach": "Administrator",
+    "team": "System",
+    "action": "LOGIN",
+    "details": "Superuser accessed Front Office"
+  },
+  {
+    "id": 2270,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:08:14.899Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL Update: 2026 Week 11 (Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-94a536b891asm254936885a.9 - gsmtp)"
+  },
+  {
+    "id": 2271,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:13:12.939Z",
+    "coach": "George Di Martino",
+    "team": "admin",
+    "action": "TRADE_BLOCK_REMOVE",
+    "details": "Removed joel|bitonio|34|g|| from trade block"
+  },
+  {
+    "id": 2272,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:13:15.764Z",
+    "coach": "George Di Martino",
+    "team": "admin",
+    "action": "TRADE_BLOCK_CLEAR_ALL",
+    "details": "Cleared all 2 player(s) from trade block"
+  },
+  {
+    "id": 2273,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T16:13:28.192Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL Update: 2026 Week 11 (Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials d75a77b69052e-55d7889f8absm307393791cf.27 - gsmtp)"
+  },
+  {
+    "id": 2274,
+    "leagueId": 1,
+    "timestamp": "2026-12-01T23:56:03.602Z",
+    "coach": "Pete Vuckovaz",
+    "team": "CT",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded CAROLINA.COA"
   }
 ]
