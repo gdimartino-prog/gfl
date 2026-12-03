@@ -230,6 +230,16 @@
     "status": "active"
   },
   {
+    "id": 48,
+    "leagueId": 1,
+    "name": "LE",
+    "coach": "Naz Kikta",
+    "teamshort": "LES",
+    "nickname": "Stallions",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
     "id": 54,
     "leagueId": 1,
     "name": "Tampa",
@@ -276,16 +286,6 @@
     "coach": "James Di Martino",
     "teamshort": "JJ",
     "nickname": "Jets",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 48,
-    "leagueId": 1,
-    "name": "LE",
-    "coach": "Naz Kikta",
-    "teamshort": "LES",
-    "nickname": "Stallions",
     "isCommissioner": false,
     "status": "active"
   },

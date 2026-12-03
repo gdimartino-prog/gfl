@@ -12584,19 +12584,6 @@
     "touch_id": "maintenance"
   },
   {
-    "id": 1480,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "12",
-    "homeTeamId": 41,
-    "awayTeamId": 42,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.665Z",
-    "touch_id": "maintenance"
-  },
-  {
     "id": 1481,
     "leagueId": 1,
     "year": 2026,
@@ -12672,19 +12659,6 @@
     "away_score": null,
     "is_bye": false,
     "touch_dt": "2026-05-06T14:16:49.746Z",
-    "touch_id": "maintenance"
-  },
-  {
-    "id": 1488,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "12",
-    "homeTeamId": 44,
-    "awayTeamId": 48,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.756Z",
     "touch_id": "maintenance"
   },
   {
@@ -13660,6 +13634,32 @@
     "away_score": 27,
     "is_bye": false,
     "touch_dt": "2026-05-06T14:16:49.581Z",
+    "touch_id": "maintenance"
+  },
+  {
+    "id": 1480,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "12",
+    "homeTeamId": 41,
+    "awayTeamId": 42,
+    "home_score": 38,
+    "away_score": 27,
+    "is_bye": false,
+    "touch_dt": "2026-05-06T14:16:49.665Z",
+    "touch_id": "maintenance"
+  },
+  {
+    "id": 1488,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "12",
+    "homeTeamId": 44,
+    "awayTeamId": 48,
+    "home_score": 25,
+    "away_score": 29,
+    "is_bye": false,
+    "touch_dt": "2026-05-06T14:16:49.756Z",
     "touch_id": "maintenance"
   },
   {

@@ -20464,5 +20464,122 @@
     "team": "CT",
     "action": "COA_UPLOAD",
     "details": "Uploaded CAROLINA.COA"
+  },
+  {
+    "id": 2275,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T02:44:54.366Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_STANDINGS",
+    "details": "Imported standings: TEMPAPC.TXT"
+  },
+  {
+    "id": 2276,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T02:45:11.080Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_SCHEDULE",
+    "details": "Imported schedule: TEMPAPC.TXT"
+  },
+  {
+    "id": 2277,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T02:57:34.512Z",
+    "coach": "Naz Kikta",
+    "team": "LES",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded LE.COA"
+  },
+  {
+    "id": 2278,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T02:57:46.502Z",
+    "coach": "Naz Kikta",
+    "team": "LES",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded LE.COA"
+  },
+  {
+    "id": 2279,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T03:44:23.589Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 11"
+  },
+  {
+    "id": 2280,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T03:44:23.633Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "EMAIL_WEEKLY_RETRIED",
+    "details": "Retried weekly update email (Week 11) and acknowledged alerts up to #2273"
+  },
+  {
+    "id": 2281,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T03:53:00.777Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 11"
+  },
+  {
+    "id": 2282,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T03:53:01.071Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n🏈 Tetbury @ Newark Bay - PENDING"
+  },
+  {
+    "id": 2283,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T03:53:01.096Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "WEEKLY_UPDATE_SENT",
+    "details": "Manually sent weekly update email & WhatsApp (Week 11)"
+  },
+  {
+    "id": 2284,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T11:45:21.573Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_STANDINGS",
+    "details": "Imported standings: TEMPAPC.TXT"
+  },
+  {
+    "id": 2285,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T11:45:35.872Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "IMPORT_SCHEDULE",
+    "details": "Imported schedule: TEMPAPC.TXT"
+  },
+  {
+    "id": 2286,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T13:00:15.984Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 11"
+  },
+  {
+    "id": 2287,
+    "leagueId": 1,
+    "timestamp": "2026-12-02T13:00:16.358Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n❌ Tetbury @ Newark Bay - 🚨 PAST "
   }
 ]
