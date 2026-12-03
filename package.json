@@ -11,6 +11,7 @@
     "semgrep": "node scripts/run-semgrep.mjs",
     "test": "tsx --test \"tests/*.test.ts\"",
     "verify:prepush": "node scripts/verify-prepush.mjs",
+    "sync:apcf": "node --env-file=.env.local --import tsx scripts/sync-apcf.ts",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push && npx tsx scripts/enable-rls.ts",
     "db:studio": "drizzle-kit studio",
