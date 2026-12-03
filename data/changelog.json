@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-03-apcf-folder-sync",
+    "date": "2026-12-03",
+    "category": "Commissioner",
+    "audience": "commissioners",
+    "title": "One-Click Action! PC Football Folder Sync",
+    "summary": "Commissioners can now select an Action! PC Football season folder right from the Commissioner page to sync regular-season scores, standings, team rosters, and free agents in one step — no manual spreadsheet export needed."
+  },
+  {
     "id": "2026-12-01-reliable-email-delivery",
     "date": "2026-12-01",
     "category": "General",

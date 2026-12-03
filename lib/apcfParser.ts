@@ -47,8 +47,10 @@ export interface ApcfSyncPayload {
   playersCsv?: string;
 }
 
-function cleanFixedString(buf: Buffer, start: number, end: number): string {
-  return buf.subarray(start, end).toString('latin1').split('\0')[0].trim();
+const LATIN1_DECODER = new TextDecoder('iso-8859-1');
+
+function cleanFixedString(buf: Uint8Array, start: number, end: number): string {
+  return LATIN1_DECODER.decode(buf.subarray(start, end)).split('\0')[0].trim();
 }
 
 export function parseDivisions(divisionContent: string): string[] {
@@ -57,7 +59,7 @@ export function parseDivisions(divisionContent: string): string[] {
     .map(line => line.trim().replace(/^"+|"+$/g, '').trim());
 }
 
-export function parseTeams(cityBuffer: Buffer, divisions: string[]): Map<number, ApcfTeamInfo> {
+export function parseTeams(cityBuffer: Uint8Array, divisions: string[]): Map<number, ApcfTeamInfo> {
   const result = new Map<number, ApcfTeamInfo>();
   const divCount = Math.floor(cityBuffer.length / (SLOTS_PER_DIVISION * CITY_SLOT_SIZE));
 
@@ -78,7 +80,7 @@ export function parseTeams(cityBuffer: Buffer, divisions: string[]): Map<number,
   return result;
 }
 
-export function parseSked(skedBuffer: Buffer, teamMap: Map<number, ApcfTeamInfo>): ApcfParseResult {
+export function parseSked(skedBuffer: Uint8Array, teamMap: Map<number, ApcfTeamInfo>): ApcfParseResult {
   const standingsMap = new Map<number, ApcfStanding>();
   for (const [id, info] of teamMap) {
     standingsMap.set(id, {
@@ -372,7 +374,7 @@ export interface ApcfPlayerRow {
 }
 
 export function parseTeamShortcodes(
-  teamsBuffer: Buffer,
+  teamsBuffer: Uint8Array,
   teamMap: Map<number, ApcfTeamInfo>,
 ): Map<number, string> {
   const shortMap = new Map<number, string>();
@@ -389,7 +391,7 @@ export function parseTeamShortcodes(
   return shortMap;
 }
 
-export function parsePlayerRecord(rec: Buffer, teamCode: string): ApcfPlayerRow | null {
+export function parsePlayerRecord(rec: Uint8Array, teamCode: string): ApcfPlayerRow | null {
   if (rec.length < PLAYER_RECORD_SIZE) return null;
 
   const fullName = cleanFixedString(rec, 10, 30);
@@ -405,6 +407,7 @@ export function parsePlayerRecord(rec: Buffer, teamCode: string): ApcfPlayerRow 
   const first = commaIdx >= 0 ? fullName.slice(commaIdx + 1).trim() : '';
 
   const fmtRating = (v: number) => (v > 10 ? '10+' : String(v));
+  const view = new DataView(rec.buffer, rec.byteOffset, rec.byteLength);
 
   return {
     team: teamCode,
@@ -427,19 +430,19 @@ export function parsePlayerRecord(rec: Buffer, teamCode: string): ApcfPlayerRow 
     pressure: String(rec[612]),
     receiving: fmtRating(rec[558]),
     durability: String(rec[610]),
-    salary: String(rec.readUInt16LE(96)),
+    salary: String(view.getUint16(96, true)),
     games: String(rec[100]),
-    rushAttempts: String(rec.readUInt16LE(104)),
-    rushYards: String(rec.readInt16LE(106)),
-    rushLong: String(rec.readInt8(109)),
+    rushAttempts: String(view.getUint16(104, true)),
+    rushYards: String(view.getInt16(106, true)),
+    rushLong: String(view.getInt8(109)),
     rushTd: String(rec[108]),
     receptions: String(rec[115]),
-    receivingYards: String(rec.readInt16LE(116)),
+    receivingYards: String(view.getInt16(116, true)),
     receivingTd: String(rec[120]),
-    receivingLong: String(rec.readInt8(118)),
-    passAttempts: String(rec.readUInt16LE(126)),
-    completions: String(rec.readUInt16LE(128)),
-    passYards: String(rec.readInt16LE(130)),
+    receivingLong: String(view.getInt8(118)),
+    passAttempts: String(view.getUint16(126, true)),
+    completions: String(view.getUint16(128, true)),
+    passYards: String(view.getInt16(130, true)),
     passInterceptions: String(rec[133]),
     passTd: String(rec[132]),
     interceptions: String(rec[149]),
@@ -452,13 +455,13 @@ export function parsePlayerRecord(rec: Buffer, teamCode: string): ApcfPlayerRow 
     extraPointAttempts: String(rec[169]),
     extraPointsMade: String(rec[170]),
     punts: String(rec[178]),
-    puntYards: String(rec.readUInt16LE(179)),
+    puntYards: String(view.getUint16(179, true)),
     puntLong: String(rec[181]),
     puntInside20: String(rec[188]),
   };
 }
 
-export function parseTeamRosterFile(fb3Buffer: Buffer, teamCode: string): ApcfPlayerRow[] {
+export function parseTeamRosterFile(fb3Buffer: Uint8Array, teamCode: string): ApcfPlayerRow[] {
   const rows: ApcfPlayerRow[] = [];
   for (let slot = 0; slot < MAX_TEAM_ROSTER_SLOTS; slot++) {
     const start = slot * PLAYER_RECORD_SIZE;
@@ -472,7 +475,7 @@ export function parseTeamRosterFile(fb3Buffer: Buffer, teamCode: string): ApcfPl
   return rows;
 }
 
-export function parseFreeAgentsFile(agentsBuffer: Buffer): ApcfPlayerRow[] {
+export function parseFreeAgentsFile(agentsBuffer: Uint8Array): ApcfPlayerRow[] {
   const rows: ApcfPlayerRow[] = [];
   for (let off = 0; off + PLAYER_RECORD_SIZE <= agentsBuffer.length; off += PLAYER_RECORD_SIZE) {
     const rec = agentsBuffer.subarray(off, off + PLAYER_RECORD_SIZE);
@@ -521,4 +524,93 @@ export function buildApcfPlayersCsv(players: ApcfPlayerRow[]): string {
     ].map(csvCell).join(','));
   }
   return lines.join('\n');
+}
+
+export const APCF_NEEDED_FILE_RE = /^(DIVISION|CITY|SKED|TEAMS|AGENTS|FB3\.\d+)$/i;
+
+export function inferSeasonYear(folderName: string): number | null {
+  const match = folderName.match(/(\d{4})/);
+  if (!match) return null;
+  const year = parseInt(match[1], 10);
+  return year >= 2000 && year <= 2100 ? year : null;
+}
+
+export interface ApcfBundlePlayersAvailable {
+  available: true;
+  rosteredCount: number;
+  freeAgentCount: number;
+  totalCount: number;
+  playersCsv: string;
+}
+
+export interface ApcfBundlePlayersMissing {
+  available: false;
+  missingFiles: string[];
+}
+
+export interface ApcfBinaryBundleResult extends ApcfParseResult {
+  players: ApcfBundlePlayersAvailable | ApcfBundlePlayersMissing;
+}
+
+export function parseApcfBinaryBundle(files: Map<string, Uint8Array>): ApcfBinaryBundleResult {
+  const upperFiles = new Map<string, Uint8Array>();
+  for (const [name, bytes] of files) {
+    upperFiles.set(name.toUpperCase(), bytes);
+  }
+
+  const missingRequired = ['DIVISION', 'CITY', 'SKED'].filter(k => !upperFiles.has(k));
+  if (missingRequired.length > 0) {
+    throw new Error(`Missing required APCF file(s): ${missingRequired.join(', ')}`);
+  }
+
+  const divisions = parseDivisions(LATIN1_DECODER.decode(upperFiles.get('DIVISION')!));
+  const teamMap = parseTeams(upperFiles.get('CITY')!, divisions);
+  if (teamMap.size === 0) {
+    throw new Error('No teams found in CITY/DIVISION files');
+  }
+
+  const parsed = parseSked(upperFiles.get('SKED')!, teamMap);
+
+  const missingPlayerFiles: string[] = [];
+  if (!upperFiles.has('TEAMS')) missingPlayerFiles.push('TEAMS');
+  if (!upperFiles.has('AGENTS')) missingPlayerFiles.push('AGENTS');
+  for (const [id] of teamMap) {
+    const fbKey = `FB3.${id}`;
+    if (!upperFiles.has(fbKey)) missingPlayerFiles.push(fbKey);
+  }
+
+  if (missingPlayerFiles.length > 0) {
+    return {
+      ...parsed,
+      players: {
+        available: false,
+        missingFiles: missingPlayerFiles,
+      },
+    };
+  }
+
+  const shortMap = parseTeamShortcodes(upperFiles.get('TEAMS')!, teamMap);
+  const allPlayers: ApcfPlayerRow[] = [];
+  let rosteredCount = 0;
+
+  for (const [id, info] of teamMap) {
+    const short = shortMap.get(id) || info.name;
+    const teamPlayers = parseTeamRosterFile(upperFiles.get(`FB3.${id}`)!, short);
+    rosteredCount += teamPlayers.length;
+    allPlayers.push(...teamPlayers);
+  }
+
+  const faPlayers = parseFreeAgentsFile(upperFiles.get('AGENTS')!);
+  allPlayers.push(...faPlayers);
+
+  return {
+    ...parsed,
+    players: {
+      available: true,
+      rosteredCount,
+      freeAgentCount: faPlayers.length,
+      totalCount: allPlayers.length,
+      playersCsv: buildApcfPlayersCsv(allPlayers),
+    },
+  };
 }

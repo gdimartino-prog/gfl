@@ -3,6 +3,8 @@ import { schedule, standings, teams } from '@/schema';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { revalidateTag } from 'next/cache';
 import type { ApcfSyncPayload } from './apcfParser';
+import { processPlayersFile, restoreIRFlags } from './maintenance';
+import { logSystemEvent } from './db-helpers';
 
 const REGULAR_WEEKS = Array.from({ length: 18 }, (_, i) => String(i + 1));
 
@@ -37,7 +39,7 @@ function buildTeamResolver(allTeams: TeamLookupRow[]) {
   };
 }
 
-export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1) {
+export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1, touchId = 'apcf-sync') {
   const allTeams = await db
     .select({
       id: teams.id,
@@ -169,7 +171,7 @@ export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1) {
           home_score: game.homeScore,
           away_score: game.roadScore,
           is_bye: false,
-          touch_id: 'apcf-sync',
+          touch_id: touchId,
           touch_dt: now,
         });
       }
@@ -190,8 +192,8 @@ export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1) {
         UPDATE ${schedule} AS s
         SET home_score = v.home_score,
             away_score = v.away_score,
-            touch_id = 'apcf-sync',
-            touch_dt = ${now}
+            touch_id = ${touchId},
+            touch_dt = ${now.toISOString()}::timestamp
         FROM (VALUES ${values}) AS v(id, home_score, away_score)
         WHERE s.id = v.id AND s.league_id = ${leagueId}
       `);
@@ -227,7 +229,7 @@ export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1) {
       offPts: standing.offPts,
       defPts: standing.defPts,
       coachName: team!.coach ?? null,
-      touch_id: 'apcf-sync',
+      touch_id: touchId,
       touch_dt: now,
     }));
 
@@ -291,5 +293,78 @@ export async function applyApcfSync(payload: ApcfSyncPayload, leagueId = 1) {
       unchanged: standingsUnchangedCount,
       total: resolvedStandings.length,
     },
+  };
+}
+
+export interface RunApcfSyncOptions {
+  leagueId: number;
+  actorCoach: string;
+  actorTeam: string;
+  touchId?: string;
+}
+
+export async function runApcfSyncWithPlayers(
+  payload: ApcfSyncPayload,
+  opts: RunApcfSyncOptions,
+) {
+  const result = await applyApcfSync(payload, opts.leagueId, opts.touchId ?? 'apcf-sync');
+  if (!result.ok) {
+    return { ok: false as const, error: result.error };
+  }
+
+  await logSystemEvent(
+    opts.actorCoach,
+    opts.actorTeam,
+    'APCF_SYNC',
+    `Synced ${result.year}: schedule (${result.schedule.updated} updated, ${result.schedule.inserted} inserted, ${result.schedule.unchanged} unchanged), standings (${result.standings.synced} updated, ${result.standings.unchanged} unchanged)`,
+    opts.leagueId,
+  );
+
+  let playersSummary:
+    | { synced: true; message: string; irRestored: number }
+    | { synced: false; skipped: true } = { synced: false, skipped: true };
+
+  if (payload.playersCsv) {
+    const playersResult = await processPlayersFile(payload.playersCsv, opts.leagueId);
+    if (!playersResult.success) {
+      return {
+        ok: false as const,
+        error: playersResult.message,
+        schedule: result.schedule,
+        standings: result.standings,
+      };
+    }
+
+    const irRestored = await restoreIRFlags(opts.leagueId);
+    revalidateTag('players', { expire: 0 });
+    revalidateTag('trade-block', { expire: 0 });
+
+    await logSystemEvent(
+      opts.actorCoach,
+      opts.actorTeam,
+      'IMPORT_PLAYERS',
+      `Synced APCF players (${result.year}): ${playersResult.message}`,
+      opts.leagueId,
+    );
+    if (irRestored > 0) {
+      await logSystemEvent(
+        opts.actorCoach,
+        opts.actorTeam,
+        'IR_FLAGS_RESTORED',
+        `Restored isIR flag for ${irRestored} player(s) after APCF sync`,
+        opts.leagueId,
+      );
+    }
+
+    playersSummary = {
+      synced: true,
+      message: playersResult.message,
+      irRestored,
+    };
+  }
+
+  return {
+    ...result,
+    players: playersSummary,
   };
 }

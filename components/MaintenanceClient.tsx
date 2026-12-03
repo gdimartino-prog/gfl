@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useConfirm } from "@/components/ConfirmDialog";
+import ApcfFolderSync from "@/components/ApcfFolderSync";
 import Link from "next/link";
 import { UploadCloud, File as FileIcon, X, Save, RefreshCw, UserCheck, UserX, Clock, Users, Plus, Pencil, ChevronDown, ChevronRight, CalendarDays, Trash2, Trophy, ClipboardList, Bell, Search, Eye, Terminal } from "lucide-react";
 
@@ -944,6 +945,9 @@ const MaintenanceClient = ({ isSuperuser = false }: { isSuperuser?: boolean }) =
           </div>
         </div>
       </div>
+
+      {/* Action! PC Football Folder Sync */}
+      <ApcfFolderSync defaultYear={scheduleYear} />
 
       {/* File Upload Section */}
       <form onSubmit={handleSubmit}>

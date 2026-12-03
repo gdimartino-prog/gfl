@@ -14,9 +14,12 @@ import {
   pickLatestSeasonDir,
   validateApcfPayload,
   parseTeamShortcodes,
+  parsePlayerRecord,
   parseTeamRosterFile,
   parseFreeAgentsFile,
   buildApcfPlayersCsv,
+  inferSeasonYear,
+  parseApcfBinaryBundle,
 } from '../lib/apcfParser';
 
 function buildCityBuffer(entries: { div: number; slot: number; name: string }[]): Buffer {
@@ -368,4 +371,133 @@ test('parseFreeAgentsFile includes only 0xff owner records and buildApcfPlayersC
   assert.equal(lines.length, 2);
   assert.ok(lines[0].startsWith('team,first,last,age,offense,defense,special,'));
   assert.ok(lines[1].includes('"John ""Ace"""'));
+});
+
+function toOffsetUint8Array(buf: Buffer, byteOffset = 16): Uint8Array {
+  const backing = new ArrayBuffer(buf.length + byteOffset + 8);
+  const view = new Uint8Array(backing, byteOffset, buf.length);
+  view.set(buf);
+  return view;
+}
+
+test('pure Uint8Array views with non-zero byteOffset decode identically to Buffer', () => {
+  const cityBuf = buildCityBuffer([
+    { div: 0, slot: 1, name: 'Old Bridge' },
+    { div: 1, slot: 1, name: 'Fur Peace' },
+  ]);
+  const teamMap = parseTeams(toOffsetUint8Array(cityBuf, 13), ['East', 'Central']);
+  assert.equal(teamMap.get(0x01)?.name, 'Old Bridge');
+  assert.equal(teamMap.get(0x11)?.name, 'Fur Peace');
+
+  const skedBuf = buildSkedRecord({ status: 'P', week: 3, homeId: 0x01, roadId: 0x11, score: '24-17' });
+  const parsedSked = parseSked(toOffsetUint8Array(skedBuf, 21), teamMap);
+  assert.equal(parsedSked.games[0].roadTeam, 'Fur Peace');
+  assert.equal(parsedSked.games[0].homeTeam, 'Old Bridge');
+  assert.equal(parsedSked.games[0].roadScore, 24);
+  assert.equal(parsedSked.games[0].homeScore, 17);
+
+  const teamsBuf = Buffer.alloc(16 * TEAM_RECORD_SIZE, 0x00);
+  teamsBuf.write('OBG', 0 * TEAM_RECORD_SIZE + 52, 'latin1');
+  const shorts = parseTeamShortcodes(toOffsetUint8Array(teamsBuf, 9), teamMap);
+  assert.equal(shorts.get(0x01), 'OBG');
+
+  const rec = buildPlayerRec({
+    ownerByte: 1,
+    name: 'Smith-Njigba,Jaxon',
+    age: 24,
+    offense: 'WR',
+    uniform: 11,
+    salary: 9500,
+    rushYards: -7,
+    rushLong: -4,
+    receiving: 11,
+  });
+
+  const singleRow = parsePlayerRecord(toOffsetUint8Array(rec, 16), 'OBG');
+  assert.ok(singleRow);
+  assert.equal(singleRow.salary, '9500');
+  assert.equal(singleRow.rushYards, '-7');
+  assert.equal(singleRow.rushLong, '-4');
+  assert.equal(singleRow.receiving, '10+');
+
+  const rosterRows = parseTeamRosterFile(toOffsetUint8Array(rec, 19), 'OBG');
+  assert.equal(rosterRows.length, 1);
+  assert.equal(rosterRows[0].salary, '9500');
+
+  const faRec = buildPlayerRec({
+    ownerByte: FREE_AGENT_OWNER_BYTE,
+    name: 'Agent,Free',
+    age: 27,
+    defense: 'CB',
+  });
+  const faRows = parseFreeAgentsFile(toOffsetUint8Array(faRec, 11));
+  assert.equal(faRows.length, 1);
+  assert.equal(faRows[0].team, 'FA');
+  assert.equal(faRows[0].last, 'Agent');
+});
+
+test('parseApcfBinaryBundle handles full mixed-case folders, partial folders, and missing required files', () => {
+  const cityBuf = buildCityBuffer([
+    { div: 0, slot: 1, name: 'Old Bridge' },
+    { div: 1, slot: 1, name: 'Fur Peace' },
+  ]);
+  const skedBuf = buildSkedRecord({ status: 'P', week: 1, homeId: 0x01, roadId: 0x11, score: '17-20' });
+  const teamsBuf = Buffer.alloc(32 * TEAM_RECORD_SIZE, 0x00);
+  teamsBuf.write('OBG', 0 * TEAM_RECORD_SIZE + 52, 'latin1');
+  teamsBuf.write('FPR', 16 * TEAM_RECORD_SIZE + 52, 'latin1');
+
+  const obgPlayer = buildPlayerRec({ ownerByte: 1, name: 'Prescott,Dak', age: 32, offense: 'QB', salary: 8000 });
+  const fprPlayer = buildPlayerRec({ ownerByte: 1, name: 'Chase,JaMarr', age: 25, offense: 'WR', salary: 9000 });
+  const faPlayer = buildPlayerRec({ ownerByte: FREE_AGENT_OWNER_BYTE, name: 'Tucker,Justin', age: 35, special: 'K', salary: 1200 });
+
+  const fullFiles = new Map<string, Uint8Array>([
+    ['division', new Uint8Array(Buffer.from('"East"\r\n"Central"\r\n', 'latin1'))],
+    ['City', toOffsetUint8Array(cityBuf, 7)],
+    ['SKED', toOffsetUint8Array(skedBuf, 5)],
+    ['teams', toOffsetUint8Array(teamsBuf, 3)],
+    ['agents', toOffsetUint8Array(faPlayer, 11)],
+    ['fb3.1', toOffsetUint8Array(obgPlayer, 13)],
+    ['FB3.17', toOffsetUint8Array(fprPlayer, 17)],
+  ]);
+
+  const fullResult = parseApcfBinaryBundle(fullFiles);
+  assert.equal(fullResult.teams.length, 2);
+  assert.equal(fullResult.games.length, 1);
+  assert.equal(fullResult.playedCount, 1);
+  assert.equal(fullResult.players.available, true);
+  if (fullResult.players.available) {
+    assert.equal(fullResult.players.rosteredCount, 2);
+    assert.equal(fullResult.players.freeAgentCount, 1);
+    assert.equal(fullResult.players.totalCount, 3);
+    assert.ok(fullResult.players.playersCsv.includes('OBG,Dak,Prescott'));
+    assert.ok(fullResult.players.playersCsv.includes('FPR,JaMarr,Chase'));
+    assert.ok(fullResult.players.playersCsv.includes('FA,Justin,Tucker'));
+  }
+
+  const partialFiles = new Map<string, Uint8Array>([
+    ['DIVISION', new Uint8Array(Buffer.from('"East"\r\n"Central"\r\n', 'latin1'))],
+    ['CITY', toOffsetUint8Array(cityBuf, 4)],
+    ['SKED', toOffsetUint8Array(skedBuf, 4)],
+  ]);
+  const partialResult = parseApcfBinaryBundle(partialFiles);
+  assert.equal(partialResult.games.length, 1);
+  assert.equal(partialResult.players.available, false);
+  if (!partialResult.players.available) {
+    assert.ok(partialResult.players.missingFiles.includes('TEAMS'));
+    assert.ok(partialResult.players.missingFiles.includes('AGENTS'));
+    assert.ok(partialResult.players.missingFiles.includes('FB3.1'));
+  }
+
+  const missingSked = new Map<string, Uint8Array>([
+    ['DIVISION', new Uint8Array(Buffer.from('"East"\r\n', 'latin1'))],
+    ['CITY', toOffsetUint8Array(cityBuf, 4)],
+  ]);
+  assert.throws(() => parseApcfBinaryBundle(missingSked), /SKED/);
+});
+
+test('inferSeasonYear extracts valid 4-digit season years and rejects invalid inputs', () => {
+  assert.equal(inferSeasonYear('GFL2026'), 2026);
+  assert.equal(inferSeasonYear('Season_2027_Final'), 2027);
+  assert.equal(inferSeasonYear('NoYear'), null);
+  assert.equal(inferSeasonYear('GFL1995'), null);
 });
