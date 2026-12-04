@@ -20581,5 +20581,104 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n❌ Tetbury @ Newark Bay - 🚨 PAST "
+  },
+  {
+    "id": 2288,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T20:56:17.445Z",
+    "coach": "APCF Sync",
+    "team": "System",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (0 updated, 0 inserted, 153 unchanged), standings (18 updated, 0 unchanged)"
+  },
+  {
+    "id": 2289,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T20:56:21.607Z",
+    "coach": "APCF Sync",
+    "team": "System",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2213 players."
+  },
+  {
+    "id": 2290,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T20:56:21.615Z",
+    "coach": "APCF Sync",
+    "team": "System",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2291,
+    "leagueId": 2,
+    "timestamp": "2026-12-03T21:02:32.702Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2292,
+    "leagueId": 2,
+    "timestamp": "2026-12-03T21:03:10.051Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2293,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T21:26:02.935Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (0 updated, 0 inserted, 153 unchanged), standings (0 updated, 18 unchanged)"
+  },
+  {
+    "id": 2294,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T21:26:06.770Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2213 players."
+  },
+  {
+    "id": 2295,
+    "leagueId": 1,
+    "timestamp": "2026-12-03T21:26:06.775Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2296,
+    "leagueId": 2,
+    "timestamp": "2026-12-03T21:30:43.502Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2297,
+    "leagueId": 1,
+    "timestamp": "2026-12-04T13:00:14.523Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 11"
+  },
+  {
+    "id": 2298,
+    "leagueId": 1,
+    "timestamp": "2026-12-04T13:00:15.108Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n❌ Tetbury @ Newark Bay - 🚨 PAST "
   }
 ]
