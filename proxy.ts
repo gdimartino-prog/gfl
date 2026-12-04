@@ -15,7 +15,7 @@ export const proxy = auth((req) => {
     return new NextResponse(null, { status: 404 });
   }
 
-  const isLoggedIn = !!req.auth;
+  const isLoggedIn = Boolean(req.auth && typeof req.auth === "object" && "user" in req.auth && req.auth.user?.id);
   const isAuthPage = pathname.startsWith("/login");
 
   // Redirect to signin if accessing protected routes while logged out

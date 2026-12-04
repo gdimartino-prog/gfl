@@ -29,7 +29,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           // Per-IP throttle to blunt credential brute-forcing. Keyed on IP (not
           // IP+username) so rotating usernames — or submitting an email vs the
           // team name they resolve to — can't reset the budget.
-          const ip = (request?.headers?.get('x-forwarded-for')?.split(',')[0] || 'unknown').trim();
+          const ip = (
+            request?.headers?.get('x-real-ip') ||
+            request?.headers?.get('x-forwarded-for')?.split(',')[0] ||
+            'unknown'
+          ).trim();
           const rl = tokenBucket(`login:${ip}`, 8, 600);
           if (!rl.ok) {
             // Record at most one audit row per IP per window. Every rejected

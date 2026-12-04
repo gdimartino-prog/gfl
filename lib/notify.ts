@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { Resend } from 'resend';
 import { revalidateTag } from 'next/cache';
 import { logSystemEvent } from './db-helpers';
@@ -29,7 +29,7 @@ function getResendClient(apiKey: string): Resend {
   return _resend.client;
 }
 
-let _transporter: nodemailer.Transporter | null = null;
+let _transporter: Transporter | null = null;
 function getTransporter() {
   if (!_transporter) {
     const user = (process.env.GMAIL_USER || MY_EMAIL).trim();
