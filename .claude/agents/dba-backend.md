@@ -23,6 +23,8 @@ Write schema definitions (`schema.ts`), backend logic (`/lib` and `app/api/`), a
 - Always accept optional `leagueId: number = 1` in `/lib` functions and resolve `await getLeagueId()` in API routes
 - Compare `teamshort` case-insensitively in SQL: `sql\`upper(\${teams.teamshort}) = \${code.toUpperCase()}\``
 - Use `isPrivileged()` from `lib/auth.ts` for admin/commissioner checks (never trust JWT `role` alone or call `await isAdmin() || await isCommissioner()`)
+- In `proxy.ts`, verify explicit `req.auth?.user?.id` (never bare `!!req.auth`); in `auth.ts` rate limiting, prefer `x-real-ip` before `x-forwarded-for`
+- Preserve `poweredByHeader: false` and the HTTP security headers (`Content-Security-Policy`, `XFO`, `XCTO`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`
 - Use `unstable_cache` pattern for read-heavy `/lib` functions and bust with `revalidateTag(tag, 'max')` (two arguments required in Next.js 16)
 - Use `Cache-Control: private, max-age=N` (never `s-maxage`) on league-scoped API routes
 - Always `await` all `notify*()` and `logSystemEvent()` calls before returning from a route

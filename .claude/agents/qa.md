@@ -20,8 +20,10 @@ Review code changes for correctness, security, and quality, and perform browser-
 
 ## Step 1 — Automated Checks (Skip if parent already passed `verify:prepush`)
 1. `npm run lint` — report all ESLint errors and warnings
-2. `npm test` — report any unit test failures
-3. `npm run build` — report any TypeScript or build errors
+2. `npm run semgrep` — report exact Semgrep SAST finding count
+3. `npm test` — report any unit test failures
+4. `npm run build` — report any TypeScript or build errors
+5. `npm audit --omit=dev` (when `package.json` or lockfiles change) — block on any Critical/High prod CVE
 
 ---
 
@@ -52,10 +54,11 @@ Check changed files for:
 - **Full Regression:** Test all pages below.
 
 ### Test Accounts
-| Role          | Username | Password | Notes |
-|---------------|----------|----------|-------|
-| Superuser     | admin    | gfl2020  | Env var superuser — always works |
-| Admin coach   | vico     | gfl2222  | Team name "Vico", teamshort "VV" |
+Use credentials from `.env.local` (never hardcode or commit passwords in `qa.md` or public repo docs):
+| Role          | Env Source                                          | Notes |
+|---------------|-----------------------------------------------------|-------|
+| Superuser     | `SUPERUSER_USERNAME` / `SUPERUSER_PASSWORD`         | Env-var superuser |
+| Demo / Admin  | `DEMO_USERNAME` / `DEMO_PASSWORD` (league 2 / Vico) | Use test/demo league credentials |
 
 **Auth rules:** Login username must match `teams.name` (case-insensitive) or email, NOT `teamshort`.
 
@@ -73,7 +76,7 @@ Check changed files for:
 #### `/login`
 - [ ] Page loads with login form
 - [ ] Submit with wrong password — verify error shown
-- [ ] Log in as `vico` / `gfl2222` or `admin` / `gfl2020` — verify redirect to home
+- [ ] Log in with valid test/demo credentials from `.env.local` — verify redirect to home
 
 #### `/` (Home)
 - [ ] Dashboard cards all render & weekly schedule widget shows games
