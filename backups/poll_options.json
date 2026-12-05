@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": 24,
+    "leagueId": 2,
+    "pollId": 10,
+    "label": "Yes — Expand IR to 6 slots",
+    "sortOrder": 0,
+    "touch_dt": "2026-12-05T14:17:38.328Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 25,
+    "leagueId": 2,
+    "pollId": 10,
+    "label": "No — Keep IR at 5 slots",
+    "sortOrder": 1,
+    "touch_dt": "2026-12-05T14:17:38.328Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 26,
+    "leagueId": 2,
+    "pollId": 10,
+    "label": "Abstain",
+    "sortOrder": 2,
+    "touch_dt": "2026-12-05T14:17:38.328Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 27,
+    "leagueId": 2,
+    "pollId": 11,
+    "label": "Yes — 12-hour clock in Rounds 3+",
+    "sortOrder": 0,
+    "touch_dt": "2026-12-05T14:17:38.390Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 28,
+    "leagueId": 2,
+    "pollId": 11,
+    "label": "No — Keep 16-hour clock",
+    "sortOrder": 1,
+    "touch_dt": "2026-12-05T14:17:38.390Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 29,
+    "leagueId": 2,
+    "pollId": 12,
+    "label": "Last Weekend of April",
+    "sortOrder": 0,
+    "touch_dt": "2026-12-05T14:17:38.469Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 30,
+    "leagueId": 2,
+    "pollId": 12,
+    "label": "First Weekend of May",
+    "sortOrder": 1,
+    "touch_dt": "2026-12-05T14:17:38.469Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 31,
+    "leagueId": 2,
+    "pollId": 12,
+    "label": "Second Weekend of May",
+    "sortOrder": 2,
+    "touch_dt": "2026-12-05T14:17:38.469Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 32,
+    "leagueId": 2,
+    "pollId": 13,
+    "label": "Last Weekend of April",
+    "sortOrder": 0,
+    "touch_dt": "2026-12-05T14:17:38.560Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 33,
+    "leagueId": 2,
+    "pollId": 13,
+    "label": "First Weekend of May",
+    "sortOrder": 1,
+    "touch_dt": "2026-12-05T14:17:38.560Z",
+    "touch_id": "seed-demo"
+  }
+]

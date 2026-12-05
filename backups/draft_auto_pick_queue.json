@@ -36,18 +36,6 @@
     "touch_id": "NBT"
   },
   {
-    "id": 24,
-    "leagueId": 2,
-    "teamId": 98,
-    "playerId": 22832,
-    "year": 2026,
-    "draftType": "free_agent",
-    "sortOrder": 0,
-    "createdAt": "2026-10-18T16:06:00.003Z",
-    "touch_dt": "2026-10-18T16:06:00.003Z",
-    "touch_id": "VV"
-  },
-  {
     "id": 25,
     "leagueId": 1,
     "teamId": 52,
@@ -82,5 +70,77 @@
     "createdAt": "2026-11-09T21:14:16.002Z",
     "touch_dt": "2026-11-09T21:14:16.002Z",
     "touch_id": "TC"
+  },
+  {
+    "id": 34,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 29242,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 0,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 35,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 28734,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 1,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 36,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 27796,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 2,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 37,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 27930,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 3,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 38,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 28434,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 4,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
+  },
+  {
+    "id": 39,
+    "leagueId": 2,
+    "teamId": 98,
+    "playerId": 27370,
+    "year": 2026,
+    "draftType": "free_agent",
+    "sortOrder": 5,
+    "createdAt": "2026-12-05T14:17:37.845Z",
+    "touch_dt": "2026-12-05T14:17:38.834Z",
+    "touch_id": "seed-demo"
   }
 ]

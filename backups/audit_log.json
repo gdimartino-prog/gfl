@@ -20680,5 +20680,995 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n❌ Tetbury @ Newark Bay - 🚨 PAST "
+  },
+  {
+    "id": 2299,
+    "leagueId": 1,
+    "timestamp": "2026-12-04T14:55:34.285Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2300,
+    "leagueId": 1,
+    "timestamp": "2026-12-05T01:56:12.889Z",
+    "coach": "Mike Fullen",
+    "team": "TT",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded TETBURY.COA"
+  },
+  {
+    "id": 2301,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:14:40.282Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2302,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:16.765Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #91 EXPIRATION"
+  },
+  {
+    "id": 2303,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:17.135Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #92 EXPIRATION"
+  },
+  {
+    "id": 2304,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:17.684Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #93 EXPIRATION"
+  },
+  {
+    "id": 2305,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:18.014Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #94 EXPIRATION"
+  },
+  {
+    "id": 2306,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:18.246Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #95 EXPIRATION"
+  },
+  {
+    "id": 2307,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:18.464Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #96 EXPIRATION"
+  },
+  {
+    "id": 2308,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:18.719Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #97 EXPIRATION"
+  },
+  {
+    "id": 2309,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:18.966Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #98 EXPIRATION"
+  },
+  {
+    "id": 2310,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:19.375Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #99 EXPIRATION"
+  },
+  {
+    "id": 2311,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:19.727Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #100 EXPIRATION"
+  },
+  {
+    "id": 2312,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:20.000Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #101 EXPIRATION"
+  },
+  {
+    "id": 2313,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:20.207Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #102 EXPIRATION"
+  },
+  {
+    "id": 2314,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:20.454Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #103 EXPIRATION"
+  },
+  {
+    "id": 2315,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:20.683Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #104 EXPIRATION"
+  },
+  {
+    "id": 2316,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:20.918Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #105 EXPIRATION"
+  },
+  {
+    "id": 2317,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:21.176Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #106 EXPIRATION"
+  },
+  {
+    "id": 2318,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:21.402Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #107 EXPIRATION"
+  },
+  {
+    "id": 2319,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:21.637Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R6): Pick #108 EXPIRATION"
+  },
+  {
+    "id": 2320,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:21.845Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #109 EXPIRATION"
+  },
+  {
+    "id": 2321,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:22.055Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #110 EXPIRATION"
+  },
+  {
+    "id": 2322,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:22.288Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #111 EXPIRATION"
+  },
+  {
+    "id": 2323,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:22.491Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #112 EXPIRATION"
+  },
+  {
+    "id": 2324,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:22.721Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #113 EXPIRATION"
+  },
+  {
+    "id": 2325,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:22.954Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #114 EXPIRATION"
+  },
+  {
+    "id": 2326,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:23.172Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #115 EXPIRATION"
+  },
+  {
+    "id": 2327,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:23.449Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #116 EXPIRATION"
+  },
+  {
+    "id": 2328,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:23.690Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #117 EXPIRATION"
+  },
+  {
+    "id": 2329,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:23.990Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #118 EXPIRATION"
+  },
+  {
+    "id": 2330,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:24.198Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #119 EXPIRATION"
+  },
+  {
+    "id": 2331,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:24.407Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #120 EXPIRATION"
+  },
+  {
+    "id": 2332,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:24.614Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #121 EXPIRATION"
+  },
+  {
+    "id": 2333,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:24.897Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #122 EXPIRATION"
+  },
+  {
+    "id": 2334,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:25.128Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #123 EXPIRATION"
+  },
+  {
+    "id": 2335,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:25.355Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #124 EXPIRATION"
+  },
+  {
+    "id": 2336,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:25.638Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #125 EXPIRATION"
+  },
+  {
+    "id": 2337,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:25.847Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R7): Pick #126 EXPIRATION"
+  },
+  {
+    "id": 2338,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:26.053Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #127 EXPIRATION"
+  },
+  {
+    "id": 2339,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:26.238Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #128 EXPIRATION"
+  },
+  {
+    "id": 2340,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:26.444Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #129 EXPIRATION"
+  },
+  {
+    "id": 2341,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:26.696Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #130 EXPIRATION"
+  },
+  {
+    "id": 2342,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:26.910Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #131 EXPIRATION"
+  },
+  {
+    "id": 2343,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:27.126Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #132 EXPIRATION"
+  },
+  {
+    "id": 2344,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:27.410Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #133 EXPIRATION"
+  },
+  {
+    "id": 2345,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:27.625Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #134 EXPIRATION"
+  },
+  {
+    "id": 2346,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:27.859Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #135 EXPIRATION"
+  },
+  {
+    "id": 2347,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:28.082Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #136 EXPIRATION"
+  },
+  {
+    "id": 2348,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:28.294Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #137 EXPIRATION"
+  },
+  {
+    "id": 2349,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:28.510Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #138 EXPIRATION"
+  },
+  {
+    "id": 2350,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:28.738Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #139 EXPIRATION"
+  },
+  {
+    "id": 2351,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:28.943Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #140 EXPIRATION"
+  },
+  {
+    "id": 2352,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:29.158Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #141 EXPIRATION"
+  },
+  {
+    "id": 2353,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:29.372Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #142 EXPIRATION"
+  },
+  {
+    "id": 2354,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:29.584Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #143 EXPIRATION"
+  },
+  {
+    "id": 2355,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:29.806Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R8): Pick #144 EXPIRATION"
+  },
+  {
+    "id": 2356,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:30.069Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #145 EXPIRATION"
+  },
+  {
+    "id": 2357,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:30.274Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #146 EXPIRATION"
+  },
+  {
+    "id": 2358,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:30.504Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #147 EXPIRATION"
+  },
+  {
+    "id": 2359,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:30.732Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #148 EXPIRATION"
+  },
+  {
+    "id": 2360,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:30.922Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #149 EXPIRATION"
+  },
+  {
+    "id": 2361,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:31.153Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #150 EXPIRATION"
+  },
+  {
+    "id": 2362,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:31.397Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #151 EXPIRATION"
+  },
+  {
+    "id": 2363,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:31.621Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #152 EXPIRATION"
+  },
+  {
+    "id": 2364,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:31.880Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #153 EXPIRATION"
+  },
+  {
+    "id": 2365,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:32.142Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #154 EXPIRATION"
+  },
+  {
+    "id": 2366,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:34.936Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #155 EXPIRATION"
+  },
+  {
+    "id": 2367,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:35.189Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #156 EXPIRATION"
+  },
+  {
+    "id": 2368,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:35.391Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #157 EXPIRATION"
+  },
+  {
+    "id": 2369,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:35.601Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #158 EXPIRATION"
+  },
+  {
+    "id": 2370,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:35.905Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #159 EXPIRATION"
+  },
+  {
+    "id": 2371,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:36.104Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #160 EXPIRATION"
+  },
+  {
+    "id": 2372,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:36.319Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #161 EXPIRATION"
+  },
+  {
+    "id": 2373,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:36.543Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R9): Pick #162 EXPIRATION"
+  },
+  {
+    "id": 2374,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:36.741Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #163 EXPIRATION"
+  },
+  {
+    "id": 2375,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:36.931Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #164 EXPIRATION"
+  },
+  {
+    "id": 2376,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:37.137Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #165 EXPIRATION"
+  },
+  {
+    "id": 2377,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:37.374Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #166 EXPIRATION"
+  },
+  {
+    "id": 2378,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:37.588Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #167 EXPIRATION"
+  },
+  {
+    "id": 2379,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:37.840Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #168 EXPIRATION"
+  },
+  {
+    "id": 2380,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:38.052Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #169 EXPIRATION"
+  },
+  {
+    "id": 2381,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:38.553Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #170 EXPIRATION"
+  },
+  {
+    "id": 2382,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:38.954Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #171 EXPIRATION"
+  },
+  {
+    "id": 2383,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:39.282Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #172 EXPIRATION"
+  },
+  {
+    "id": 2384,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:39.548Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #173 EXPIRATION"
+  },
+  {
+    "id": 2385,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:39.778Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #174 EXPIRATION"
+  },
+  {
+    "id": 2386,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:39.982Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #175 EXPIRATION"
+  },
+  {
+    "id": 2387,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:40.224Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #176 EXPIRATION"
+  },
+  {
+    "id": 2388,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:15:40.451Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #177 EXPIRATION"
+  },
+  {
+    "id": 2389,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:14.855Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #178 EXPIRATION"
+  },
+  {
+    "id": 2390,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:15.574Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #179 EXPIRATION"
+  },
+  {
+    "id": 2391,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:15.818Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R10): Pick #180 EXPIRATION"
+  },
+  {
+    "id": 2392,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:16.048Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #181 EXPIRATION"
+  },
+  {
+    "id": 2393,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:16.606Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #182 EXPIRATION"
+  },
+  {
+    "id": 2394,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:16.859Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #183 EXPIRATION"
+  },
+  {
+    "id": 2395,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:17.083Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #184 EXPIRATION"
+  },
+  {
+    "id": 2396,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:17.301Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #185 EXPIRATION"
+  },
+  {
+    "id": 2397,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:17.532Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #186 EXPIRATION"
+  },
+  {
+    "id": 2398,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:17.755Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #187 EXPIRATION"
+  },
+  {
+    "id": 2399,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:18.027Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #188 EXPIRATION"
+  },
+  {
+    "id": 2400,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:18.258Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #189 EXPIRATION"
+  },
+  {
+    "id": 2401,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:18.567Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #190 EXPIRATION"
+  },
+  {
+    "id": 2402,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:18.793Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL DRAFT (R11): Pick #191 EXPIRATION"
+  },
+  {
+    "id": 2403,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:28.074Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL DRAFT (R11): Pick #192 EXPIRATION (You have reached your daily email sending quota.)"
+  },
+  {
+    "id": 2404,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:31.062Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL DRAFT (R11): Pick #193 EXPIRATION (You have reached your daily email sending quota.)"
+  },
+  {
+    "id": 2405,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:37.349Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL DRAFT (R11): Pick #194 EXPIRATION (You have reached your daily email sending quota.)"
+  },
+  {
+    "id": 2406,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:16:40.327Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_FAILED",
+    "details": "GFL DRAFT (R11): Pick #195 EXPIRATION (You have reached your daily email sending quota.)"
+  },
+  {
+    "id": 2407,
+    "leagueId": 2,
+    "timestamp": "2026-12-05T14:22:09.559Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2408,
+    "leagueId": 1,
+    "timestamp": "2026-12-05T14:25:45.274Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]

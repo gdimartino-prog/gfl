@@ -1,118 +1,8 @@
 [
   {
-    "id": 82,
-    "leagueId": 2,
-    "name": "Las Vegas",
-    "coach": "Carlos Rivera",
-    "teamshort": "LV",
-    "nickname": "Aces",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 83,
-    "leagueId": 2,
-    "name": "Urban",
-    "coach": "Derek Johnson",
-    "teamshort": "UF",
-    "nickname": "Foxes",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 84,
-    "leagueId": 2,
-    "name": "Tetbury",
-    "coach": "Marcus Williams",
-    "teamshort": "TT",
-    "nickname": "Titans",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 85,
-    "leagueId": 2,
-    "name": "London",
-    "coach": "Oliver Hayes",
-    "teamshort": "LM",
-    "nickname": "Monarchs",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 86,
-    "leagueId": 2,
-    "name": "LE",
-    "coach": "Nathan Brooks",
-    "teamshort": "LES",
-    "nickname": "Eagles",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 89,
-    "leagueId": 2,
-    "name": "Tampa",
-    "coach": "Brandon Lee",
-    "teamshort": "TC",
-    "nickname": "Charge",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 90,
-    "leagueId": 2,
-    "name": "Carolina",
-    "coach": "Kevin Davis",
-    "teamshort": "CT",
-    "nickname": "Thunder",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 91,
-    "leagueId": 2,
-    "name": "Newark Bay",
-    "coach": "Steven Park",
-    "teamshort": "NBT",
-    "nickname": "Tides",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 92,
-    "leagueId": 2,
-    "name": "Satriale",
-    "coach": "Tony Moretti",
-    "teamshort": "SG",
-    "nickname": "Grills",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 93,
-    "leagueId": 2,
-    "name": "LBI",
-    "coach": "Ryan Walsh",
-    "teamshort": "LBI",
-    "nickname": "Claws",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
     "id": 59,
     "leagueId": 1,
     "name": "Pyongyang",
-    "coach": "James Thurlow",
-    "teamshort": "PT",
-    "nickname": "Tigers",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 95,
-    "leagueId": 2,
-    "name": "Pyongyang ",
     "coach": "James Thurlow",
     "teamshort": "PT",
     "nickname": "Tigers",
@@ -140,13 +30,13 @@
     "status": "active"
   },
   {
-    "id": 87,
+    "id": 82,
     "leagueId": 2,
-    "name": "Amalfi",
-    "coach": "Giovanni Rossi",
-    "teamshort": "AFL",
-    "nickname": "Coast",
-    "isCommissioner": true,
+    "name": "Las Vegas",
+    "coach": "Carlos Rivera",
+    "teamshort": "LV",
+    "nickname": "Aces",
+    "isCommissioner": false,
     "status": "active"
   },
   {
@@ -170,12 +60,12 @@
     "status": "active"
   },
   {
-    "id": 55,
-    "leagueId": 1,
-    "name": "Tetbury",
-    "coach": "Mike Fullen",
-    "teamshort": "TT",
-    "nickname": "Titans",
+    "id": 85,
+    "leagueId": 2,
+    "name": "London",
+    "coach": "Oliver Hayes",
+    "teamshort": "LM",
+    "nickname": "Monarchs",
     "isCommissioner": false,
     "status": "active"
   },
@@ -206,6 +96,16 @@
     "coach": "Bob Glade",
     "teamshort": "CK",
     "nickname": "Kings",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 89,
+    "leagueId": 2,
+    "name": "Tampa",
+    "coach": "Brandon Lee",
+    "teamshort": "TC",
+    "nickname": "Charge",
     "isCommissioner": false,
     "status": "active"
   },
@@ -260,16 +160,6 @@
     "status": "active"
   },
   {
-    "id": 94,
-    "leagueId": 2,
-    "name": "Fur Peace",
-    "coach": "Chad Cooper",
-    "teamshort": "FPR",
-    "nickname": "Ranch",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
     "id": 51,
     "leagueId": 1,
     "name": "Newark Bay",
@@ -286,16 +176,6 @@
     "coach": "James Di Martino",
     "teamshort": "JJ",
     "nickname": "Jets",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 81,
-    "leagueId": 2,
-    "name": "Old Bridge",
-    "coach": "James Mitchell",
-    "teamshort": "OBG",
-    "nickname": "Generals",
     "isCommissioner": false,
     "status": "active"
   },
@@ -320,12 +200,32 @@
     "status": "active"
   },
   {
-    "id": 88,
+    "id": 55,
+    "leagueId": 1,
+    "name": "Tetbury",
+    "coach": "Mike Fullen",
+    "teamshort": "TT",
+    "nickname": "Titans",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 83,
     "leagueId": 2,
-    "name": "DC",
-    "coach": "Anthony Carter",
-    "teamshort": "DC",
-    "nickname": "Capital",
+    "name": "Urban",
+    "coach": "Derek Johnson",
+    "teamshort": "UF",
+    "nickname": "Foxes",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 84,
+    "leagueId": 2,
+    "name": "Tetbury",
+    "coach": "Marcus Williams",
+    "teamshort": "TT",
+    "nickname": "Titans",
     "isCommissioner": false,
     "status": "active"
   },
@@ -336,6 +236,36 @@
     "coach": "Alex Matsikoudis",
     "teamshort": "DC",
     "nickname": "D-Trains",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 86,
+    "leagueId": 2,
+    "name": "LE",
+    "coach": "Nathan Brooks",
+    "teamshort": "LES",
+    "nickname": "Eagles",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 87,
+    "leagueId": 2,
+    "name": "Amalfi",
+    "coach": "Giovanni Rossi",
+    "teamshort": "AFL",
+    "nickname": "Coast",
+    "isCommissioner": true,
+    "status": "active"
+  },
+  {
+    "id": 81,
+    "leagueId": 2,
+    "name": "Old Bridge",
+    "coach": "James Mitchell",
+    "teamshort": "OBG",
+    "nickname": "Generals",
     "isCommissioner": false,
     "status": "active"
   },
@@ -358,26 +288,6 @@
     "nickname": "Gargoyles",
     "isCommissioner": false,
     "status": "inactive"
-  },
-  {
-    "id": 96,
-    "leagueId": 2,
-    "name": "Kigali",
-    "coach": "Samuel Osei",
-    "teamshort": "Kig",
-    "nickname": "Kings",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 97,
-    "leagueId": 2,
-    "name": "Crimson",
-    "coach": "Robert Gaines",
-    "teamshort": "CK",
-    "nickname": "Kings",
-    "isCommissioner": false,
-    "status": "active"
   },
   {
     "id": 122,
@@ -790,6 +700,26 @@
     "status": "active"
   },
   {
+    "id": 96,
+    "leagueId": 2,
+    "name": "Kigali",
+    "coach": "Samuel Osei",
+    "teamshort": "Kig",
+    "nickname": "Kings",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 97,
+    "leagueId": 2,
+    "name": "Crimson",
+    "coach": "Robert Gaines",
+    "teamshort": "CK",
+    "nickname": "Kings",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
     "id": 140,
     "leagueId": 3,
     "name": "San Francisco",
@@ -816,6 +746,76 @@
     "coach": "Ian Mallet",
     "teamshort": "SEA",
     "nickname": "Seahawks",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 91,
+    "leagueId": 2,
+    "name": "Newark Bay",
+    "coach": "Steven Park",
+    "teamshort": "NBT",
+    "nickname": "Tides",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 92,
+    "leagueId": 2,
+    "name": "Satriale",
+    "coach": "Tony Moretti",
+    "teamshort": "SG",
+    "nickname": "Grills",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 93,
+    "leagueId": 2,
+    "name": "LBI",
+    "coach": "Ryan Walsh",
+    "teamshort": "LBI",
+    "nickname": "Claws",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 94,
+    "leagueId": 2,
+    "name": "Fur Peace",
+    "coach": "Chad Cooper",
+    "teamshort": "FPR",
+    "nickname": "Ranch",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 95,
+    "leagueId": 2,
+    "name": "Pyongyang",
+    "coach": "Eddie Grant",
+    "teamshort": "PT",
+    "nickname": "Tigers",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 90,
+    "leagueId": 2,
+    "name": "Carolina",
+    "coach": "Kevin Davis",
+    "teamshort": "CT",
+    "nickname": "Thunder",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 88,
+    "leagueId": 2,
+    "name": "DC",
+    "coach": "Anthony Carter",
+    "teamshort": "DC",
+    "nickname": "Capital",
     "isCommissioner": false,
     "status": "active"
   }
