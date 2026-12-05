@@ -52,8 +52,8 @@ export async function sendEmail({ subject, html, text, leagueId }: {
   leagueId?: number;
 }): Promise<boolean> {
   const targetLeague = leagueId ?? 1;
-  if (targetLeague === 2) {
-    console.log('[notify] skipping email for Demo league (leagueId=2):', subject);
+  if (targetLeague !== 1) {
+    console.log('[notify] skipping group email for non-GFL leagueId:', targetLeague, subject);
     return false;
   }
   const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
@@ -140,6 +140,10 @@ export async function sendDirectEmail({
   leagueId: number;
   auditDetail: string;
 }): Promise<boolean> {
+  if (leagueId === 2) {
+    console.log('[notify] skipping direct email for Demo league (leagueId=2)');
+    return false;
+  }
   if (!to || /[\r\n,;<>]/.test(to) || /[\r\n]/.test(subject) || !to.trim()) {
     return false;
   }
@@ -210,8 +214,8 @@ export async function sendDirectEmail({
 
 export async function sendWhatsApp(message: string, leagueId?: number): Promise<boolean> {
   const targetLeague = leagueId ?? 1;
-  if (targetLeague === 2) {
-    console.log('[notify] skipping WhatsApp for Demo league (leagueId=2)');
+  if (targetLeague !== 1) {
+    console.log('[notify] skipping WhatsApp for non-GFL leagueId:', targetLeague);
     return false;
   }
   if (!SEND_WHATSAPP) {
