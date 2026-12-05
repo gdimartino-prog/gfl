@@ -17,6 +17,9 @@ export async function POST() {
 
   try {
     const leagueId = await getLeagueId();
+    if (leagueId === 2) {
+      return NextResponse.json({ skipped: 'demo league clock paused' });
+    }
 
     const [draftYearRow, draftStartDate] = await Promise.all([
       db.select({ value: rules.value })

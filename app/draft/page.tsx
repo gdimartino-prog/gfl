@@ -221,8 +221,10 @@ const handleUndoMyPick = async () => {
   }, [picks]);
 
   // Real-time draft synchronization: poll board every 3s while a pick is active on the clock
+  // (skipped when the clock is paused, e.g. Demo league)
   useEffect(() => {
-    if (!onClockPick) return;
+    const isClockPaused = (onClockPick as { clockMinutes?: number | null } | undefined)?.clockMinutes === 0;
+    if (!onClockPick || isClockPaused) return;
     const interval = setInterval(() => {
       loadData(false);
     }, 3000);

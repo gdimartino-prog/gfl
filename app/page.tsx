@@ -103,7 +103,7 @@ export default async function HomePage() {
       color: 'border-indigo-500',
       protected: true
     },
-    {
+    ...(leagueId === 1 ? [{
       title: 'Training',
       desc: 'Find nearby recovery facilities for player "rehabilitation".',
       href: 'https://www.google.com/search?q=asian+massage+spa+near+me',
@@ -111,7 +111,7 @@ export default async function HomePage() {
       color: 'border-emerald-500',
       isExternal: true,
       protected: false
-    },
+    }] : []),
     ...(session ? [{
       title: `Classic ${leagueSlug ? leagueSlug + ' ' : ''}Site`,
       desc: legacyUrl ? 'Access legacy records, old standings, and historical data.' : 'Classic site not configured — set the URL in Commissioner settings.',
@@ -157,7 +157,7 @@ export default async function HomePage() {
     },
     ...(photosResource?.url ? [{
       title: 'Player Photos',
-      desc: 'Download Action PC Football player headshots for all GFL rosters (106×116 px).',
+      desc: 'Download Action PC Football player headshots for league rosters (106×116 px).',
       href: photosResource.url,
       icon: '📸',
       color: 'border-violet-500',

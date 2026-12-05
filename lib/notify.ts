@@ -52,6 +52,10 @@ export async function sendEmail({ subject, html, text, leagueId }: {
   leagueId?: number;
 }): Promise<boolean> {
   const targetLeague = leagueId ?? 1;
+  if (targetLeague === 2) {
+    console.log('[notify] skipping email for Demo league (leagueId=2):', subject);
+    return false;
+  }
   const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '') || '';
   const provider = selectEmailProvider({ resendApiKey, gmailAppPassword });
@@ -206,6 +210,10 @@ export async function sendDirectEmail({
 
 export async function sendWhatsApp(message: string, leagueId?: number): Promise<boolean> {
   const targetLeague = leagueId ?? 1;
+  if (targetLeague === 2) {
+    console.log('[notify] skipping WhatsApp for Demo league (leagueId=2)');
+    return false;
+  }
   if (!SEND_WHATSAPP) {
     console.warn('[notify] SEND_WHATSAPP=false — skipping');
     return false;

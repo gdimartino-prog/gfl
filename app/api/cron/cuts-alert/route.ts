@@ -15,6 +15,10 @@ export async function GET(req: Request) {
     const results = [];
 
     for (const { id: leagueId } of allLeagues) {
+    if (leagueId !== 1) {
+      results.push({ leagueId, skipped: 'Notifications not configured for this league' });
+      continue;
+    }
     const rulesRows = await db.select({ rule: rules.rule, value: rules.value })
       .from(rules).where(eq(rules.leagueId, leagueId));
     const cfg: Record<string, string> = {};
@@ -98,9 +102,9 @@ export async function GET(req: Request) {
       </p>
     </div>`;
 
-    await sendEmail({ subject: `URGENT: GFL Roster Requirements (${countdownText})`, html });
+    await sendEmail({ subject: `URGENT: GFL Roster Requirements (${countdownText})`, html, leagueId });
     const names = pendingTeams.map(t => t.fullName).join(', ');
-    await sendWhatsApp(`🚨 *GFL ROSTER ALERT*\nTime Left: ${countdownText}\n\n*Pending:* ${names}\n\n🔗 ${GFL_URL}/cuts`);
+    await sendWhatsApp(`🚨 *GFL ROSTER ALERT*\nTime Left: ${countdownText}\n\n*Pending:* ${names}\n\n🔗 ${GFL_URL}/cuts`, leagueId);
     results.push({ leagueId, sent: true, pending: pendingTeams.length });
     } // end league loop
 

@@ -28,6 +28,10 @@ export async function GET(req: Request) {
     for (const draftYearRule of draftYearRules) {
       const leagueId = draftYearRule.leagueId;
       if (!leagueId) continue;
+      if (leagueId === 2) {
+        results.push({ leagueId, skipped: 'demo league' });
+        continue;
+      }
       const draftYear = parseInt(draftYearRule.value || '0');
       if (!draftYear) continue;
       if (draftYear > new Date().getFullYear()) {

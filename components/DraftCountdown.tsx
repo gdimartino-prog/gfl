@@ -37,8 +37,10 @@ export function useDraftCountdown(opts: {
   draftStartDate: Date | null;
   onExpire?: () => void;
   onStart?: () => void;
-}): { timeLeft: string; progress: number; isScheduledFuture: boolean } {
+}): { timeLeft: string; progress: number; isScheduledFuture: boolean; isPaused: boolean } {
   const { onClockPick, previousPick, draftStartDate, onExpire, onStart } = opts;
+  const rawClockMins = (onClockPick as { clockMinutes?: number | null } | null | undefined)?.clockMinutes;
+  const isPaused = rawClockMins === 0;
   const [timeLeft, setTimeLeft] = useState('00:00:00');
   const [progress, setProgress] = useState(100);
   const [isScheduledFuture, setIsScheduledFuture] = useState(false);
@@ -58,7 +60,7 @@ export function useDraftCountdown(opts: {
   }, [onClockPick?.overall]);
 
   useEffect(() => {
-    if (!onClockPick) return;
+    if (!onClockPick || isPaused) return;
 
     // Future scheduled start — count down to it, then reload the board.
     if (scheduledAtMs !== null && scheduledAtMs > Date.now()) {
@@ -114,12 +116,13 @@ export function useDraftCountdown(opts: {
     computeAndSet();
     const id = setInterval(computeAndSet, 1000);
     return () => clearInterval(id);
-  }, [onClockPick, scheduledAtMs, previousPick, draftStartDate, onExpire, onStart]);
+  }, [onClockPick, isPaused, scheduledAtMs, previousPick, draftStartDate, onExpire, onStart]);
 
   return {
-    timeLeft,
-    progress,
-    isScheduledFuture,
+    timeLeft: isPaused ? 'PAUSED' : timeLeft,
+    progress: isPaused ? 100 : progress,
+    isScheduledFuture: isPaused ? false : isScheduledFuture,
+    isPaused,
   };
 }
 
@@ -142,24 +145,30 @@ export function DraftClock({
       .catch(() => loadData?.(true));
   }, [loadData]);
 
-  const { timeLeft, progress, isScheduledFuture } = useDraftCountdown({
+  const { timeLeft, progress, isScheduledFuture, isPaused } = useDraftCountdown({
     onClockPick, previousPick, draftStartDate, onExpire, onStart,
   });
 
   return (
     <div className="bg-slate-800/50 p-8 rounded-[2.5rem] border border-slate-700 w-full md:min-w-[300px] text-center relative overflow-hidden">
-      <p className="text-5xl md:text-8xl font-mono font-black text-amber-400 tabular-nums drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+      <p className={`text-5xl md:text-8xl font-mono font-black tabular-nums ${
+        isPaused
+          ? 'text-blue-400 drop-shadow-[0_0_20px_rgba(96,165,250,0.3)]'
+          : 'text-amber-400 drop-shadow-[0_0_20px_rgba(251,191,36,0.3)]'
+      }`}>
         {timeLeft}
       </p>
       <p className="text-[10px] font-black text-slate-500 uppercase mt-4 tracking-widest">
-        {isScheduledFuture ? 'Starts In' : 'Remaining Selection Time'}
+        {isPaused ? 'Clock Paused (Demo)' : isScheduledFuture ? 'Starts In' : 'Remaining Selection Time'}
       </p>
       <div className="absolute bottom-0 left-0 w-full h-1.5 bg-slate-700/30">
         <div
           className={`h-full transition-all duration-1000 ease-linear ${
-            progress < 10
-              ? 'bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.4)]'
-              : 'bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.4)]'
+            isPaused
+              ? 'bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,0.4)]'
+              : progress < 10
+                ? 'bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.4)]'
+                : 'bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.4)]'
           }`}
           style={{ width: `${progress}%` }}
         />

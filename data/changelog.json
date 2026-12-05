@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-05-demo-league-showcase-and-paused-clock",
+    "date": "2026-12-05",
+    "category": "General",
+    "title": "Updated Demo League & Paused Demo Draft Clock",
+    "summary": "Refreshed the Demo League with full 2026 standings, schedule, roster cuts, sample polls, coaching files, and an active mid-draft board with a paused clock so prospective leagues can explore every feature without picks timing out."
+  },
+  {
     "id": "2026-12-03-apcf-folder-sync",
     "date": "2026-12-03",
     "category": "Commissioner",

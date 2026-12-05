@@ -50,7 +50,7 @@ export default async function CoachingPage() {
           </div>
           <h2 className="text-3xl font-black uppercase italic tracking-tighter text-slate-900">Restricted Access</h2>
           <p className="text-slate-500 font-bold text-sm mt-4 mb-8 leading-relaxed">
-            You must be an authenticated GFL Coach to upload gameday rosters.
+            You must be an authenticated league coach to upload gameday rosters.
           </p>
           <Link 
             href="/login" 
