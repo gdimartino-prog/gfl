@@ -420,6 +420,16 @@
     "touch_id": "maintenance"
   },
   {
+    "id": 62,
+    "leagueId": 2,
+    "year": null,
+    "rule": "current_nfl_week",
+    "value": "13",
+    "desc": "Current NFL Week",
+    "touch_dt": "2026-03-05T15:35:08.929Z",
+    "touch_id": "cron-nfl-week"
+  },
+  {
     "id": 105,
     "leagueId": 2,
     "year": null,
@@ -568,16 +578,6 @@
     "desc": "NFL week offset",
     "touch_dt": "2026-12-05T14:17:37.908Z",
     "touch_id": "seed-demo"
-  },
-  {
-    "id": 62,
-    "leagueId": 2,
-    "year": null,
-    "rule": "current_nfl_week",
-    "value": "13",
-    "desc": "Current NFL Week",
-    "touch_dt": "2026-03-05T15:35:08.929Z",
-    "touch_id": "cron-nfl-week"
   },
   {
     "id": 71,

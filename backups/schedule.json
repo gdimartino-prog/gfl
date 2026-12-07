@@ -12649,19 +12649,6 @@
     "touch_id": "maintenance"
   },
   {
-    "id": 1484,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "12",
-    "homeTeamId": 50,
-    "awayTeamId": 49,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.711Z",
-    "touch_id": "maintenance"
-  },
-  {
     "id": 1485,
     "leagueId": 1,
     "year": 2026,
@@ -14376,6 +14363,19 @@
     "is_bye": false,
     "touch_dt": "2026-05-06T14:16:49.086Z",
     "touch_id": "maintenance"
+  },
+  {
+    "id": 1484,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "12",
+    "homeTeamId": 50,
+    "awayTeamId": 49,
+    "home_score": 27,
+    "away_score": 7,
+    "is_bye": false,
+    "touch_dt": "2026-12-06T16:02:11.491Z",
+    "touch_id": "George Di Martino"
   },
   {
     "id": 2633,
