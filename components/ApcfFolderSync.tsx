@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FolderSync, FolderOpen, RefreshCw, CheckCircle2, AlertCircle } from "lucide-react";
 import {
   APCF_NEEDED_FILE_RE,
@@ -8,23 +8,18 @@ import {
   parseApcfBinaryBundle,
   type ApcfBinaryBundleResult,
 } from "@/lib/apcfParser";
-
-interface ApcfFileHandle {
-  kind: "file" | "directory";
-  name: string;
-  getFile?: () => Promise<File>;
-}
-
-interface ApcfDirectoryHandle {
-  kind: "directory";
-  name: string;
-  entries: () => AsyncIterableIterator<[string, ApcfFileHandle]>;
-}
+import {
+  clearSavedApcfFolder,
+  loadSavedApcfFolder,
+  saveApcfFolder,
+  type ApcfDirectoryHandle,
+} from "@/lib/apcfFolderStore";
 
 interface WindowWithDirPicker extends Window {
   showDirectoryPicker?: (options?: {
     id?: string;
     mode?: "read" | "readwrite";
+    startIn?: ApcfDirectoryHandle | "desktop" | "documents" | "downloads" | "music" | "pictures" | "videos";
   }) => Promise<ApcfDirectoryHandle>;
 }
 
@@ -76,11 +71,27 @@ function setStorageItem(key: string, value: string): void {
   }
 }
 
-export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }) {
+export default function ApcfFolderSync({
+  leagueId = 1,
+  defaultYear,
+}: {
+  leagueId?: number;
+  defaultYear?: string;
+}) {
   const dirInputRef = useRef<HTMLInputElement | null>(null);
+  const defaultYearRef = useRef(defaultYear);
+
+  useEffect(() => {
+    defaultYearRef.current = defaultYear;
+  }, [defaultYear]);
+
   const [status, setStatus] = useState<SyncStatus>("idle");
   const [preview, setPreview] = useState<PreviewState | null>(null);
-  const [seasonYear, setSeasonYear] = useState<string>(defaultYear || String(new Date().getFullYear()));
+  const [savedHandle, setSavedHandle] = useState<ApcfDirectoryHandle | null>(null);
+  const [seasonYear, setSeasonYear] = useState<string>(
+    defaultYear || String(new Date().getFullYear()),
+  );
+  const [editingYear, setEditingYear] = useState<boolean>(false);
   const [includePlayers, setIncludePlayers] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string>("");
   const [syncResult, setSyncResult] = useState<SyncResultSummary | null>(null);
@@ -92,63 +103,70 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
     input.setAttribute("directory", "");
   }, []);
 
-  const processParsedFolder = async (fileMap: Map<string, Uint8Array>, folderName: string) => {
-    const bundle = parseApcfBinaryBundle(fileMap);
-    const detectedYear =
-      inferSeasonYear(folderName) ??
-      (parseInt(defaultYear || "", 10) || new Date().getFullYear());
+  const processParsedFolder = useCallback(
+    async (fileMap: Map<string, Uint8Array>, folderName: string) => {
+      const bundle = parseApcfBinaryBundle(fileMap);
+      const detectedYear =
+        inferSeasonYear(folderName) ??
+        (parseInt(defaultYearRef.current || "", 10) || new Date().getFullYear());
 
-    let playersHash: string | null = null;
-    let playersUnchanged = false;
+      let playersHash: string | null = null;
+      let playersUnchanged = false;
 
-    if (bundle.players.available) {
-      playersHash = await sha256Hex(bundle.players.playersCsv);
-      if (playersHash) {
-        const storedHash = getStorageItem(`apcf-players-hash:${folderName}:${detectedYear}`);
-        playersUnchanged = storedHash === playersHash;
+      if (bundle.players.available) {
+        playersHash = await sha256Hex(bundle.players.playersCsv);
+        if (playersHash) {
+          const storedHash = getStorageItem(
+            `apcf-players-hash:${leagueId}:${folderName}:${detectedYear}`,
+          );
+          playersUnchanged = storedHash === playersHash;
+        }
+        setIncludePlayers(!playersUnchanged);
+      } else {
+        setIncludePlayers(false);
       }
-      setIncludePlayers(!playersUnchanged);
-    } else {
-      setIncludePlayers(false);
-    }
 
-    setSeasonYear(String(detectedYear));
-    setPreview({
-      folderName,
-      bundle,
-      playersHash,
-      playersUnchanged,
-    });
-    setSyncResult(null);
-    setErrorMsg("");
-    setStatus("preview");
-  };
+      setSeasonYear(String(detectedYear));
+      setEditingYear(false);
+      setPreview({
+        folderName,
+        bundle,
+        playersHash,
+        playersUnchanged,
+      });
+      setSyncResult(null);
+      setErrorMsg("");
+      setStatus("preview");
+    },
+    [leagueId],
+  );
 
-  const handlePickFolder = async () => {
-    if (status === "reading" || status === "syncing") return;
-
-    const picker =
-      typeof window !== "undefined"
-        ? (window as WindowWithDirPicker).showDirectoryPicker
-        : undefined;
-
-    if (typeof picker === "function") {
-      let dirHandle: ApcfDirectoryHandle;
-      try {
-        dirHandle = await picker({ id: "apcf-season", mode: "read" });
-      } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") {
+  const readDirectoryHandle = useCallback(
+    async (
+      dirHandle: ApcfDirectoryHandle,
+      opts?: { requestPermission?: boolean; silentPermissionError?: boolean },
+    ) => {
+      if (opts?.requestPermission && typeof dirHandle.requestPermission === "function") {
+        try {
+          const perm = await dirHandle.requestPermission({ mode: "read" });
+          if (perm !== "granted") {
+            setErrorMsg(`Permission to read "${dirHandle.name}" was not granted.`);
+            setStatus("idle");
+            return;
+          }
+        } catch (err) {
+          if (opts?.silentPermissionError) {
+            setStatus("idle");
+            return;
+          }
+          setErrorMsg(
+            err instanceof Error
+              ? err.message
+              : `Permission check failed for "${dirHandle.name}".`,
+          );
+          setStatus("error");
           return;
         }
-        // Embedded/restricted frames may throw SecurityError/NotAllowedError — fall back to <input webkitdirectory>.
-        if (dirInputRef.current) {
-          dirInputRef.current.click();
-          return;
-        }
-        setPreview(null);
-        setErrorMsg(err instanceof Error ? err.message : "Failed to open folder picker.");
-        setStatus("error");
-        return;
       }
 
       setStatus("reading");
@@ -166,10 +184,144 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
 
         await processParsedFolder(fileMap, dirHandle.name);
       } catch (err) {
+        if (err instanceof DOMException && err.name === "NotFoundError") {
+          await clearSavedApcfFolder(leagueId);
+          setSavedHandle(null);
+          setPreview(null);
+          setErrorMsg(
+            `Saved folder "${dirHandle.name}" could not be found — please select it again.`,
+          );
+          setStatus("error");
+          return;
+        }
+        if (
+          opts?.silentPermissionError &&
+          err instanceof DOMException &&
+          (err.name === "NotAllowedError" || err.name === "SecurityError")
+        ) {
+          setStatus("idle");
+          return;
+        }
         setPreview(null);
         setErrorMsg(err instanceof Error ? err.message : "Failed to read selected folder.");
         setStatus("error");
       }
+    },
+    [leagueId, processParsedFolder],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+
+    setPreview(null);
+    setSyncResult(null);
+    setErrorMsg("");
+    setEditingYear(false);
+    setStatus("idle");
+    setSavedHandle(null);
+
+    if (
+      typeof window === "undefined" ||
+      typeof (window as WindowWithDirPicker).showDirectoryPicker !== "function"
+    ) {
+      return;
+    }
+
+    (async () => {
+      const handle = await loadSavedApcfFolder(leagueId);
+      if (cancelled || !handle) return;
+
+      if (typeof handle.queryPermission === "function") {
+        try {
+          const perm = await handle.queryPermission({ mode: "read" });
+          if (cancelled) return;
+          if (perm === "denied") {
+            await clearSavedApcfFolder(leagueId);
+            return;
+          }
+          setSavedHandle(handle);
+          if (perm === "granted") {
+            await readDirectoryHandle(handle, {
+              requestPermission: false,
+              silentPermissionError: true,
+            });
+          }
+          return;
+        } catch {
+          // Fall through and surface saved handle button
+        }
+      }
+
+      if (!cancelled) {
+        setSavedHandle(handle);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [leagueId, readDirectoryHandle]);
+
+  const handleUseSavedFolder = async () => {
+    if (!savedHandle || status === "reading" || status === "syncing") return;
+    await readDirectoryHandle(savedHandle, { requestPermission: true });
+  };
+
+  const handlePickFolder = async () => {
+    if (status === "reading" || status === "syncing") return;
+
+    const picker =
+      typeof window !== "undefined"
+        ? (window as WindowWithDirPicker).showDirectoryPicker
+        : undefined;
+
+    if (typeof picker === "function") {
+      let dirHandle: ApcfDirectoryHandle;
+      try {
+        dirHandle = await picker({
+          id: "apcf-season",
+          mode: "read",
+          ...(savedHandle ? { startIn: savedHandle } : {}),
+        });
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        if (savedHandle) {
+          try {
+            dirHandle = await picker({ id: "apcf-season", mode: "read" });
+          } catch (retryErr) {
+            if (retryErr instanceof DOMException && retryErr.name === "AbortError") {
+              return;
+            }
+            // Embedded/restricted frames may throw SecurityError/NotAllowedError — fall back to <input webkitdirectory>.
+            if (dirInputRef.current) {
+              dirInputRef.current.click();
+              return;
+            }
+            setPreview(null);
+            setErrorMsg(
+              retryErr instanceof Error ? retryErr.message : "Failed to open folder picker.",
+            );
+            setStatus("error");
+            return;
+          }
+        } else {
+          // Embedded/restricted frames may throw SecurityError/NotAllowedError — fall back to <input webkitdirectory>.
+          if (dirInputRef.current) {
+            dirInputRef.current.click();
+            return;
+          }
+          setPreview(null);
+          setErrorMsg(err instanceof Error ? err.message : "Failed to open folder picker.");
+          setStatus("error");
+          return;
+        }
+      }
+
+      setSavedHandle(dirHandle);
+      void saveApcfFolder(leagueId, dirHandle);
+      await readDirectoryHandle(dirHandle);
       return;
     }
 
@@ -252,7 +404,7 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
 
       if (shouldSendPlayers && preview.playersHash && data.players?.synced) {
         setStorageItem(
-          `apcf-players-hash:${preview.folderName}:${parsedYear}`,
+          `apcf-players-hash:${leagueId}:${preview.folderName}:${parsedYear}`,
           preview.playersHash,
         );
       }
@@ -280,8 +432,11 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
     setPreview(null);
     setSyncResult(null);
     setErrorMsg("");
+    setEditingYear(false);
     setStatus("idle");
   };
+
+  const showSavedHeaderButtons = Boolean(savedHandle && (!preview || status === "done"));
 
   return (
     <section
@@ -311,33 +466,71 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
               Sync Action! PC Football Folder
             </h3>
             <p className="text-xs font-medium text-slate-600 mt-0.5">
-              Select your local season folder (e.g. <code className="font-mono text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded break-all">C:\dksports-data\football\Seasons\GFL2026</code>) to sync schedule, standings, rosters, and free agents directly without exporting CSVs.
+              Select your local season folder (e.g.{" "}
+              <code className="font-mono text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded break-all">
+                C:\dksports-data\football\Seasons\GFL2026
+              </code>
+              ) to sync schedule, standings, rosters, and free agents directly without exporting CSVs.
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handlePickFolder}
-          disabled={status === "reading" || status === "syncing"}
-          className={`min-h-[44px] px-5 py-2.5 rounded-xl disabled:opacity-50 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
-            preview && status !== "done"
-              ? "border border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
-              : "bg-slate-900 hover:bg-blue-700 text-white"
-          }`}
-        >
-          {status === "reading" ? (
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {showSavedHeaderButtons && savedHandle ? (
             <>
-              <RefreshCw size={15} className="animate-spin" aria-hidden="true" />
-              Reading Folder…
+              <button
+                type="button"
+                onClick={handleUseSavedFolder}
+                disabled={status === "reading" || status === "syncing"}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                {status === "reading" ? (
+                  <>
+                    <RefreshCw size={15} className="animate-spin" aria-hidden="true" />
+                    Reading {savedHandle.name}…
+                  </>
+                ) : (
+                  <>
+                    <FolderSync size={15} aria-hidden="true" />
+                    Read {savedHandle.name}
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handlePickFolder}
+                disabled={status === "reading" || status === "syncing"}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-50 text-xs font-black uppercase tracking-wider text-slate-700 flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                <FolderOpen size={15} aria-hidden="true" />
+                Choose Different Folder
+              </button>
             </>
           ) : (
-            <>
-              <FolderOpen size={15} aria-hidden="true" />
-              {preview ? "Choose Different Folder" : "Select APCF Folder"}
-            </>
+            <button
+              type="button"
+              onClick={handlePickFolder}
+              disabled={status === "reading" || status === "syncing"}
+              className={`min-h-[44px] px-5 py-2.5 rounded-xl disabled:opacity-50 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                preview && status !== "done"
+                  ? "border border-slate-300 bg-white hover:bg-slate-100 text-slate-700"
+                  : "bg-slate-900 hover:bg-blue-700 text-white"
+              }`}
+            >
+              {status === "reading" ? (
+                <>
+                  <RefreshCw size={15} className="animate-spin" aria-hidden="true" />
+                  Reading Folder…
+                </>
+              ) : (
+                <>
+                  <FolderOpen size={15} aria-hidden="true" />
+                  {preview ? "Choose Different Folder" : "Select APCF Folder"}
+                </>
+              )}
+            </button>
           )}
-        </button>
+        </div>
       </div>
 
       {errorMsg && (
@@ -382,24 +575,52 @@ export default function ApcfFolderSync({ defaultYear }: { defaultYear?: string }
 
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
             <div className="flex flex-wrap items-center gap-5">
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="apcf-season-year"
-                  className="text-xs font-black uppercase tracking-wider text-slate-700"
-                >
-                  Season Year
-                </label>
-                <input
-                  id="apcf-season-year"
-                  type="number"
-                  min={2000}
-                  max={2100}
-                  value={seasonYear}
-                  onChange={e => setSeasonYear(e.target.value)}
-                  disabled={status === "syncing"}
-                  className="w-24 min-h-[44px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                />
-              </div>
+              {editingYear ? (
+                <div className="flex items-center gap-2">
+                  <label
+                    htmlFor="apcf-season-year"
+                    className="text-xs font-black uppercase tracking-wider text-slate-700"
+                  >
+                    Season Year
+                  </label>
+                  <input
+                    id="apcf-season-year"
+                    type="number"
+                    min={2000}
+                    max={2100}
+                    value={seasonYear}
+                    onChange={e => setSeasonYear(e.target.value)}
+                    disabled={status === "syncing"}
+                    className="w-24 min-h-[44px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setEditingYear(false)}
+                    disabled={status === "syncing"}
+                    className="min-h-[44px] px-2.5 text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+                  >
+                    Done
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 min-h-[44px]">
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-700">
+                    Season
+                  </span>
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-900">
+                    {seasonYear}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEditingYear(true)}
+                    disabled={status === "syncing"}
+                    aria-label="Change season year"
+                    className="min-h-[44px] px-2 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+                  >
+                    Change
+                  </button>
+                </div>
+              )}
 
               <label
                 htmlFor="apcf-include-players"

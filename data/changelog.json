@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-07-apcf-remember-folder-and-default-season",
+    "date": "2026-12-07",
+    "category": "Commissioner",
+    "audience": "commissioners",
+    "title": "Remembered Action! PC Football Folder & Auto-Default Season Year",
+    "summary": "The Action! PC Football folder sync now remembers your last-used season folder per league across page refreshes and automatically defaults to the active season year, with a quick Change option only when you need to override it."
+  },
+  {
     "id": "2026-12-05-demo-league-showcase-and-paused-clock",
     "date": "2026-12-05",
     "category": "General",

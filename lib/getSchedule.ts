@@ -1,7 +1,7 @@
 
 import { db } from './db';
 import { schedule, teams } from '@/schema';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, max } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { unstable_cache } from 'next/cache';
 
@@ -57,6 +57,27 @@ export async function getSchedule(leagueId: number, year: number | null = null) 
   } catch (err) {
     console.error("Schedule Fetch Error:", err);
     return [];
+  }
+}
+
+const _getLatestSeasonYear = unstable_cache(
+  async (leagueId: number) => {
+    const rows = await db
+      .select({ maxYear: max(schedule.year) })
+      .from(schedule)
+      .where(eq(schedule.leagueId, leagueId));
+    return rows[0]?.maxYear ?? new Date().getFullYear();
+  },
+  ['latest-season-year'],
+  { revalidate: 300, tags: ['schedule', 'standings'] },
+);
+
+export async function getLatestSeasonYear(leagueId = 1): Promise<number> {
+  try {
+    return await _getLatestSeasonYear(leagueId);
+  } catch (err) {
+    console.error("Latest Season Year Error:", err);
+    return new Date().getFullYear();
   }
 }
 

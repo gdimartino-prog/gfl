@@ -26,7 +26,15 @@ type GameForm = { year: string; week: string; homeTeamId: string; awayTeamId: st
 type AwardsRow = { id: number; teamId: number; teamName: string | null; teamshort: string | null; nickname: string | null; oldTeamName: string | null; wins: number; losses: number; ties: number; division: string | null; offPts: number | null; defPts: number | null; isDivWinner: boolean | null; isPlayoff: boolean | null; isSuperBowl: boolean | null; isChampion: boolean | null };
 type AuditPickRow = { round: number; pick: number; draftTeamName: string; draftTeamShort: string | null; playerName: string; playerPosition: string | null; isIR: boolean | null; currentTeamName: string | null; currentTeamShort: string | null; status: 'FA' | 'Wrong Team' };
 
-const MaintenanceClient = ({ isSuperuser = false }: { isSuperuser?: boolean }) => {
+const MaintenanceClient = ({
+  isSuperuser = false,
+  leagueId = 1,
+  defaultSeasonYear,
+}: {
+  isSuperuser?: boolean;
+  leagueId?: number;
+  defaultSeasonYear?: string;
+}) => {
   const [confirm, ConfirmDialog] = useConfirm();
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -947,7 +955,7 @@ const MaintenanceClient = ({ isSuperuser = false }: { isSuperuser?: boolean }) =
       </div>
 
       {/* Action! PC Football Folder Sync */}
-      <ApcfFolderSync defaultYear={scheduleYear} />
+      <ApcfFolderSync leagueId={leagueId} defaultYear={scheduleYear || defaultSeasonYear} />
 
       {/* File Upload Section */}
       <form onSubmit={handleSubmit}>
