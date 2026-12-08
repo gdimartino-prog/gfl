@@ -21706,5 +21706,77 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 11 (2026)*\n----------------------------------\n\n*WEEK 11*\n🏈 Amalfi @ Satriale - Final: 38-6\n🏈 Crimson @ Urban - Final: 13-20\n🏈 LBI @ Carolina - Final: 17-35\n🏈 Old Bridge @ Las Vegas - Final: 27-0\n🏈 Jefferson @ Pyongyang - Final: 26-10\n❌ Tetbury @ Newark Bay - 🚨 PAST "
+  },
+  {
+    "id": 2413,
+    "leagueId": 1,
+    "timestamp": "2026-12-07T21:00:07.982Z",
+    "coach": "Alex Matsikoudis",
+    "team": "DC",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2414,
+    "leagueId": 2,
+    "timestamp": "2026-12-08T01:01:25.044Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2415,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T01:22:15.174Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (2 updated, 0 inserted, 151 unchanged), standings (4 updated, 14 unchanged)"
+  },
+  {
+    "id": 2416,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T03:17:38.468Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 12"
+  },
+  {
+    "id": 2417,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T03:17:38.739Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n🏈 Urban @ LBI - PENDING\n🏈 Newark Bay @ Old Bridge - PENDING\n🏈 Pyongyang @ Tetbury - PENDING\n🏈 Vico @ Fur Peace - Final: 3-31\n🏈 Tampa @ Kigali - PENDING\n🏈 LE @ DC - Final: 29"
+  },
+  {
+    "id": 2418,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T04:54:05.204Z",
+    "coach": "Ed Casserly",
+    "team": "Old Bridge",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2419,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T16:14:06.194Z",
+    "coach": "Ed Casserly",
+    "team": "OBG",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded OLD_BRIDGE.COA"
+  },
+  {
+    "id": 2420,
+    "leagueId": 1,
+    "timestamp": "2026-12-08T17:02:07.841Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]
