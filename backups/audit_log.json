@@ -21778,5 +21778,23 @@
     "team": "Vico",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2421,
+    "leagueId": 1,
+    "timestamp": "2026-12-09T13:00:15.221Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 12"
+  },
+  {
+    "id": 2422,
+    "leagueId": 1,
+    "timestamp": "2026-12-09T13:00:17.962Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n❌ Urban @ LBI - 🚨 PAST DUE\n❌ Newark Bay @ Old Bridge - 🚨 PAST DUE\n❌ Pyongyang @ Tetbury - 🚨 PAST DUE\n🏈 Vico @ Fur Peace - Final: 3-31\n❌ Tampa @ Kigali - 🚨 PAST DUE\n🏈 LE @ DC"
   }
 ]
