@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-11-hybrid-position-nfl-stats",
+    "date": "2026-12-11",
+    "category": "Schedule & Stats",
+    "title": "Hybrid-Position Players Now Shown in NFL Stats & Power Rankings",
+    "summary": "Fixed an issue where players listed with dual positions (such as LB-S, DE-LB, G-T, C-G, RB-WR, and K-P) were missing from the NFL Stats tables and excluded from League Power Rankings."
+  },
+  {
     "id": "2026-12-07-apcf-remember-folder-and-default-season",
     "date": "2026-12-07",
     "category": "Commissioner",

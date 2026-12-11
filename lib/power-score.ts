@@ -1,20 +1,30 @@
+function mapPositionToken(token: string): string | null {
+  if (token === 'QB') return 'QB';
+  if (token === 'RB' || token === 'HB' || token === 'FB') return 'RB';
+  if (token === 'WR') return 'WR';
+  if (token === 'TE') return 'TE';
+  if (['OL', 'OT', 'OG', 'C', 'G', 'T'].includes(token)) return 'OL';
+  if (['DL', 'DE', 'DT', 'NT'].includes(token)) return 'DL';
+  if (['LB', 'ILB', 'OLB', 'MLB'].includes(token)) return 'LB';
+  if (['DB', 'CB', 'S', 'SS', 'FS'].includes(token)) return 'DB';
+  if (token === 'K') return 'K';
+  if (token === 'P') return 'P';
+  return null;
+}
+
 export function posGroup(
   offense: string | null,
   defense: string | null,
   special: string | null,
   position: string | null,
 ): string {
-  const pos = (offense || defense || special || position || '').toUpperCase();
-  if (pos === 'QB') return 'QB';
-  if (['RB', 'HB', 'FB'].includes(pos)) return 'RB';
-  if (pos === 'WR') return 'WR';
-  if (pos === 'TE') return 'TE';
-  if (['OL', 'OT', 'OG', 'C', 'G', 'T'].includes(pos)) return 'OL';
-  if (['DL', 'DE', 'DT', 'NT'].includes(pos)) return 'DL';
-  if (['LB', 'ILB', 'OLB', 'MLB'].includes(pos)) return 'LB';
-  if (['DB', 'CB', 'S', 'SS', 'FS'].includes(pos)) return 'DB';
-  if (pos === 'K') return 'K';
-  if (pos === 'P') return 'P';
+  for (const field of [offense, defense, special, position]) {
+    if (!field) continue;
+    for (const part of field.toUpperCase().split(/[-/]/)) {
+      const mapped = mapPositionToken(part.trim());
+      if (mapped) return mapped;
+    }
+  }
   return 'OTHER';
 }
 

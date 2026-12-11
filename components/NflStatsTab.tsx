@@ -82,7 +82,10 @@ function PosBadge({ pos }: { pos: string }) {
     LB: 'bg-orange-100 text-orange-800', DB: 'bg-pink-100 text-pink-800',
     K: 'bg-teal-100 text-teal-800', P: 'bg-cyan-100 text-cyan-800',
   };
-  const cls = colors[pos] || 'bg-slate-100 text-slate-600';
+  const cls =
+    colors[pos.toUpperCase()] ||
+    colors[libPosGroup(null, null, null, pos)] ||
+    'bg-slate-100 text-slate-600';
   return (
     <span className={`inline-block text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${cls}`}>
       {pos}
@@ -169,8 +172,12 @@ const DEF_POS_ORDER: Record<string, number> = {
 const POS_GROUPS_ORDER = ['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'DB', 'K', 'P'];
 
 function defPosRank(p: PlayerStat): number {
-  const pos = (p.defense || p.position || '').toUpperCase();
-  return DEF_POS_ORDER[pos] ?? 3;
+  const raw = (p.defense || p.position || '').toUpperCase();
+  for (const part of raw.split(/[-/]/)) {
+    const rank = DEF_POS_ORDER[part.trim()];
+    if (rank !== undefined) return rank;
+  }
+  return 3;
 }
 
 function posGroup(p: PlayerStat): string {
