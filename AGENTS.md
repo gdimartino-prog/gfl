@@ -11,7 +11,7 @@ Canonical instructions for every AI coding agent working in this repo (Claude Co
 - **Data:** Supabase Postgres via `@vercel/postgres` + Drizzle (`lib/db.ts`, schema in `schema.ts`). **Multi-league row-level tenancy** — every tenant table carries `league_id`; GFL = `leagueId 1`, demo = 2. RLS is *enabled on every table with zero policies* (`scripts/enable-rls.ts`) and the app connects as the owner role, so **application code is the only tenant boundary**: every query must filter by `leagueId` from `getLeagueId()` (`lib/getLeagueId.ts`, React-`cache()`d; honors the `gfl-league-id` cookie only when the user's email owns an *active* credentialed team in that league).
 - **Caching:** `unstable_cache` per `/lib` reader keyed by `leagueId`, busted with `revalidateTag(tag, 'max')` in mutation routes. Tags in use: `players`, `players-fa`, `draft-picks`, `transactions`, `rules`, `teams`, `team-leagues`, `coaches`, `standings`, `schedule`, `trade-block`, `resources`, `cuts`, `history`, `leagues`, `ourlads`, `espn-news`, `nfl-stats`, `fa-power`, `league-stats`, `league-stats-fa`. Tenant-scoped API responses use `Cache-Control: private, max-age=N` — never `s-maxage`.
 - **Paid / external surfaces:** Gemini 2.5 Flash (`lib/gemini.ts` — press-box stories, scout reports/recommendations), Gmail via nodemailer + GreenAPI WhatsApp (`lib/notify.ts`; WhatsApp is league 1 only), Vercel Blob (COA uploads, player photos), ESPN + Ourlads public fetches (`lib/espn-stats.ts`, `lib/ourlads.ts`, 8 s timeouts, long `revalidate`).
-- **Background jobs:** `/api/cron/{draft,cuts-alert,schedule-reminder,nfl-week}`, all `Authorization: Bearer CRON_SECRET` (`lib/cronAuth.ts`). Draft clock is fired by cron-job.org every 5 min; the rest by `.github/workflows/crons.yml`.
+- **Background jobs:** `/api/cron/{draft,cuts-alert,schedule-reminder,nfl-week}`, all `Authorization: Bearer CRON_SECRET` (`lib/cronAuth.ts`), dispatched exclusively by **cron-job.org**. Only `.github/workflows/db-backup.yml` runs on a schedule in GitHub Actions.
 - **Commands:**
   ```bash
   npm run dev              # localhost:3000
@@ -109,7 +109,7 @@ Mirrored in `.claude/skills/<name>/SKILL.md` and `.agents/skills/<name>/SKILL.md
 - `lib/notify.ts` only sends WhatsApp when `leagueId === 1`; GreenAPI env vars are `.trim()`-ed. `SEND_WHATSAPP=false` disables WhatsApp globally.
 - `processPlayersFile` consolidates duplicate identities before upserting; `scripts/dedupe-players.ts` is the standalone equivalent.
 - Email changes via `/api/teams` are audited and bust `team-leagues` — keep it that way.
-- GitHub `*/5` cron schedules are throttled, which is why the draft clock lives on cron-job.org; `nfl-week` and `schedule-reminder` are also duplicated there (intentional redundancy for `nfl-week`).
+- All 4 app crons live exclusively on `cron-job.org` (`.github/workflows/crons.yml` was removed to avoid duplicate alerts and GitHub schedule delays).
 
 ## Environment variables
 

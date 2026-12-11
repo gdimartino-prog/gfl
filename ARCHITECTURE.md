@@ -501,24 +501,23 @@ Coaches rank free agents on the Free Agents page into a personal priority list. 
 
 ## Cron Jobs & Automation
 
-Two dispatchers, split by cadence:
+All four application cron routes are dispatched exclusively by **cron-job.org**; GitHub Actions only runs the daily DB backup (`.github/workflows/db-backup.yml`) and keeps a manual deploy fallback (`.github/workflows/deploy.yml`).
 
 | Dispatcher | Workflow / Job | Schedule | Route |
-|------------|----------------|----------|-------|
+|---|---|---|---|
 | **cron-job.org** | "GFL Draft Clock" | Every 5 min | `/api/cron/draft` |
-| GitHub Actions | `.github/workflows/crons.yml` — `nfl-week` | Daily 12:00 UTC | `/api/cron/nfl-week` |
-| GitHub Actions | `.github/workflows/crons.yml` — `cuts-alert` | Daily 12:00 UTC | `/api/cron/cuts-alert` |
-| GitHub Actions | `.github/workflows/crons.yml` — `schedule-reminder` | Mondays 14:00 UTC | `/api/cron/schedule-reminder` |
+| **cron-job.org** | "GFL Roster Cuts alert" | Mon & Fri 12:00 AM ET | `/api/cron/cuts-alert` |
+| **cron-job.org** | "GFL Update NFL week" | Daily 3:00 AM ET | `/api/cron/nfl-week` |
+| **cron-job.org** | "GFL Season Weekly update" | Wed & Fri 8:00 AM ET | `/api/cron/schedule-reminder` |
+| GitHub Actions | `.github/workflows/db-backup.yml` | Daily 06:00 UTC | `scripts/backup-db.ts` |
 
 All cron routes require `Authorization: Bearer CRON_SECRET` header.
 
-### Why cron-job.org for the draft clock
+### Why cron-job.org handles all app crons
 
-GitHub Actions' `*/5 * * * *` schedule is heavily throttled in practice — observed firing only every 2–4 hours instead of every 5 minutes. That's documented behavior: GitHub deprioritizes high-frequency scheduled crons during platform load.
+GitHub Actions' scheduled crons are heavily throttled and delayed under platform load (`*/5 * * * *` often fires only every 2–4 hours, and daily `0 12 * * *` schedules were observed firing up to ~17 hours late). Using **cron-job.org** gives reliable, on-time execution for all four app routes.
 
-For the draft clock — where missed ticks mean missed warnings — the dispatcher is **cron-job.org** (free external service, runs every 5 min reliably). For low-frequency crons (daily, weekly) the throttling doesn't matter, so those stay on GitHub Actions.
-
-A redundant GitHub Actions backup (`draft-clock.yml`) was tried briefly. It was removed because (a) GitHub's `*/5` throttling made the "backup" effectively no-op most of the time anyway, and (b) when it did fire close to a cron-job.org tick, it doubled the function invocation cost on Vercel without adding meaningful coverage.
+Redundant GitHub Actions cron workflows (`draft-clock.yml`, and later `.github/workflows/crons.yml`) were removed because delayed GitHub runs duplicated `cuts-alert` and `schedule-reminder` emails alongside `cron-job.org`.
 
 ### Auto-pick execution (draft cron)
 
