@@ -22957,5 +22957,698 @@
     "team": "Fur Peace",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2552,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T04:52:52.810Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "URGENT: GFL Roster Requirements (71d 19h remaining)"
+  },
+  {
+    "id": 2553,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T04:52:53.275Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 71d 19h remaining\n\n*Pending:* Pyongyang, Carolina, Amalfi, LBI, Vico, Crimson, Kigali, Satriale, LE, Tampa, Newark Bay, Jefferson, Las Vegas, Urban, Fur Peace, Tetbury\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2554,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T05:00:15.722Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "URGENT: GFL Roster Requirements (71d 18h remaining)"
+  },
+  {
+    "id": 2555,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T05:00:16.427Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 71d 18h remaining\n\n*Pending:* Pyongyang, Carolina, Amalfi, LBI, Vico, Crimson, Kigali, Satriale, LE, Tampa, Newark Bay, Jefferson, Las Vegas, Urban, Fur Peace, Tetbury\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2556,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:32:57.905Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2557,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:06.072Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 2558,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:13.291Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 4 protected, 0 pullback"
+  },
+  {
+    "id": 2559,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:18.129Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 5 protected, 0 pullback"
+  },
+  {
+    "id": 2560,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:20.630Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 6 protected, 0 pullback"
+  },
+  {
+    "id": 2561,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:24.839Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 8 protected, 0 pullback"
+  },
+  {
+    "id": 2562,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:32.053Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 9 protected, 0 pullback"
+  },
+  {
+    "id": 2563,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:40.069Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 10 protected, 0 pullback"
+  },
+  {
+    "id": 2564,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:50.031Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 0 pullback"
+  },
+  {
+    "id": 2565,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:33:52.327Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 13 protected, 0 pullback"
+  },
+  {
+    "id": 2566,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:01.915Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 14 protected, 0 pullback"
+  },
+  {
+    "id": 2567,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:05.346Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 15 protected, 0 pullback"
+  },
+  {
+    "id": 2568,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:07.743Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 16 protected, 0 pullback"
+  },
+  {
+    "id": 2569,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:10.009Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 0 pullback"
+  },
+  {
+    "id": 2570,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:13.101Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 0 pullback"
+  },
+  {
+    "id": 2571,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:15.506Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 19 protected, 0 pullback"
+  },
+  {
+    "id": 2572,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:20.508Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 20 protected, 0 pullback"
+  },
+  {
+    "id": 2573,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:25.627Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 21 protected, 0 pullback"
+  },
+  {
+    "id": 2574,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:28.010Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 0 pullback"
+  },
+  {
+    "id": 2575,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:31.474Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 23 protected, 0 pullback"
+  },
+  {
+    "id": 2576,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:35.627Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 0 pullback"
+  },
+  {
+    "id": 2577,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:34:45.752Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 0 pullback"
+  },
+  {
+    "id": 2578,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:35:05.623Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 26 protected, 0 pullback"
+  },
+  {
+    "id": 2579,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:35:12.176Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 27 protected, 0 pullback"
+  },
+  {
+    "id": 2580,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:35:25.762Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 0 pullback"
+  },
+  {
+    "id": 2581,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:35:40.647Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 0 pullback"
+  },
+  {
+    "id": 2582,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:35:44.758Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 0 pullback"
+  },
+  {
+    "id": 2583,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:36:43.094Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 0 pullback"
+  },
+  {
+    "id": 2584,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:01.547Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 0 pullback"
+  },
+  {
+    "id": 2585,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:01.874Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 0 pullback"
+  },
+  {
+    "id": 2586,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:16.888Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 1 pullback"
+  },
+  {
+    "id": 2587,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:21.126Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 2 pullback"
+  },
+  {
+    "id": 2588,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:23.521Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 3 pullback"
+  },
+  {
+    "id": 2589,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:26.286Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2590,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:32.585Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2591,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:38.146Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2592,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:40.983Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2593,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:37:49.689Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2594,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:38:35.727Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2595,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T06:38:46.217Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2596,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:00:15.378Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 12"
+  },
+  {
+    "id": 2597,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:00:16.893Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n❌ Urban @ LBI - 🚨 PAST DUE\n🏈 Newark Bay @ Old Bridge - Final: 6-24\n❌ Pyongyang @ Tetbury - 🚨 PAST DUE\n🏈 Vico @ Fur Peace - Final: 3-31\n❌ Tampa @ Kigali - 🚨 PAST DUE\n🏈 LE @ D"
+  },
+  {
+    "id": 2598,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:27:15.710Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 16 protected, 5 pullback"
+  },
+  {
+    "id": 2599,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:28:08.561Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 5 pullback"
+  },
+  {
+    "id": 2600,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:29:23.574Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 6 pullback"
+  },
+  {
+    "id": 2601,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:30:14.087Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 6 pullback"
+  },
+  {
+    "id": 2602,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:30:37.044Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 7 pullback"
+  },
+  {
+    "id": 2603,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:31:58.720Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 19 protected, 7 pullback"
+  },
+  {
+    "id": 2604,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:32:50.305Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 20 protected, 7 pullback"
+  },
+  {
+    "id": 2605,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:32:58.444Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 21 protected, 7 pullback"
+  },
+  {
+    "id": 2606,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:33:20.696Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 7 pullback"
+  },
+  {
+    "id": 2607,
+    "leagueId": 2,
+    "timestamp": "2026-12-11T13:33:39.034Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2608,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:33:58.394Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 8 pullback"
+  },
+  {
+    "id": 2609,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:34:25.925Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 23 protected, 8 pullback"
+  },
+  {
+    "id": 2610,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:35:10.675Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 24 protected, 8 pullback"
+  },
+  {
+    "id": 2611,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:35:13.129Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 23 protected, 8 pullback"
+  },
+  {
+    "id": 2612,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:35:15.596Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 24 protected, 8 pullback"
+  },
+  {
+    "id": 2613,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:55:24.929Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 8 pullback"
+  },
+  {
+    "id": 2614,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:55:33.419Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 26 protected, 8 pullback"
+  },
+  {
+    "id": 2615,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:57:25.766Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 27 protected, 8 pullback"
+  },
+  {
+    "id": 2616,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:57:36.942Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 8 pullback"
+  },
+  {
+    "id": 2617,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T13:58:02.688Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2618,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T14:00:31.292Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2619,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T14:00:55.927Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2620,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:05:47.052Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2621,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:05:50.768Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2622,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:05:50.773Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2623,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:16:25.308Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2624,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:18:07.202Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2625,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:18:21.255Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2626,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:18:24.772Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2627,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:18:27.329Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2628,
+    "leagueId": 1,
+    "timestamp": "2026-12-11T16:18:29.146Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
   }
 ]
