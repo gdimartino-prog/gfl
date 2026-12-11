@@ -4,6 +4,7 @@ import { cuts, teams, rules, leagues } from '@/schema';
 import { eq, and } from 'drizzle-orm';
 import { sendEmail, sendWhatsApp, GFL_URL } from '@/lib/notify';
 import { isAuthorizedCron } from '@/lib/cronAuth';
+import { buildCutsAlertSubject, formatCutsCountdown } from '@/lib/cutsAlert';
 
 export async function GET(req: Request) {
   if (!isAuthorizedCron(req)) {
@@ -73,9 +74,7 @@ export async function GET(req: Request) {
 
     // Time remaining
     const timeLeft = cutsDueDate.getTime() - Date.now();
-    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const countdownText = `${days}d ${hours}h remaining`;
+    const countdownText = formatCutsCountdown(timeLeft);
 
     const teamRows = pendingTeams.map(t => `<tr>
       <td style="padding:10px;border:1px solid #ddd;"><b>${t.fullName}</b></td>
@@ -102,7 +101,7 @@ export async function GET(req: Request) {
       </p>
     </div>`;
 
-    await sendEmail({ subject: `URGENT: GFL Roster Requirements (${countdownText})`, html, leagueId });
+    await sendEmail({ subject: buildCutsAlertSubject(timeLeft), html, leagueId });
     const names = pendingTeams.map(t => t.fullName).join(', ');
     await sendWhatsApp(`🚨 *GFL ROSTER ALERT*\nTime Left: ${countdownText}\n\n*Pending:* ${names}\n\n🔗 ${GFL_URL}/cuts`, leagueId);
     results.push({ leagueId, sent: true, pending: pendingTeams.length });

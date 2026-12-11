@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-11-cuts-email-urgent-threshold",
+    "date": "2026-12-11",
+    "category": "Rosters",
+    "title": "Roster Cuts Email Subject Only Marked Urgent Under 20 Days",
+    "summary": "Roster requirement reminder emails now omit the URGENT label until fewer than 20 days remain before the cuts deadline."
+  },
+  {
     "id": "2026-12-11-hybrid-position-nfl-stats",
     "date": "2026-12-11",
     "category": "Schedule & Stats",
