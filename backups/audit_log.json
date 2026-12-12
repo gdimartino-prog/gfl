@@ -23650,5 +23650,284 @@
     "team": "OBG",
     "action": "CUTS_SUBMITTED",
     "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2629,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:23.778Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2630,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:26.276Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 2 protected, 0 pullback"
+  },
+  {
+    "id": 2631,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:28.741Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 2632,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:35.126Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 2633,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:38.629Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 4 protected, 0 pullback"
+  },
+  {
+    "id": 2634,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:41.196Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 4 protected, 0 pullback"
+  },
+  {
+    "id": 2635,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:44.430Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 4 protected, 1 pullback"
+  },
+  {
+    "id": 2636,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:47.902Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 5 protected, 1 pullback"
+  },
+  {
+    "id": 2637,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:52.364Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 6 protected, 1 pullback"
+  },
+  {
+    "id": 2638,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:58:56.663Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 7 protected, 1 pullback"
+  },
+  {
+    "id": 2639,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:02.563Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 8 protected, 1 pullback"
+  },
+  {
+    "id": 2640,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:09.433Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 10 protected, 1 pullback"
+  },
+  {
+    "id": 2641,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:15.679Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 11 protected, 2 pullback"
+  },
+  {
+    "id": 2642,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:20.290Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 11 protected, 3 pullback"
+  },
+  {
+    "id": 2643,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:26.172Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 11 protected, 4 pullback"
+  },
+  {
+    "id": 2644,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:28.505Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 4 pullback"
+  },
+  {
+    "id": 2645,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:30.784Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 5 pullback"
+  },
+  {
+    "id": 2646,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:33.359Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 6 pullback"
+  },
+  {
+    "id": 2647,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:41.604Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 13 protected, 6 pullback"
+  },
+  {
+    "id": 2648,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:44.059Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 14 protected, 6 pullback"
+  },
+  {
+    "id": 2649,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:47.599Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 15 protected, 6 pullback"
+  },
+  {
+    "id": 2650,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:52.595Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 16 protected, 6 pullback"
+  },
+  {
+    "id": 2651,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:57.239Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 7 pullback"
+  },
+  {
+    "id": 2652,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T02:59:59.642Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 8 pullback"
+  },
+  {
+    "id": 2653,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:00:07.179Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 21 protected, 8 pullback"
+  },
+  {
+    "id": 2654,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:00:11.090Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 8 pullback"
+  },
+  {
+    "id": 2655,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:00:17.682Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 8 pullback"
+  },
+  {
+    "id": 2656,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:00:26.096Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 27 protected, 8 pullback"
+  },
+  {
+    "id": 2657,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:00:44.205Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2658,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T03:01:04.259Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2659,
+    "leagueId": 1,
+    "timestamp": "2026-12-12T09:28:48.201Z",
+    "coach": "Ed Casserly",
+    "team": "Old Bridge",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]
