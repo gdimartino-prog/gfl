@@ -1,0 +1,370 @@
+import { buildPlayerIdentity } from './playerUtils';
+
+export type CutStatus = 'protected' | 'pullback' | 'cut';
+export type CutStatusFilter = 'all' | CutStatus;
+
+export interface CutsConfig {
+  cutsYear: string;
+  protectedLimit: number;
+  pullbackLimit: number;
+  cutsDueDate: string;
+}
+
+export interface OrphanedCutEntry {
+  id: string;
+  status: CutStatus;
+  name: string;
+}
+
+export interface CutRosterPlayer {
+  identity?: string | null;
+  first?: string | null;
+  last?: string | null;
+  age?: number | string | null;
+  offense?: string | null;
+  defense?: string | null;
+  special?: string | null;
+  offensePos?: string | null;
+  defensePos?: string | null;
+  specialPos?: string | null;
+}
+
+export const CUT_STATUS_SORT_RANK: Record<CutStatus, number> = {
+  protected: 0,
+  pullback: 1,
+  cut: 2,
+};
+
+/**
+ * Normalizes any persisted or user-supplied cut status string into one of
+ * 'protected' | 'pullback' | 'cut' (defaulting to 'cut').
+ */
+export function normalizeCutStatus(raw: string | null | undefined): CutStatus {
+  const s = String(raw ?? '').trim().toLowerCase();
+  if (s === 'protected') return 'protected';
+  if (s === 'pullback') return 'pullback';
+  return 'cut';
+}
+
+/**
+ * Computes the canonical lowercase cut identity string (`first|last|age|off|def|spec`)
+ * across both `/api/rosters/[team]` (`offensePos/defensePos/specialPos`) and
+ * `/api/nfl-stats` (`offense/defense/special`) shapes.
+ */
+export function getCutPlayerIdentity(p: CutRosterPlayer): string {
+  const first = p.first ?? '';
+  const last = p.last ?? '';
+  if (first.trim() || last.trim()) {
+    return buildPlayerIdentity({
+      first,
+      last,
+      age: p.age ?? null,
+      offense: p.offense ?? p.offensePos ?? null,
+      defense: p.defense ?? p.defensePos ?? null,
+      special: p.special ?? p.specialPos ?? null,
+    });
+  }
+  return (p.identity ?? '').trim().toLowerCase();
+}
+
+/**
+ * Builds an age-independent partial key (`first|last|off|def|spec`) for matching
+ * saved cut rows across offseason age increments.
+ */
+export function getCutPartialKey(
+  first?: string | null,
+  last?: string | null,
+  offense?: string | null,
+  defense?: string | null,
+  special?: string | null,
+): string {
+  return [first, last, offense, defense, special]
+    .map((v) => String(v || '').trim().toLowerCase())
+    .join('|');
+}
+
+/**
+ * Parses league `rules` rows into cut configuration limits, season year, and due date.
+ */
+export function parseCutsConfig(
+  rulesArr: Array<{ setting?: string; rule?: string; value?: string | number | null }>,
+): CutsConfig {
+  let protectedLimit = 30;
+  let pullbackLimit = 8;
+  let cutsYear = '';
+  let draftYear = '';
+  let cutsDueDate = '';
+
+  if (Array.isArray(rulesArr)) {
+    for (const r of rulesArr) {
+      const key = (r.setting ?? r.rule ?? '').trim();
+      const val = r.value != null ? String(r.value).trim() : '';
+      if (key === 'limit_protected' || key === 'protected') {
+        const n = parseInt(val, 10);
+        if (Number.isFinite(n) && n > 0) protectedLimit = n;
+      } else if (key === 'limit_pullback' || key === 'pullback') {
+        const n = parseInt(val, 10);
+        if (Number.isFinite(n) && n > 0) pullbackLimit = n;
+      } else if (key === 'cuts_year') {
+        if (val) cutsYear = val;
+      } else if (key === 'draft_year') {
+        if (val) draftYear = val;
+      } else if (key === 'cuts_due_date') {
+        if (val) cutsDueDate = val;
+      }
+    }
+  }
+
+  return {
+    cutsYear: cutsYear || draftYear,
+    protectedLimit,
+    pullbackLimit,
+    cutsDueDate,
+  };
+}
+
+/**
+ * Returns true if `cutsDueDate` is a valid timestamp strictly earlier than `nowMs`.
+ */
+export function isCutsDeadlinePassed(cutsDueDate: string, nowMs = Date.now()): boolean {
+  const trimmed = (cutsDueDate || '').trim();
+  if (!trimmed) return false;
+  const ms = new Date(trimmed).getTime();
+  if (Number.isNaN(ms)) return false;
+  return nowMs > ms;
+}
+
+/**
+ * Merges persisted cut selections with the current roster, applying the age-change
+ * partial-key fallback without double-counting matched entries as orphans.
+ */
+export function mergeCutsWithRoster(
+  roster: CutRosterPlayer[],
+  rawSelections: Record<string, string>,
+): { selections: Record<string, CutStatus>; orphanedPlayers: OrphanedCutEntry[] } {
+  const normalizedRaw: Record<string, CutStatus> = {};
+  const byPartial: Record<string, { rawKey: string; status: CutStatus }> = {};
+
+  for (const [rawKey, rawVal] of Object.entries(rawSelections || {})) {
+    const keyLower = rawKey.trim().toLowerCase();
+    const status = normalizeCutStatus(rawVal);
+    normalizedRaw[keyLower] = status;
+
+    const parts = keyLower.split('|');
+    if (parts.length >= 6) {
+      const pk = getCutPartialKey(parts[0], parts[1], parts[3], parts[4], parts[5]);
+      if (!(pk in byPartial)) {
+        byPartial[pk] = { rawKey: keyLower, status };
+      }
+    }
+  }
+
+  const consumedRawKeys = new Set<string>();
+  const selections: Record<string, CutStatus> = {};
+
+  for (const p of roster) {
+    const canonicalId = getCutPlayerIdentity(p);
+    const storedId = (p.identity ?? '').trim().toLowerCase();
+
+    let matchedKey: string | null = null;
+    let matchedStatus: CutStatus = 'cut';
+
+    if (canonicalId && canonicalId in normalizedRaw) {
+      matchedKey = canonicalId;
+      matchedStatus = normalizedRaw[canonicalId];
+    } else if (storedId && storedId in normalizedRaw) {
+      matchedKey = storedId;
+      matchedStatus = normalizedRaw[storedId];
+    } else {
+      const pk = getCutPartialKey(
+        p.first,
+        p.last,
+        p.offense ?? p.offensePos,
+        p.defense ?? p.defensePos,
+        p.special ?? p.specialPos,
+      );
+      if (pk in byPartial) {
+        matchedKey = byPartial[pk].rawKey;
+        matchedStatus = byPartial[pk].status;
+      }
+    }
+
+    if (canonicalId) {
+      selections[canonicalId] = matchedStatus;
+    }
+    if (matchedKey) {
+      consumedRawKeys.add(matchedKey);
+    }
+  }
+
+  const orphanedPlayers: OrphanedCutEntry[] = [];
+  for (const [rawKey, status] of Object.entries(normalizedRaw)) {
+    if (consumedRawKeys.has(rawKey) || status === 'cut') continue;
+    const parts = rawKey.split('|');
+    const name = `${parts[0] ?? ''} ${parts[1] ?? ''}`.trim().toUpperCase();
+    orphanedPlayers.push({ id: rawKey, status, name });
+  }
+
+  return { selections, orphanedPlayers };
+}
+
+/**
+ * Resolves a player's effective cut status from `selections`, checking canonical
+ * identity, stored identity, and age-independent partial-key fallback.
+ */
+export function resolvePlayerCutStatus(
+  p: CutRosterPlayer,
+  selections: Record<string, CutStatus>,
+): CutStatus {
+  const canonicalId = getCutPlayerIdentity(p);
+  if (canonicalId && canonicalId in selections) {
+    return selections[canonicalId];
+  }
+  const storedId = (p.identity ?? '').trim().toLowerCase();
+  if (storedId && storedId in selections) {
+    return selections[storedId];
+  }
+  const pk = getCutPartialKey(
+    p.first,
+    p.last,
+    p.offense ?? p.offensePos,
+    p.defense ?? p.defensePos,
+    p.special ?? p.specialPos,
+  );
+  for (const [k, st] of Object.entries(selections)) {
+    const parts = k.split('|');
+    if (parts.length >= 6) {
+      const candidatePk = getCutPartialKey(parts[0], parts[1], parts[3], parts[4], parts[5]);
+      if (candidatePk === pk) return st;
+    }
+  }
+  return 'cut';
+}
+
+/**
+ * Counts protected, pullback, and cut players across the active roster and
+ * any preserved orphaned selections.
+ */
+export function countCutSelections(
+  roster: CutRosterPlayer[],
+  selections: Record<string, CutStatus>,
+  orphanedPlayers: OrphanedCutEntry[] = [],
+): { protected: number; pullback: number; cut: number } {
+  let prot = 0;
+  let pull = 0;
+  let cut = 0;
+
+  for (const p of roster) {
+    const st = resolvePlayerCutStatus(p, selections);
+    if (st === 'protected') prot++;
+    else if (st === 'pullback') pull++;
+    else cut++;
+  }
+
+  for (const o of orphanedPlayers) {
+    if (o.status === 'protected') prot++;
+    else if (o.status === 'pullback') pull++;
+  }
+
+  return { protected: prot, pullback: pull, cut };
+}
+
+function isQbPlayer(p: CutRosterPlayer | undefined): boolean {
+  if (!p) return false;
+  return ((p.offense ?? p.offensePos) || '').trim().toUpperCase() === 'QB';
+}
+
+function isQbIdentity(id: string): boolean {
+  return (id.split('|')[3] || '').trim().toUpperCase() === 'QB';
+}
+
+/**
+ * Validates league limits (max protected, max pullback, max 2 kept QBs) and
+ * returns the updated selection map or an error message.
+ */
+export function validateAndApplyCutToggle({
+  roster,
+  selections,
+  orphanedPlayers,
+  config,
+  playerIdentity,
+  targetStatus,
+}: {
+  roster: CutRosterPlayer[];
+  selections: Record<string, CutStatus>;
+  orphanedPlayers: OrphanedCutEntry[];
+  config: CutsConfig;
+  playerIdentity: string;
+  targetStatus: CutStatus;
+}):
+  | { ok: true; nextSelections: Record<string, CutStatus>; nextStatus: CutStatus }
+  | { ok: false; error: string } {
+  const canonicalTarget = playerIdentity.trim().toLowerCase();
+  const currentStatus: CutStatus = selections[canonicalTarget] ?? 'cut';
+
+  // Clicking an already-active protected/pullback toggles back to 'cut'
+  const nextStatus: CutStatus =
+    targetStatus !== 'cut' && currentStatus === targetStatus ? 'cut' : targetStatus;
+
+  if (nextStatus === 'cut' && currentStatus === 'cut') {
+    return { ok: true, nextSelections: selections, nextStatus: 'cut' };
+  }
+
+  if (nextStatus === 'protected' || nextStatus === 'pullback') {
+    const toggledPlayer = roster.find((p) => getCutPlayerIdentity(p) === canonicalTarget);
+
+    if (isQbPlayer(toggledPlayer)) {
+      let otherKeptQBs = 0;
+      for (const p of roster) {
+        const pid = getCutPlayerIdentity(p);
+        if (pid === canonicalTarget) continue;
+        if (!isQbPlayer(p)) continue;
+        const st = resolvePlayerCutStatus(p, selections);
+        if (st === 'protected' || st === 'pullback') otherKeptQBs++;
+      }
+      for (const o of orphanedPlayers) {
+        if ((o.status === 'protected' || o.status === 'pullback') && isQbIdentity(o.id)) {
+          otherKeptQBs++;
+        }
+      }
+      if (otherKeptQBs >= 2) {
+        return { ok: false, error: 'You can only keep a maximum of 2 QBs.' };
+      }
+    }
+
+    const counts = countCutSelections(roster, selections, orphanedPlayers);
+    if (nextStatus === 'protected' && currentStatus !== 'protected' && counts.protected >= config.protectedLimit) {
+      return { ok: false, error: `Limit ${config.protectedLimit} Protected players reached.` };
+    }
+    if (nextStatus === 'pullback' && currentStatus !== 'pullback' && counts.pullback >= config.pullbackLimit) {
+      return { ok: false, error: `Limit ${config.pullbackLimit} Pullback players reached.` };
+    }
+  }
+
+  return {
+    ok: true,
+    nextSelections: { ...selections, [canonicalTarget]: nextStatus },
+    nextStatus,
+  };
+}
+
+/**
+ * Builds the full POST `/api/cuts` selections array from the complete roster
+ * and any preserved orphaned entries.
+ */
+export function buildCutsPostPayload(
+  roster: CutRosterPlayer[],
+  selections: Record<string, CutStatus>,
+  orphanedPlayers: OrphanedCutEntry[],
+): Array<{ identity: string; status: CutStatus }> {
+  const payload: Array<{ identity: string; status: CutStatus }> = [];
+  for (const p of roster) {
+    const id = getCutPlayerIdentity(p);
+    if (!id) continue;
+    payload.push({ identity: id, status: resolvePlayerCutStatus(p, selections) });
+  }
+  for (const o of orphanedPlayers) {
+    payload.push({ identity: o.id, status: o.status });
+  }
+  return payload;
+}

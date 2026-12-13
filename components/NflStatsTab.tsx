@@ -4,12 +4,35 @@ import { useState, useEffect, useCallback, useRef, useMemo, createContext, useCo
 import { useSession } from 'next-auth/react';
 import { Loader2, AlertCircle, Link2, X, Search, ChevronUp, ChevronDown, ChevronRight, Newspaper } from 'lucide-react';
 import { posGroup as libPosGroup, powerScore as libPowerScore } from '@/lib/power-score';
+import {
+  CutStatus,
+  CutStatusFilter,
+  CutsConfig,
+  CUT_STATUS_SORT_RANK,
+  getCutPlayerIdentity,
+  resolvePlayerCutStatus,
+} from '@/lib/cutSelections';
+import { CutStatusToggle, CutsSummaryBar, CutsSaveState } from '@/components/CutStatusControls';
+
+export interface NflStatsCutsProps {
+  config: CutsConfig;
+  counts: { protected: number; pullback: number; cut: number };
+  selections: Record<string, CutStatus>;
+  statusFilter: CutStatusFilter;
+  onStatusFilterChange: (f: CutStatusFilter) => void;
+  canEdit: boolean;
+  isExpired: boolean;
+  saveState: CutsSaveState;
+  onToggle: (playerIdentity: string, status: CutStatus) => void;
+}
 
 interface PlayerStat {
   id: number;
   name: string;
   first: string | null;
   last: string | null;
+  age?: number | null;
+  identity?: string | null;
   position: string | null;
   offense: string | null;
   defense: string | null;
@@ -188,13 +211,18 @@ function computePowerScore(p: PlayerStat): number {
   return libPowerScore(p.offense, p.defense, p.special, p.position, p.stats);
 }
 
-function useSortedPlayers(players: PlayerStat[], sort: SortState) {
+function useSortedPlayers(players: PlayerStat[], sort: SortState, selections?: Record<string, CutStatus>) {
   return useMemo(() => {
     if (!sort.key) return players;
     return [...players].sort((a, b) => {
       if (sort.key === 'name') {
         const cmp = (a.name || '').localeCompare(b.name || '');
         return sort.dir === 'asc' ? cmp : -cmp;
+      }
+      if (sort.key === 'cutStatus' && selections) {
+        const ra = CUT_STATUS_SORT_RANK[resolvePlayerCutStatus(a, selections)];
+        const rb = CUT_STATUS_SORT_RANK[resolvePlayerCutStatus(b, selections)];
+        return sort.dir === 'asc' ? ra - rb : rb - ra;
       }
       if (sort.key === 'defPos') {
         const cmp = defPosRank(a) - defPosRank(b);
@@ -217,7 +245,7 @@ function useSortedPlayers(players: PlayerStat[], sort: SortState) {
       const vb = b.stats?.[sort.key] ?? -Infinity;
       return sort.dir === 'desc' ? vb - va : va - vb;
     });
-  }, [players, sort]);
+  }, [players, sort, selections]);
 }
 
 function Th({ children, statKey, sort, setSort }: {
@@ -303,6 +331,22 @@ interface TableProps {
   players: PlayerStat[];
   isCommissioner: boolean;
   onLink: (p: PlayerStat) => void;
+  cuts?: NflStatsCutsProps;
+}
+
+function CutStatusCell({ player, cuts }: { player: PlayerStat; cuts?: NflStatsCutsProps }) {
+  if (!cuts) return null;
+  return (
+    <td className="py-2 px-3 whitespace-nowrap">
+      <CutStatusToggle
+        compact
+        status={resolvePlayerCutStatus(player, cuts.selections)}
+        canEdit={cuts.canEdit}
+        playerName={player.name}
+        onSelect={(st) => cuts.onToggle(getCutPlayerIdentity(player), st)}
+      />
+    </td>
+  );
 }
 
 function scoreCell(p: PlayerStat): string {
@@ -328,9 +372,9 @@ function DepthCell({ pos, rank }: { pos?: string | null; rank?: number | null })
   );
 }
 
-function QbTable({ players, isCommissioner, onLink }: TableProps) {
+function QbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'passingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -340,6 +384,7 @@ function QbTable({ players, isCommissioner, onLink }: TableProps) {
         <thead className="border-b border-slate-100 bg-slate-50">
           <tr>
             <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="completions" {...s}>Cmp</Th>
@@ -361,6 +406,7 @@ function QbTable({ players, isCommissioner, onLink }: TableProps) {
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos={p.offense || p.position || 'QB'} /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'completions')} />
@@ -383,9 +429,9 @@ function QbTable({ players, isCommissioner, onLink }: TableProps) {
   );
 }
 
-function RbTable({ players, isCommissioner, onLink }: TableProps) {
+function RbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'rushingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -395,6 +441,7 @@ function RbTable({ players, isCommissioner, onLink }: TableProps) {
         <thead className="border-b border-slate-100 bg-slate-50">
           <tr>
             <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="rushingAttempts" {...s}>Rush Att</Th>
@@ -413,6 +460,7 @@ function RbTable({ players, isCommissioner, onLink }: TableProps) {
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos={p.offense || p.position || 'RB'} /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'rushingAttempts')} />
@@ -432,9 +480,9 @@ function RbTable({ players, isCommissioner, onLink }: TableProps) {
   );
 }
 
-function WrTeTable({ players, label, isCommissioner, onLink }: TableProps & { label: string }) {
+function WrTeTable({ players, label, isCommissioner, onLink, cuts }: TableProps & { label: string }) {
   const [sort, setSort] = useState<SortState>({ key: 'receivingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -444,6 +492,7 @@ function WrTeTable({ players, label, isCommissioner, onLink }: TableProps & { la
         <thead className="border-b border-slate-100 bg-slate-50">
           <tr>
             <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="receivingTargets" {...s}>Tgt</Th>
@@ -462,6 +511,7 @@ function WrTeTable({ players, label, isCommissioner, onLink }: TableProps & { la
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos={p.offense || p.position || 'WR'} /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'receivingTargets')} />
@@ -481,9 +531,9 @@ function WrTeTable({ players, label, isCommissioner, onLink }: TableProps & { la
   );
 }
 
-function DefTable({ players, isCommissioner, onLink }: TableProps) {
+function DefTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'defPos', dir: 'asc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -494,6 +544,7 @@ function DefTable({ players, isCommissioner, onLink }: TableProps) {
           <tr>
             <ThL statKey="name" {...s}>Player</ThL>
             <ThL statKey="defPos" {...s}>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="totalTackles" {...s}>Tackles</Th>
@@ -513,6 +564,7 @@ function DefTable({ players, isCommissioner, onLink }: TableProps) {
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos={p.defense || p.position || 'DEF'} /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'totalTackles')} />
@@ -533,19 +585,20 @@ function DefTable({ players, isCommissioner, onLink }: TableProps) {
   );
 }
 
-function OlTable({ players, isCommissioner, onLink }: TableProps) {
+function OlTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'gamesPlayed', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
     <>
       <SectionHeader title="Offensive Line" />
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm inline-block min-w-[320px]">
+      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm inline-block max-w-full min-w-[320px]">
         <table className="text-left border-collapse">
           <thead className="border-b border-slate-100 bg-slate-50">
             <tr>
               <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+              {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
               <ThL statKey="depthRank" {...s}>Depth</ThL>
               <Th statKey="gamesPlayed" {...s}>GP</Th>
               <Th statKey="powerScore" {...s}>Score</Th>
@@ -556,6 +609,7 @@ function OlTable({ players, isCommissioner, onLink }: TableProps) {
               <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
                 <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
                 <td className="py-2 px-3"><PosBadge pos={p.offense || p.position || 'OL'} /></td>
+                <CutStatusCell player={p} cuts={cuts} />
                 <DepthCell pos={p.depthPosition} rank={p.depthRank} />
                 <Td v={n(p.stats, 'gamesPlayed')} />
                 <Td v={scoreCell(p)} />
@@ -568,9 +622,9 @@ function OlTable({ players, isCommissioner, onLink }: TableProps) {
   );
 }
 
-function KickerTable({ players, isCommissioner, onLink }: TableProps) {
+function KickerTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'fieldGoalsMade', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -580,6 +634,7 @@ function KickerTable({ players, isCommissioner, onLink }: TableProps) {
         <thead className="border-b border-slate-100 bg-slate-50">
           <tr>
             <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="fieldGoalsMade" {...s}>FGM</Th>
@@ -597,6 +652,7 @@ function KickerTable({ players, isCommissioner, onLink }: TableProps) {
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos="K" /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'fieldGoalsMade')} />
@@ -615,9 +671,9 @@ function KickerTable({ players, isCommissioner, onLink }: TableProps) {
   );
 }
 
-function PunterTable({ players, isCommissioner, onLink }: TableProps) {
+function PunterTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'punts', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort);
+  const sorted = useSortedPlayers(players, sort, cuts?.selections);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -627,6 +683,7 @@ function PunterTable({ players, isCommissioner, onLink }: TableProps) {
         <thead className="border-b border-slate-100 bg-slate-50">
           <tr>
             <ThL statKey="name" {...s}>Player</ThL><ThL>Pos</ThL>
+            {cuts && <ThL statKey="cutStatus" {...s}>Status</ThL>}
             <ThL statKey="depthRank" {...s}>Depth</ThL>
             <Th statKey="gamesPlayed" {...s}>GP</Th>
             <Th statKey="punts" {...s}>Punts</Th>
@@ -642,6 +699,7 @@ function PunterTable({ players, isCommissioner, onLink }: TableProps) {
             <tr key={p.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
               <PlayerName player={p} isCommissioner={isCommissioner} onLink={onLink} />
               <td className="py-2 px-3"><PosBadge pos="P" /></td>
+              <CutStatusCell player={p} cuts={cuts} />
               <DepthCell pos={p.depthPosition} rank={p.depthRank} />
               <Td v={n(p.stats, 'gamesPlayed')} />
               <Td v={n(p.stats, 'punts')} />
@@ -1143,9 +1201,10 @@ function LinkModal({
 
 interface Props {
   teamshort: string;
+  cuts?: NflStatsCutsProps;
 }
 
-export default function NflStatsTab({ teamshort }: Props) {
+export default function NflStatsTab({ teamshort, cuts }: Props) {
   const { data: session } = useSession();
   const role = (session?.user as { role?: string } | undefined)?.role || '';
   const isCommissioner = role === 'admin' || role === 'superuser';
@@ -1252,18 +1311,26 @@ export default function NflStatsTab({ teamshort }: Props) {
     );
   }, []);
 
-  const groups = useMemo(() => data
+  const cutFilter = cuts?.statusFilter;
+  const cutSelections = cuts?.selections;
+  const filteredData = useMemo(() => {
+    if (!data) return null;
+    if (!cutFilter || cutFilter === 'all' || !cutSelections) return data;
+    return data.filter((p) => resolvePlayerCutStatus(p, cutSelections) === cutFilter);
+  }, [data, cutFilter, cutSelections]);
+
+  const groups = useMemo(() => filteredData
     ? {
-        QB: data.filter((p) => posGroup(p) === 'QB'),
-        RB: data.filter((p) => posGroup(p) === 'RB'),
-        WR: data.filter((p) => posGroup(p) === 'WR'),
-        TE: data.filter((p) => posGroup(p) === 'TE'),
-        OL: data.filter((p) => posGroup(p) === 'OL'),
-        DEF: data.filter((p) => ['DL', 'LB', 'DB'].includes(posGroup(p))),
-        K: data.filter((p) => posGroup(p) === 'K'),
-        P: data.filter((p) => posGroup(p) === 'P'),
+        QB: filteredData.filter((p) => posGroup(p) === 'QB'),
+        RB: filteredData.filter((p) => posGroup(p) === 'RB'),
+        WR: filteredData.filter((p) => posGroup(p) === 'WR'),
+        TE: filteredData.filter((p) => posGroup(p) === 'TE'),
+        OL: filteredData.filter((p) => posGroup(p) === 'OL'),
+        DEF: filteredData.filter((p) => ['DL', 'LB', 'DB'].includes(posGroup(p))),
+        K: filteredData.filter((p) => posGroup(p) === 'K'),
+        P: filteredData.filter((p) => posGroup(p) === 'P'),
       }
-    : null, [data]);
+    : null, [filteredData]);
 
   const notFound = data?.filter((p) => !p.espnId && posGroup(p) !== 'OL').length ?? 0;
 
@@ -1335,6 +1402,19 @@ export default function NflStatsTab({ teamshort }: Props) {
 
           {groups && !loading && (
             <>
+              {cuts && data && (
+                <CutsSummaryBar
+                  compact
+                  cutsYear={cuts.config.cutsYear}
+                  counts={cuts.counts}
+                  config={cuts.config}
+                  statusFilter={cuts.statusFilter}
+                  onStatusFilterChange={cuts.onStatusFilterChange}
+                  canEdit={cuts.canEdit}
+                  isExpired={cuts.isExpired}
+                  saveState={cuts.saveState}
+                />
+              )}
               {notFound > 0 && (
                 <p className="text-xs text-slate-400 mb-4">
                   {notFound} player{notFound > 1 ? 's' : ''} could not be matched on ESPN.
@@ -1343,16 +1423,19 @@ export default function NflStatsTab({ teamshort }: Props) {
                   {isCommissioner && ' icon next to a player name to link them manually.'}
                 </p>
               )}
-              <QbTable players={groups.QB} isCommissioner={isCommissioner} onLink={setLinking} />
-              <RbTable players={groups.RB} isCommissioner={isCommissioner} onLink={setLinking} />
-              <WrTeTable players={groups.WR} label="Wide Receivers" isCommissioner={isCommissioner} onLink={setLinking} />
-              <WrTeTable players={groups.TE} label="Tight Ends" isCommissioner={isCommissioner} onLink={setLinking} />
-              <OlTable players={groups.OL} isCommissioner={isCommissioner} onLink={setLinking} />
-              <DefTable players={groups.DEF} isCommissioner={isCommissioner} onLink={setLinking} />
-              <KickerTable players={groups.K} isCommissioner={isCommissioner} onLink={setLinking} />
-              <PunterTable players={groups.P} isCommissioner={isCommissioner} onLink={setLinking} />
+              <QbTable players={groups.QB} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <RbTable players={groups.RB} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <WrTeTable players={groups.WR} label="Wide Receivers" isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <WrTeTable players={groups.TE} label="Tight Ends" isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <OlTable players={groups.OL} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <DefTable players={groups.DEF} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <KickerTable players={groups.K} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
+              <PunterTable players={groups.P} isCommissioner={isCommissioner} onLink={setLinking} cuts={cuts} />
               {!data?.length && (
                 <p className="text-slate-400 text-sm py-8 text-center">No players on roster.</p>
+              )}
+              {Boolean(data?.length) && filteredData?.length === 0 && (
+                <p className="text-slate-500 text-sm py-8 text-center font-semibold">No players match the selected cut status filter.</p>
               )}
             </>
           )}

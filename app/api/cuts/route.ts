@@ -1,12 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { cuts, teams } from '@/schema';
+import { cuts, teams, rules } from '@/schema';
 import { eq, and, asc, sql } from 'drizzle-orm';
 import { getLeagueId } from '@/lib/getLeagueId';
 import { logSystemEvent } from '@/lib/db-helpers';
 import { auth } from '@/auth';
 import { isPrivileged } from '@/lib/auth';
-import { revalidateTag } from 'next/cache';
+import { revalidateTag, unstable_cache } from 'next/cache';
+import { parseCutsConfig, isCutsDeadlinePassed } from '@/lib/cutSelections';
+
+const _getLeagueRulesForCuts = unstable_cache(
+  async (leagueId: number) => {
+    return db
+      .select({ rule: rules.rule, value: rules.value })
+      .from(rules)
+      .where(eq(rules.leagueId, leagueId))
+      .orderBy(asc(rules.year), asc(rules.rule));
+  },
+  ['cuts-post-rules-v1'],
+  { revalidate: 60, tags: ['rules'] },
+);
 
 export async function GET(req: NextRequest) {
   const session = await auth();
@@ -92,24 +105,79 @@ export async function POST(req: NextRequest) {
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { team, year, selections } = await req.json();
+
+    if (typeof team !== 'string' || !team.trim() || team.trim().length > 50) {
+      return NextResponse.json({ error: 'Invalid team' }, { status: 400 });
+    }
+    const yearInt = parseInt(String(year ?? ''), 10);
+    if (!Number.isInteger(yearInt) || yearInt < 2000 || yearInt > 2100) {
+      return NextResponse.json({ error: 'Invalid year' }, { status: 400 });
+    }
+    if (!Array.isArray(selections) || selections.length > 200) {
+      return NextResponse.json({ error: 'Invalid selections payload' }, { status: 400 });
+    }
+
+    const ALLOWED_STATUSES = new Set(['protected', 'pullback', 'cut']);
+    const normalizedSelections: Array<{ identity: string; status: 'protected' | 'pullback' | 'cut' }> = [];
+    for (const sel of selections) {
+      if (!sel || typeof sel !== 'object') {
+        return NextResponse.json({ error: 'Invalid selection entry' }, { status: 400 });
+      }
+      const identity = typeof sel.identity === 'string' ? sel.identity.trim() : '';
+      const status = typeof sel.status === 'string' ? sel.status.trim().toLowerCase() : '';
+      if (!identity || identity.length > 512 || !ALLOWED_STATUSES.has(status)) {
+        return NextResponse.json({ error: 'Invalid selection identity or status' }, { status: 400 });
+      }
+      normalizedSelections.push({ identity, status: status as 'protected' | 'pullback' | 'cut' });
+    }
+
     const leagueId = await getLeagueId();
 
     // Verify caller owns this team unless admin/commissioner
     const callerTeamshort = (session.user as { id?: string }).id || '';
     const privileged = await isPrivileged();
-    if (!privileged && callerTeamshort.toLowerCase() !== (team || '').toLowerCase()) {
+    if (!privileged && callerTeamshort.toLowerCase() !== team.trim().toLowerCase()) {
       return NextResponse.json({ error: 'Forbidden: you can only submit cuts for your own team' }, { status: 403 });
+    }
+
+    const protCount = normalizedSelections.filter(s => s.status === 'protected').length;
+    const pullCount = normalizedSelections.filter(s => s.status === 'pullback').length;
+
+    if (!privileged) {
+      const ruleRows = await _getLeagueRulesForCuts(leagueId);
+      const cfg = parseCutsConfig(ruleRows);
+
+      if (cfg.cutsYear && String(yearInt) !== cfg.cutsYear) {
+        return NextResponse.json({ error: 'Cuts can only be submitted for the active season.' }, { status: 403 });
+      }
+      if (isCutsDeadlinePassed(cfg.cutsDueDate)) {
+        return NextResponse.json({ error: 'Cuts deadline has passed.' }, { status: 403 });
+      }
+      if (protCount > cfg.protectedLimit) {
+        return NextResponse.json({ error: `Limit ${cfg.protectedLimit} Protected players exceeded.` }, { status: 400 });
+      }
+      if (pullCount > cfg.pullbackLimit) {
+        return NextResponse.json({ error: `Limit ${cfg.pullbackLimit} Pullback players exceeded.` }, { status: 400 });
+      }
+      const keptQBs = normalizedSelections.filter(s => {
+        if (s.status !== 'protected' && s.status !== 'pullback') return false;
+        const off = (s.identity.split('|')[3] || '').trim().toLowerCase();
+        return off === 'qb';
+      }).length;
+      if (keptQBs > 2) {
+        return NextResponse.json({ error: 'You can only keep a maximum of 2 QBs.' }, { status: 400 });
+      }
     }
 
     // upper() on both sides — some leagues have mixed-case teamshort seeds
     const teamRow = await db.select({ id: teams.id })
       .from(teams)
-      .where(and(sql`upper(${teams.teamshort}) = ${String(team || '').toUpperCase()}`, eq(teams.leagueId, leagueId)))
+      .where(and(sql`upper(${teams.teamshort}) = ${team.trim().toUpperCase()}`, eq(teams.leagueId, leagueId)))
       .limit(1);
 
     if (!teamRow[0]) return NextResponse.json({ error: 'Team not found' }, { status: 400 });
     const teamId = teamRow[0].id;
-    const yearInt = parseInt(year);
+    const touchActor = callerTeamshort || team.trim();
 
     // Delete existing cuts for this team/year, then re-insert atomically
     await db.transaction(async (tx) => {
@@ -119,9 +187,9 @@ export async function POST(req: NextRequest) {
         eq(cuts.year, yearInt),
       ));
 
-      if (selections?.length > 0) {
+      if (normalizedSelections.length > 0) {
         const now = new Date();
-        const rows = selections.map((sel: { identity: string; status: string }) => {
+        const rows = normalizedSelections.map((sel) => {
           const parts = sel.identity.split('|');
           const statusFormatted = sel.status.charAt(0).toUpperCase() + sel.status.slice(1);
           return {
@@ -130,23 +198,22 @@ export async function POST(req: NextRequest) {
             year: yearInt,
             firstName: parts[0] || null,
             lastName: parts[1] || null,
-            age: parts[2] ? parseInt(parts[2]) || null : null,
+            age: parts[2] ? parseInt(parts[2], 10) || null : null,
             offense: parts[3] || null,
             defense: parts[4] || null,
             special: parts[5] || null,
             status: statusFormatted,
             datetime: now,
-            touch_id: team,
+            touch_dt: now,
+            touch_id: touchActor,
           };
         });
         await tx.insert(cuts).values(rows);
       }
     });
 
-    const protCount = selections?.filter((s: { status: string }) => s.status === 'protected').length ?? 0;
-    const pullCount = selections?.filter((s: { status: string }) => s.status === 'pullback').length ?? 0;
     revalidateTag('cuts', 'max');
-    await logSystemEvent(team, team, 'CUTS_SUBMITTED', `Year ${year}: ${protCount} protected, ${pullCount} pullback`, leagueId);
+    await logSystemEvent(touchActor, team.trim(), 'CUTS_SUBMITTED', `Year ${yearInt}: ${protCount} protected, ${pullCount} pullback`, leagueId);
 
     return NextResponse.json({ success: true });
   } catch (err: unknown) {

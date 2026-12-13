@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-13-roster-and-nfl-stats-cuts",
+    "date": "2026-12-13",
+    "category": "Rosters",
+    "title": "Manage Roster Cuts Directly on Rosters & NFL Stats",
+    "summary": "Coaches can now view and update Protect, Pullback, and Cut designations directly from the Rosters page and the Roster NFL Stats tab (My Team view), with live slot counters, status filters, Tactical Depth Chart badges, and automatic saving."
+  },
+  {
     "id": "2026-12-11-cuts-email-urgent-threshold",
     "date": "2026-12-11",
     "category": "Rosters",

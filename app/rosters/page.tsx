@@ -3,7 +3,22 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import PlayerCard from '@/components/PlayerCard';
-import NflStatsTab from '@/components/NflStatsTab';
+import NflStatsTab, { NflStatsCutsProps } from '@/components/NflStatsTab';
+import { CutStatusToggle, CutStatusMiniBadge, CutsSummaryBar, CutsSaveState } from '@/components/CutStatusControls';
+import {
+  CutStatus,
+  CutStatusFilter,
+  CutsConfig,
+  OrphanedCutEntry,
+  parseCutsConfig,
+  isCutsDeadlinePassed,
+  mergeCutsWithRoster,
+  resolvePlayerCutStatus,
+  countCutSelections,
+  validateAndApplyCutToggle,
+  buildCutsPostPayload,
+  getCutPlayerIdentity,
+} from '@/lib/cutSelections';
 import TeamSelector from '@/components/TeamSelector';
 import { useTeam } from '@/context/TeamContext';
 import { useSession } from "next-auth/react";
@@ -58,12 +73,103 @@ function RosterContent() {
   const [detailLoading, setDetailLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [cutsConfig, setCutsConfig] = useState<CutsConfig>({
+    cutsYear: '',
+    protectedLimit: 30,
+    pullbackLimit: 8,
+    cutsDueDate: '',
+  });
+  const [cutSelections, setCutSelections] = useState<Record<string, CutStatus>>({});
+  const [orphanedCuts, setOrphanedCuts] = useState<OrphanedCutEntry[]>([]);
+  const [cutStatusFilter, setCutStatusFilter] = useState<CutStatusFilter>('all');
+  const [cutsSaveState, setCutsSaveState] = useState<CutsSaveState>('idle');
+  const [cutsLoaded, setCutsLoaded] = useState(false);
+  const [cutsError, setCutsError] = useState<string | null>(null);
+
   const hasSynced = useRef(false);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const savedClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingSaveRef = useRef<{
+    team: string;
+    year: string;
+    payload: Array<{ identity: string; status: CutStatus }>;
+    prevSelections: Record<string, CutStatus>;
+  } | null>(null);
+  const lastSavedSelectionsRef = useRef<Record<string, CutStatus>>({});
+  const mutatedTeamsRef = useRef<Set<string>>(new Set());
+  const loadSeqRef = useRef(0);
 
   const showToast = useCallback((message: string, type: 'success' | 'error' = 'success') => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 3000);
   }, []);
+
+  const flushPendingSave = useCallback(async (
+    pending: {
+      team: string;
+      year: string;
+      payload: Array<{ identity: string; status: CutStatus }>;
+      prevSelections: Record<string, CutStatus>;
+    },
+    options: { keepalive?: boolean; isCurrentTeam?: boolean } = {},
+  ) => {
+    const { keepalive = false, isCurrentTeam = true } = options;
+    if (pendingSaveRef.current === pending) {
+      pendingSaveRef.current = null;
+    }
+    if (isCurrentTeam) {
+      setCutsSaveState('saving');
+    }
+    try {
+      const res = await fetch('/api/cuts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ team: pending.team, year: pending.year, selections: pending.payload }),
+        keepalive,
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        const msg = (errData as { error?: string }).error || 'Failed to save cut selections.';
+        if (isCurrentTeam && !pendingSaveRef.current) {
+          setCutSelections(pending.prevSelections);
+          setCutsSaveState('error');
+          showToast(msg, 'error');
+        }
+        return;
+      }
+      mutatedTeamsRef.current.add(`${pending.team.toUpperCase()}|${pending.year}`);
+      const savedMap: Record<string, CutStatus> = {};
+      for (const item of pending.payload) {
+        savedMap[item.identity.trim().toLowerCase()] = item.status;
+      }
+      lastSavedSelectionsRef.current = savedMap;
+      if (isCurrentTeam && !pendingSaveRef.current) {
+        setCutsSaveState('saved');
+        if (savedClearTimerRef.current) clearTimeout(savedClearTimerRef.current);
+        savedClearTimerRef.current = setTimeout(() => {
+          setCutsSaveState((cur) => (cur === 'saved' ? 'idle' : cur));
+        }, 2500);
+      }
+    } catch {
+      if (isCurrentTeam && !pendingSaveRef.current) {
+        setCutSelections(pending.prevSelections);
+        setCutsSaveState('error');
+        showToast('Network error saving cut selections.', 'error');
+      }
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      if (savedClearTimerRef.current) clearTimeout(savedClearTimerRef.current);
+      if (pendingSaveRef.current) {
+        const pending = pendingSaveRef.current;
+        pendingSaveRef.current = null;
+        void flushPendingSave(pending, { keepalive: true, isCurrentTeam: false });
+      }
+    };
+  }, [flushPendingSave]);
 
   const fetchTradeBlockStatus = useCallback(async (fresh = false) => {
     try {
@@ -111,7 +217,25 @@ function RosterContent() {
 
   useEffect(() => {
     if (!selectedTeam) return;
+
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    if (pendingSaveRef.current) {
+      const pending = pendingSaveRef.current;
+      pendingSaveRef.current = null;
+      void flushPendingSave(pending, { isCurrentTeam: false });
+    }
+
+    const seq = ++loadSeqRef.current;
     setLoading(true);
+    setCutsLoaded(false);
+    setCutsError(null);
+    setCutSelections({});
+    setOrphanedCuts([]);
+    setCutsSaveState('idle');
+    setCutStatusFilter('all');
 
     const loadFranchiseData = async () => {
       try {
@@ -137,6 +261,7 @@ function RosterContent() {
           }
         });
         setRules(requirements);
+        const parsedCutsCfg = parseCutsConfig(rulesData);
         const allDraftPicks = await draftPicksRes.json();
         const allTeams = await teamsRes.json();
 
@@ -168,11 +293,41 @@ function RosterContent() {
           return matchesTeam && yearMatch;
         });
 
-        // Only the schedule fetch needs the resolved teamEntry
-        const scheduleRes = await fetch(`/api/schedule?team=${teamEntry?.teamshort || selectedTeam}`);
+        const mutatedKey = parsedCutsCfg.cutsYear
+          ? `${selectedTeam.toUpperCase()}|${parsedCutsCfg.cutsYear}`
+          : '';
+        const cutsUrl = parsedCutsCfg.cutsYear
+          ? `/api/cuts?team=${encodeURIComponent(selectedTeam)}&year=${encodeURIComponent(parsedCutsCfg.cutsYear)}`
+          : null;
+        const wasMutated = Boolean(mutatedKey && mutatedTeamsRef.current.has(mutatedKey));
+
+        // Only the schedule fetch needs the resolved teamEntry; load cuts in parallel
+        const [scheduleRes, cutsRes] = await Promise.all([
+          fetch(`/api/schedule?team=${teamEntry?.teamshort || selectedTeam}`),
+          cutsUrl ? fetch(cutsUrl, wasMutated ? { cache: 'reload' } : undefined) : Promise.resolve(null),
+        ]);
 
         const rosterData = await rosterRes.json();
         const scheduleData = await scheduleRes.json();
+
+        if (seq !== loadSeqRef.current) return;
+
+        if (parsedCutsCfg.cutsYear && cutsRes?.ok) {
+          if (wasMutated && mutatedKey) {
+            mutatedTeamsRef.current.delete(mutatedKey);
+          }
+          const cutsJson = await cutsRes.json();
+          if (seq !== loadSeqRef.current) return;
+          const mergedCuts = mergeCutsWithRoster(rosterData.roster || [], cutsJson?.selections || {});
+          setCutsConfig(parsedCutsCfg);
+          setCutSelections(mergedCuts.selections);
+          setOrphanedCuts(mergedCuts.orphanedPlayers);
+          lastSavedSelectionsRef.current = mergedCuts.selections;
+          setCutsLoaded(true);
+        } else if (parsedCutsCfg.cutsYear && cutsRes && cutsRes.status !== 401) {
+          setCutsConfig(parsedCutsCfg);
+          setCutsError('Could not load saved cut selections. Editing is disabled to prevent overwriting saved cuts.');
+        }
 
         const limitRule = rulesData.find((r: { setting: string; value: string }) => r.setting === 'limit_roster');
         const rosterLimit = limitRule ? Number(limitRule.value) : 53;
@@ -222,13 +377,17 @@ function RosterContent() {
         });
       } catch (err) { 
         console.error(err); 
-        setError('Failed to load franchise data. Please try refreshing the page.');
+        if (seq === loadSeqRef.current) {
+          setError('Failed to load franchise data. Please try refreshing the page.');
+        }
       } finally { 
-        setLoading(false); 
+        if (seq === loadSeqRef.current) {
+          setLoading(false); 
+        }
       }
     };
     loadFranchiseData();
-  }, [selectedTeam, normalize]);
+  }, [selectedTeam, normalize, flushPendingSave]);
 
   const handlePlayerDetails = useCallback((p: Player) => {
     setDetailLoading(p.identity);
@@ -291,9 +450,85 @@ function RosterContent() {
 
   const canEdit = useMemo(() => {
     if (status !== 'authenticated' || !data?.coachContact || !session?.user) return false;
-    const sessionUserId = (session.user as { id?: string })?.id;
-    return sessionUserId === data.coachContact.short || sessionUserId === data.coachContact.teamshort;
+    const sessionUserId = ((session.user as { id?: string })?.id || '').toUpperCase();
+    return (
+      sessionUserId === (data.coachContact.short || '').toUpperCase() ||
+      sessionUserId === (data.coachContact.teamshort || '').toUpperCase()
+    );
   }, [status, session, data?.coachContact]);
+
+  const isCutsExpired = useMemo(
+    () => isCutsDeadlinePassed(cutsConfig.cutsDueDate),
+    [cutsConfig.cutsDueDate],
+  );
+
+  const canEditCuts = useMemo(() => {
+    if (status !== 'authenticated' || !session?.user || isCutsExpired) return false;
+    const userRole = ((session.user as { role?: string })?.role || '').toLowerCase();
+    const isCommissioner = userRole === 'admin' || userRole === 'superuser';
+    if (isCommissioner) return true;
+    const sessionUserId = ((session.user as { id?: string })?.id || '').toUpperCase();
+    if (!sessionUserId) return false;
+    return (
+      sessionUserId === selectedTeam.toUpperCase() ||
+      sessionUserId === (data?.coachContact?.short || '').toUpperCase() ||
+      sessionUserId === (data?.coachContact?.teamshort || '').toUpperCase()
+    );
+  }, [status, session, isCutsExpired, selectedTeam, data?.coachContact]);
+
+  const cutCounts = useMemo(
+    () => countCutSelections(data?.roster || [], cutSelections, orphanedCuts),
+    [data?.roster, cutSelections, orphanedCuts],
+  );
+
+  const handleCutToggle = useCallback((playerIdentity: string, targetStatus: CutStatus) => {
+    if (!canEditCuts || !data?.roster || !cutsConfig.cutsYear) return;
+    const res = validateAndApplyCutToggle({
+      roster: data.roster,
+      selections: cutSelections,
+      orphanedPlayers: orphanedCuts,
+      config: cutsConfig,
+      playerIdentity,
+      targetStatus,
+    });
+    if (!res.ok) {
+      showToast(res.error, 'error');
+      return;
+    }
+    if (res.nextSelections === cutSelections) return;
+
+    setCutSelections(res.nextSelections);
+    setCutsSaveState('pending');
+    const payload = buildCutsPostPayload(data.roster, res.nextSelections, orphanedCuts);
+    const pending = {
+      team: selectedTeam,
+      year: cutsConfig.cutsYear,
+      payload,
+      prevSelections: lastSavedSelectionsRef.current,
+    };
+    pendingSaveRef.current = pending;
+
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      saveTimerRef.current = null;
+      void flushPendingSave(pending, { isCurrentTeam: true });
+    }, 1200);
+  }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, selectedTeam, showToast, flushPendingSave]);
+
+  const nflStatsCutsProps = useMemo<NflStatsCutsProps | undefined>(() => {
+    if (!cutsLoaded) return undefined;
+    return {
+      config: cutsConfig,
+      counts: cutCounts,
+      selections: cutSelections,
+      statusFilter: cutStatusFilter,
+      onStatusFilterChange: setCutStatusFilter,
+      canEdit: canEditCuts,
+      isExpired: isCutsExpired,
+      saveState: cutsSaveState,
+      onToggle: handleCutToggle,
+    };
+  }, [cutsLoaded, cutsConfig, cutCounts, cutSelections, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
 
   const recentForm = useMemo(() => {
     if (!data?.schedule || !data?.stats?.currentYear || !data?.coachContact) return [];
@@ -357,7 +592,14 @@ function RosterContent() {
 
   const sortedGroups = useMemo(() => {
     if (!data?.roster) return { OFF: [] as RosterPlayer[], DEF: [] as RosterPlayer[], SPEC: [] as RosterPlayer[] };
-    const filtered = data.roster.filter(p => (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || (p.pos || '').toLowerCase().includes(searchTerm.toLowerCase()));
+    const filtered = data.roster.filter(p => {
+      const matchesSearch = (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || (p.pos || '').toLowerCase().includes(searchTerm.toLowerCase());
+      if (!matchesSearch) return false;
+      if (cutStatusFilter !== 'all' && cutsLoaded) {
+        return resolvePlayerCutStatus(p, cutSelections) === cutStatusFilter;
+      }
+      return true;
+    });
     const sortFn = (players: Player[]) => [...players].sort((a, b) => {
         if (sortBy === 'name') return (a.name || '').split(' ').pop()!.localeCompare((b.name || '').split(' ').pop()!);
         const posA = (a.pos || '').split('-')[0].trim();
@@ -370,7 +612,7 @@ function RosterContent() {
       DEF: sortFn(filtered.filter(p => p.group === 'DEF')),
       SPEC: sortFn(filtered.filter(p => p.group && ['SPEC', 'ST', 'SPECIAL'].includes(p.group))),
     };
-  }, [data, sortBy, searchTerm]);
+  }, [data, sortBy, searchTerm, cutStatusFilter, cutsLoaded, cutSelections]);
 
   const filteredHistory = useMemo(() => {
     if (!data?.history) return [];
@@ -614,12 +856,31 @@ function RosterContent() {
         </div>
       )}
 
+      {/* CUTS SUMMARY BAR */}
+      {data && (activeTab === 'ROSTER' || activeTab === 'STATS') && cutsError && (
+        <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-2xl p-4 text-sm font-bold">
+          {cutsError}
+        </div>
+      )}
+      {data && activeTab === 'ROSTER' && cutsLoaded && (
+        <CutsSummaryBar
+          cutsYear={cutsConfig.cutsYear}
+          counts={cutCounts}
+          config={cutsConfig}
+          statusFilter={cutStatusFilter}
+          onStatusFilterChange={setCutStatusFilter}
+          canEdit={canEditCuts}
+          isExpired={isCutsExpired}
+          saveState={cutsSaveState}
+        />
+      )}
+
       {/* MAIN CONTENT */}
       {data && activeTab === 'ROSTER' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} />
-             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} />
+             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           <div className="lg:col-span-4 space-y-10">
@@ -657,7 +918,7 @@ function RosterContent() {
               </div>
             </div>
 
-            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} />
+            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           {/* TACTICAL DEPTH CHART (Full Width Bottom) */}
@@ -696,10 +957,13 @@ function RosterContent() {
                           <button 
                             key={idx} 
                             onClick={() => handlePlayerDetails(p)}
-                            className={`text-[11px] font-bold uppercase truncate w-full text-left hover:text-blue-600 transition-colors ${isIR ? 'text-slate-400 italic' : 'text-slate-700'}`} 
+                            className={`text-[11px] font-bold uppercase w-full text-left hover:text-blue-600 transition-colors flex items-center justify-between gap-1.5 ${isIR ? 'text-slate-400 italic' : 'text-slate-700'}`} 
                             title={p.name || `${p.first} ${p.last}`}
                           >
-                            {idx + 1}. <span className="text-[9px] text-slate-400 font-black mr-1">[{p.pos || p.position}]</span> {p.name || `${p.first} ${p.last}`} {isIR && <span className="text-[8px] opacity-60">(IR)</span>}
+                            <span className="truncate">
+                              {idx + 1}. <span className="text-[9px] text-slate-400 font-black mr-1">[{p.pos || p.position}]</span> {p.name || `${p.first} ${p.last}`} {isIR && <span className="text-[8px] opacity-60">(IR)</span>}
+                            </span>
+                            {cutsLoaded && <CutStatusMiniBadge status={resolvePlayerCutStatus(p, cutSelections)} />}
                           </button>
                         );
                       })}
@@ -762,14 +1026,42 @@ function RosterContent() {
             <h2 className="font-black uppercase tracking-tighter text-xl">NFL Season Stats</h2>
             <p className="text-xs text-slate-400 mt-1">Live from ESPN · Data may be incomplete for players not found by name</p>
           </div>
-          <NflStatsTab teamshort={selectedTeam} />
+          <NflStatsTab teamshort={selectedTeam} cuts={nflStatsCutsProps} />
         </div>
       )}
     </div>
   );
 }
 
-function RosterSection({ title, players, accent, color, onDetails, onToggleTradeBlock, canEdit, tradeBlock, detailLoading }: { title: string, players: RosterPlayer[], accent: string, color: string, onDetails: (p: Player) => void, onToggleTradeBlock: (p: Player) => void, canEdit: boolean, tradeBlock: Set<string>, detailLoading?: string | null }) {
+function RosterSection({
+  title,
+  players,
+  accent,
+  color,
+  onDetails,
+  onToggleTradeBlock,
+  canEdit,
+  tradeBlock,
+  detailLoading,
+  showCuts,
+  cutSelections,
+  canEditCuts,
+  onToggleCut,
+}: {
+  title: string;
+  players: RosterPlayer[];
+  accent: string;
+  color: string;
+  onDetails: (p: Player) => void;
+  onToggleTradeBlock: (p: Player) => void;
+  canEdit: boolean;
+  tradeBlock: Set<string>;
+  detailLoading?: string | null;
+  showCuts: boolean;
+  cutSelections: Record<string, CutStatus>;
+  canEditCuts: boolean;
+  onToggleCut: (playerIdentity: string, status: CutStatus) => void;
+}) {
   const avgAge = useMemo(() => {
     const playersWithAge = players.filter(p => p.core?.age || p.age);
     if (playersWithAge.length === 0) return 0;
@@ -789,75 +1081,92 @@ function RosterSection({ title, players, accent, color, onDetails, onToggleTrade
         </div>
       </div>
       <div className="divide-y divide-slate-50">
-        {players.map((p: Player, i: number) => {
+        {players.length === 0 && (
+          <p className="p-6 text-center text-xs font-semibold text-slate-400">No players match current filters.</p>
+        )}
+        {players.map((p: RosterPlayer, i: number) => {
           const isOnBlock = tradeBlock.has(p.identity);
+          const cutId = getCutPlayerIdentity(p);
+          const cutStatus = resolvePlayerCutStatus(p, cutSelections);
           return (
-            <div key={i} className="group flex items-center justify-between p-5 hover:bg-slate-50 transition-all">
-              <div className="flex items-center gap-4 min-w-0">
-                <span className={`shrink-0 font-mono text-[9px] font-black ${color} w-10 h-10 flex items-center justify-center rounded-xl uppercase italic shadow-inner`}>{p.pos}</span>
-                {p.espnId && /^\d+$/.test(p.espnId) && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={`https://a.espncdn.com/i/headshots/nfl/players/full/${p.espnId}.png`}
-                    alt={p.name || ''}
-                    className="w-7 h-7 rounded-full object-cover bg-slate-100 flex-shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                  />
-                )}
-                <div className="min-w-0">
-                  <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 truncate block flex items-center gap-2">
-                    {p.name}
-                    {(p as RosterPlayer).isIR && <span className="text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
-                  </a>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Age {p.core?.age || p.age || '??'}</span>
-                    {(() => {
-                      const pos = (p.pos || '').toUpperCase();
-                      // Fall back to offensePos when position column is missing
-                      const effectivePos = (pos && pos !== '??')
-                        ? pos
-                        : ((p as {offensePos?: string}).offensePos || '').toUpperCase();
-                      const posParts = effectivePos.split(/[-/]/).map(s => s.trim());
-                      const isOL = posParts.some(part => ['C', 'G', 'OT', 'OG', 'T', 'OL'].includes(part));
-                      const isSkill = posParts.some(part => ['WR', 'TE', 'RB', 'HB', 'FB'].includes(part));
-                      const olRating = (() => {
-                        const run = Number((p as {run?: string}).run ?? 0);
-                        const pass = Number((p as {pass?: string}).pass ?? 0);
-                        if (run > 0 && pass > 0) return ((run + pass) / 2).toFixed(1);
-                        if (run > 0) return run.toFixed(1);
-                        if (pass > 0) return pass.toFixed(1);
-                        if (p.overall && Number(p.overall) > 0) return (Number(p.overall) / 2).toFixed(1);
-                        return null;
-                      })();
-                      const salaryVal = (p as {salary?: string | null}).salary;
-                      const ovrVal = isSkill
-                        ? (salaryVal && salaryVal !== '0' ? `$${salaryVal}` : null)
-                        : isOL
-                          ? olRating
-                          : (p.overall || null);
-                      return ovrVal ? <span className="text-[9px] font-black text-blue-400 uppercase tracking-widest">{isSkill ? ovrVal : `OVR ${ovrVal}`}</span> : null;
-                    })()}
+            <div key={p.identity || i} className="group flex flex-col gap-3 p-5 hover:bg-slate-50 transition-all">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-4 min-w-0">
+                  <span className={`shrink-0 font-mono text-[9px] font-black ${color} w-10 h-10 flex items-center justify-center rounded-xl uppercase italic shadow-inner`}>{p.pos}</span>
+                  {p.espnId && /^\d+$/.test(p.espnId) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`https://a.espncdn.com/i/headshots/nfl/players/full/${p.espnId}.png`}
+                      alt={p.name || ''}
+                      className="w-7 h-7 rounded-full object-cover bg-slate-100 flex-shrink-0"
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 truncate block flex items-center gap-2">
+                      {p.name}
+                      {p.isIR && <span className="text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
+                    </a>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Age {p.core?.age || p.age || '??'}</span>
+                      {(() => {
+                        const pos = (p.pos || '').toUpperCase();
+                        // Fall back to offensePos when position column is missing
+                        const effectivePos = (pos && pos !== '??')
+                          ? pos
+                          : (p.offensePos || '').toUpperCase();
+                        const posParts = effectivePos.split(/[-/]/).map(s => s.trim());
+                        const isOL = posParts.some(part => ['C', 'G', 'OT', 'OG', 'T', 'OL'].includes(part));
+                        const isSkill = posParts.some(part => ['WR', 'TE', 'RB', 'HB', 'FB'].includes(part));
+                        const olRating = (() => {
+                          const run = Number((p as {run?: string}).run ?? 0);
+                          const pass = Number((p as {pass?: string}).pass ?? 0);
+                          if (run > 0 && pass > 0) return ((run + pass) / 2).toFixed(1);
+                          if (run > 0) return run.toFixed(1);
+                          if (pass > 0) return pass.toFixed(1);
+                          if (p.overall && Number(p.overall) > 0) return (Number(p.overall) / 2).toFixed(1);
+                          return null;
+                        })();
+                        const salaryVal = (p as {salary?: string | null}).salary;
+                        const ovrVal = isSkill
+                          ? (salaryVal && salaryVal !== '0' ? `$${salaryVal}` : null)
+                          : isOL
+                            ? olRating
+                            : (p.overall || null);
+                        return ovrVal ? <span className="text-[9px] font-black text-blue-400 uppercase tracking-widest">{isSkill ? ovrVal : `OVR ${ovrVal}`}</span> : null;
+                      })()}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="flex items-center">
-                {canEdit && (
-                  <button
-                    onClick={() => onToggleTradeBlock(p)}
-                    className={`flex-shrink-0 ml-4 flex items-center justify-center w-12 h-12 rounded-xl active:scale-95 transition-all shadow-sm font-black text-xs ${
-                      isOnBlock
-                        ? 'bg-green-600 text-white'
-                        : 'bg-slate-100 text-slate-400 group-hover:bg-green-600 group-hover:text-white'
-                    }`}
-                    title={isOnBlock ? "Remove from Trade Block" : "Post to Trade Block"}
-                  >
-                    TB
+                <div className="flex items-center shrink-0">
+                  {canEdit && (
+                    <button
+                      onClick={() => onToggleTradeBlock(p)}
+                      className={`flex-shrink-0 ml-2 flex items-center justify-center w-11 h-11 rounded-xl active:scale-95 transition-all shadow-sm font-black text-xs ${
+                        isOnBlock
+                          ? 'bg-green-600 text-white'
+                          : 'bg-slate-100 text-slate-400 group-hover:bg-green-600 group-hover:text-white'
+                      }`}
+                      title={isOnBlock ? "Remove from Trade Block" : "Post to Trade Block"}
+                    >
+                      TB
+                    </button>
+                  )}
+                  <button onClick={() => onDetails(p)} disabled={detailLoading === p.identity} aria-label={`Player details for ${p.name || 'player'}`} className="flex-shrink-0 ml-2 flex items-center justify-center w-11 h-11 rounded-xl bg-slate-100 text-slate-400 group-hover:bg-blue-600 group-hover:text-white active:scale-95 transition-all shadow-sm disabled:opacity-60">
+                    {detailLoading === p.identity ? <Loader2 size={18} className="animate-spin" /> : <ChevronRight size={20} />}
                   </button>
-                )}
-                <button onClick={() => onDetails(p)} disabled={detailLoading === p.identity} className="flex-shrink-0 ml-4 flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100 text-slate-400 group-hover:bg-blue-600 group-hover:text-white active:scale-95 transition-all shadow-sm disabled:opacity-60">
-                  {detailLoading === p.identity ? <Loader2 size={18} className="animate-spin" /> : <ChevronRight size={20} />}
-                </button>
+                </div>
               </div>
+              {showCuts && (
+                <div className="pt-1 border-t border-slate-100/80">
+                  <CutStatusToggle
+                    status={cutStatus}
+                    canEdit={canEditCuts}
+                    playerName={p.name || ''}
+                    onSelect={(next) => onToggleCut(cutId, next)}
+                  />
+                </div>
+              )}
             </div>
           );
         })}
@@ -869,7 +1178,10 @@ function RosterSection({ title, players, accent, color, onDetails, onToggleTrade
 function Toast({ data }: { data: { message: string; type: 'success' | 'error' } | null }) {
   if (!data) return null;
   return (
-    <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-[300] px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 whitespace-nowrap ${data.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
+    <div
+      role={data.type === 'error' ? 'alert' : 'status'}
+      className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-[300] px-6 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-[calc(100vw-2rem)] text-center whitespace-normal ${data.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}
+    >
       {data.message}
     </div>
   );

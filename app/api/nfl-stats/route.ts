@@ -20,6 +20,8 @@ const _getTeamNflStats = unstable_cache(
         first: players.first,
         last: players.last,
         name: players.name,
+        age: players.age,
+        identity: players.identity,
         position: players.position,
         offense: players.offense,
         defense: players.defense,
@@ -59,7 +61,7 @@ const _getTeamNflStats = unstable_cache(
       }
     });
   },
-  ['nfl-stats-v1'],
+  ['nfl-stats-v2'],
   { revalidate: 3600, tags: ['players', 'nfl-stats'] },
 );
 
