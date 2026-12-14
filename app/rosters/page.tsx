@@ -10,6 +10,8 @@ import {
   CutStatusFilter,
   CutsConfig,
   OrphanedCutEntry,
+  TeamCutHistoryRow,
+  DraftPickCutMatch,
   parseCutsConfig,
   isCutsDeadlinePassed,
   mergeCutsWithRoster,
@@ -18,14 +20,17 @@ import {
   validateAndApplyCutToggle,
   buildCutsPostPayload,
   getCutPlayerIdentity,
+  findDraftPickCutInfo,
 } from '@/lib/cutSelections';
 import TeamSelector from '@/components/TeamSelector';
 import { useTeam } from '@/context/TeamContext';
 import { useSession } from "next-auth/react";
 import { useSearchParams } from 'next/navigation';
-import { Search, ChevronRight, Star, Activity, GraduationCap, ShieldCheck, Mail, Phone, Users, Loader2, X, ShoppingCart } from 'lucide-react';
+import { Search, ChevronRight, Star, Activity, GraduationCap, ShieldCheck, Mail, Phone, Users, Loader2, X, ShoppingCart, Scissors } from 'lucide-react';
 import { getNormalizedCategories, positionWeights, formatPhone } from '@/lib/utils';
 import { Player, DraftPick, Team, StandingRow, ScheduleGame } from '../../types';
+
+const ROSTER_SHOW_CUTS_STORAGE_KEY = 'gfl-rosters-show-cuts';
 
 interface RosterPlayer extends Player {
   group?: string;
@@ -52,6 +57,7 @@ function RosterContent() {
   const { selectedTeam, setSelectedTeam, initTeam } = useTeam();
   const searchParams = useSearchParams();
   const [data, setData] = useState<{ 
+    teamKey: string,
     roster: RosterPlayer[], 
     picks: DraftPick[], 
     history: DraftPick[], 
@@ -84,7 +90,11 @@ function RosterContent() {
   const [cutStatusFilter, setCutStatusFilter] = useState<CutStatusFilter>('all');
   const [cutsSaveState, setCutsSaveState] = useState<CutsSaveState>('idle');
   const [cutsLoaded, setCutsLoaded] = useState(false);
+  const [cutsLoading, setCutsLoading] = useState(false);
   const [cutsError, setCutsError] = useState<string | null>(null);
+  const [showCutsControls, setShowCutsControls] = useState(false);
+  const [teamCutHistory, setTeamCutHistory] = useState<TeamCutHistoryRow[]>([]);
+  const [cutHistoryLoading, setCutHistoryLoading] = useState(false);
 
   const hasSynced = useRef(false);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -97,7 +107,20 @@ function RosterContent() {
   } | null>(null);
   const lastSavedSelectionsRef = useRef<Record<string, CutStatus>>({});
   const mutatedTeamsRef = useRef<Set<string>>(new Set());
+  const mutatedHistoryTeamsRef = useRef<Set<string>>(new Set());
+  const loadedCutsKeyRef = useRef<string>('');
+  const loadedCutHistoryTeamRef = useRef<string>('');
+  const cutsLoadSeqRef = useRef(0);
+  const cutHistorySeqRef = useRef(0);
   const loadSeqRef = useRef(0);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(ROSTER_SHOW_CUTS_STORAGE_KEY) === 'true') {
+        setShowCutsControls(true);
+      }
+    } catch { /* ignore storage errors */ }
+  }, []);
 
   const showToast = useCallback((message: string, type: 'success' | 'error' = 'success') => {
     setToast({ message, type });
@@ -138,6 +161,7 @@ function RosterContent() {
         return;
       }
       mutatedTeamsRef.current.add(`${pending.team.toUpperCase()}|${pending.year}`);
+      mutatedHistoryTeamsRef.current.add(pending.team.toUpperCase());
       const savedMap: Record<string, CutStatus> = {};
       for (const item of pending.payload) {
         savedMap[item.identity.trim().toLowerCase()] = item.status;
@@ -229,11 +253,16 @@ function RosterContent() {
     }
 
     const seq = ++loadSeqRef.current;
+    loadedCutsKeyRef.current = '';
+    loadedCutHistoryTeamRef.current = '';
     setLoading(true);
     setCutsLoaded(false);
+    setCutsLoading(false);
     setCutsError(null);
     setCutSelections({});
     setOrphanedCuts([]);
+    setTeamCutHistory([]);
+    setCutHistoryLoading(false);
     setCutsSaveState('idle');
     setCutStatusFilter('all');
 
@@ -262,6 +291,7 @@ function RosterContent() {
         });
         setRules(requirements);
         const parsedCutsCfg = parseCutsConfig(rulesData);
+        setCutsConfig(parsedCutsCfg);
         const allDraftPicks = await draftPicksRes.json();
         const allTeams = await teamsRes.json();
 
@@ -293,41 +323,13 @@ function RosterContent() {
           return matchesTeam && yearMatch;
         });
 
-        const mutatedKey = parsedCutsCfg.cutsYear
-          ? `${selectedTeam.toUpperCase()}|${parsedCutsCfg.cutsYear}`
-          : '';
-        const cutsUrl = parsedCutsCfg.cutsYear
-          ? `/api/cuts?team=${encodeURIComponent(selectedTeam)}&year=${encodeURIComponent(parsedCutsCfg.cutsYear)}`
-          : null;
-        const wasMutated = Boolean(mutatedKey && mutatedTeamsRef.current.has(mutatedKey));
-
-        // Only the schedule fetch needs the resolved teamEntry; load cuts in parallel
-        const [scheduleRes, cutsRes] = await Promise.all([
-          fetch(`/api/schedule?team=${teamEntry?.teamshort || selectedTeam}`),
-          cutsUrl ? fetch(cutsUrl, wasMutated ? { cache: 'reload' } : undefined) : Promise.resolve(null),
-        ]);
+        // Only the schedule fetch needs the resolved teamEntry
+        const scheduleRes = await fetch(`/api/schedule?team=${teamEntry?.teamshort || selectedTeam}`);
 
         const rosterData = await rosterRes.json();
         const scheduleData = await scheduleRes.json();
 
         if (seq !== loadSeqRef.current) return;
-
-        if (parsedCutsCfg.cutsYear && cutsRes?.ok) {
-          if (wasMutated && mutatedKey) {
-            mutatedTeamsRef.current.delete(mutatedKey);
-          }
-          const cutsJson = await cutsRes.json();
-          if (seq !== loadSeqRef.current) return;
-          const mergedCuts = mergeCutsWithRoster(rosterData.roster || [], cutsJson?.selections || {});
-          setCutsConfig(parsedCutsCfg);
-          setCutSelections(mergedCuts.selections);
-          setOrphanedCuts(mergedCuts.orphanedPlayers);
-          lastSavedSelectionsRef.current = mergedCuts.selections;
-          setCutsLoaded(true);
-        } else if (parsedCutsCfg.cutsYear && cutsRes && cutsRes.status !== 401) {
-          setCutsConfig(parsedCutsCfg);
-          setCutsError('Could not load saved cut selections. Editing is disabled to prevent overwriting saved cuts.');
-        }
 
         const limitRule = rulesData.find((r: { setting: string; value: string }) => r.setting === 'limit_roster');
         const rosterLimit = limitRule ? Number(limitRule.value) : 53;
@@ -355,6 +357,7 @@ function RosterContent() {
         }).sort((a: { year: number; overall: number }, b: { year: number; overall: number }) => Number(b.year) - Number(a.year) || Number(a.overall) - Number(b.overall)) : [];
 
         setData({
+          teamKey: selectedTeam.toUpperCase(),
           roster: rosterData.roster || [],
           picks: rosterData.picks || [],
           history: history,
@@ -388,6 +391,94 @@ function RosterContent() {
     };
     loadFranchiseData();
   }, [selectedTeam, normalize, flushPendingSave]);
+
+  useEffect(() => {
+    if (
+      status !== 'authenticated' ||
+      !showCutsControls ||
+      !selectedTeam ||
+      !cutsConfig.cutsYear ||
+      !data ||
+      data.teamKey !== selectedTeam.toUpperCase()
+    ) {
+      return;
+    }
+    const cutsKey = `${selectedTeam.toUpperCase()}|${cutsConfig.cutsYear}`;
+    if (loadedCutsKeyRef.current === cutsKey) return;
+
+    const seq = ++cutsLoadSeqRef.current;
+    const wasMutated = mutatedTeamsRef.current.has(cutsKey);
+    const cutsUrl = `/api/cuts?team=${encodeURIComponent(selectedTeam)}&year=${encodeURIComponent(cutsConfig.cutsYear)}`;
+
+    setCutsLoading(true);
+    setCutsError(null);
+
+    const loadCuts = async () => {
+      try {
+        const cutsRes = await fetch(cutsUrl, wasMutated ? { cache: 'reload' } : undefined);
+        if (seq !== cutsLoadSeqRef.current) return;
+
+        if (cutsRes.ok) {
+          if (wasMutated) mutatedTeamsRef.current.delete(cutsKey);
+          const cutsJson = await cutsRes.json();
+          if (seq !== cutsLoadSeqRef.current) return;
+          const mergedCuts = mergeCutsWithRoster(data.roster, cutsJson?.selections || {});
+          setCutSelections(mergedCuts.selections);
+          setOrphanedCuts(mergedCuts.orphanedPlayers);
+          lastSavedSelectionsRef.current = mergedCuts.selections;
+          loadedCutsKeyRef.current = cutsKey;
+          setCutsLoaded(true);
+        } else if (cutsRes.status !== 401) {
+          setCutsError('Could not load saved cut selections. Editing is disabled to prevent overwriting saved cuts.');
+        }
+      } catch {
+        if (seq === cutsLoadSeqRef.current) {
+          setCutsError('Could not load saved cut selections. Editing is disabled to prevent overwriting saved cuts.');
+        }
+      } finally {
+        if (seq === cutsLoadSeqRef.current) {
+          setCutsLoading(false);
+        }
+      }
+    };
+
+    void loadCuts();
+  }, [status, showCutsControls, data, selectedTeam, cutsConfig.cutsYear]);
+
+  useEffect(() => {
+    if (activeTab !== 'HISTORY' || status !== 'authenticated' || !selectedTeam) return;
+    const teamUpper = selectedTeam.toUpperCase();
+    const wasMutated = mutatedHistoryTeamsRef.current.has(teamUpper);
+    if (loadedCutHistoryTeamRef.current === teamUpper && !wasMutated) return;
+
+    const seq = ++cutHistorySeqRef.current;
+    setCutHistoryLoading(true);
+
+    const loadCutHistory = async () => {
+      try {
+        const res = await fetch(
+          `/api/cuts?team=${encodeURIComponent(selectedTeam)}&history=true`,
+          wasMutated ? { cache: 'reload' } : undefined,
+        );
+        if (seq !== cutHistorySeqRef.current) return;
+        if (res.ok) {
+          mutatedHistoryTeamsRef.current.delete(teamUpper);
+          const json = await res.json();
+          if (seq !== cutHistorySeqRef.current) return;
+          setTeamCutHistory(Array.isArray(json.history) ? json.history : []);
+          loadedCutHistoryTeamRef.current = teamUpper;
+        }
+      } catch {
+        // Non-fatal: Draft History still renders picks without cut badges
+      } finally {
+        if (seq === cutHistorySeqRef.current) {
+          setCutHistoryLoading(false);
+        }
+      }
+    };
+
+    void loadCutHistory();
+  }, [activeTab, status, selectedTeam]);
 
   const handlePlayerDetails = useCallback((p: Player) => {
     setDetailLoading(p.identity);
@@ -515,8 +606,30 @@ function RosterContent() {
     }, 1200);
   }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, selectedTeam, showToast, flushPendingSave]);
 
+  const showActiveCuts = showCutsControls && cutsLoaded;
+
+  const handleToggleShowCuts = useCallback(() => {
+    const next = !showCutsControls;
+    if (!next) {
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+      if (pendingSaveRef.current) {
+        const pending = pendingSaveRef.current;
+        pendingSaveRef.current = null;
+        void flushPendingSave(pending, { isCurrentTeam: true });
+      }
+      setCutStatusFilter('all');
+    }
+    try {
+      localStorage.setItem(ROSTER_SHOW_CUTS_STORAGE_KEY, String(next));
+    } catch { /* ignore storage errors */ }
+    setShowCutsControls(next);
+  }, [showCutsControls, flushPendingSave]);
+
   const nflStatsCutsProps = useMemo<NflStatsCutsProps | undefined>(() => {
-    if (!cutsLoaded) return undefined;
+    if (!showActiveCuts) return undefined;
     return {
       config: cutsConfig,
       counts: cutCounts,
@@ -528,7 +641,7 @@ function RosterContent() {
       saveState: cutsSaveState,
       onToggle: handleCutToggle,
     };
-  }, [cutsLoaded, cutsConfig, cutCounts, cutSelections, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
+  }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
 
   const recentForm = useMemo(() => {
     if (!data?.schedule || !data?.stats?.currentYear || !data?.coachContact) return [];
@@ -595,7 +708,7 @@ function RosterContent() {
     const filtered = data.roster.filter(p => {
       const matchesSearch = (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || (p.pos || '').toLowerCase().includes(searchTerm.toLowerCase());
       if (!matchesSearch) return false;
-      if (cutStatusFilter !== 'all' && cutsLoaded) {
+      if (cutStatusFilter !== 'all' && showActiveCuts) {
         return resolvePlayerCutStatus(p, cutSelections) === cutStatusFilter;
       }
       return true;
@@ -612,7 +725,7 @@ function RosterContent() {
       DEF: sortFn(filtered.filter(p => p.group === 'DEF')),
       SPEC: sortFn(filtered.filter(p => p.group && ['SPEC', 'ST', 'SPECIAL'].includes(p.group))),
     };
-  }, [data, sortBy, searchTerm, cutStatusFilter, cutsLoaded, cutSelections]);
+  }, [data, sortBy, searchTerm, cutStatusFilter, showActiveCuts, cutSelections]);
 
   const filteredHistory = useMemo(() => {
     if (!data?.history) return [];
@@ -621,6 +734,25 @@ function RosterContent() {
       (p.year || '').toString().includes(searchTerm)
     );
   }, [data?.history, searchTerm]);
+
+  const draftHistoryCutMap = useMemo(() => {
+    const map = new Map<string, DraftPickCutMatch>();
+    if (activeTab !== 'HISTORY') return map;
+    const liveOverlay =
+      cutsLoaded && cutsConfig.cutsYear
+        ? { year: cutsConfig.cutsYear, selections: cutSelections }
+        : undefined;
+    for (const pick of filteredHistory) {
+      const match = findDraftPickCutInfo(pick, teamCutHistory, liveOverlay);
+      if (match) {
+        const key = `${pick.id ?? ''}|${pick.year}|${pick.overall}|${pick.draftedPlayer}`;
+        map.set(key, match);
+      }
+    }
+    return map;
+  }, [activeTab, filteredHistory, teamCutHistory, cutsLoaded, cutsConfig.cutsYear, cutSelections]);
+
+  const cutPickCount = draftHistoryCutMap.size;
 
   const needsMap = useMemo(() => {
     const map: Record<string, boolean> = {};
@@ -777,26 +909,43 @@ function RosterContent() {
         </div>
       )}
 
-      {/* TAB SWITCHER */}
-      <div className="flex bg-white p-1.5 rounded-[1.5rem] shadow-sm border border-slate-200 w-fit">
-        <button 
-          onClick={() => setActiveTab('ROSTER')}
-          className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'ROSTER' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-        >
-          Personnel & Depth
-        </button>
-        <button
-          onClick={() => setActiveTab('HISTORY')}
-          className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'HISTORY' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-        >
-          Draft History
-        </button>
-        <button
-          onClick={() => setActiveTab('STATS')}
-          className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'STATS' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-        >
-          NFL Stats
-        </button>
+      {/* TAB SWITCHER & CUTS TOGGLE */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex bg-white p-1.5 rounded-[1.5rem] shadow-sm border border-slate-200 w-fit">
+          <button 
+            onClick={() => setActiveTab('ROSTER')}
+            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'ROSTER' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
+          >
+            Personnel & Depth
+          </button>
+          <button
+            onClick={() => setActiveTab('HISTORY')}
+            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'HISTORY' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
+          >
+            Draft History
+          </button>
+          <button
+            onClick={() => setActiveTab('STATS')}
+            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'STATS' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
+          >
+            NFL Stats
+          </button>
+        </div>
+        {(activeTab === 'ROSTER' || activeTab === 'STATS') && status === 'authenticated' && (
+          <button
+            type="button"
+            aria-expanded={showCutsControls}
+            onClick={handleToggleShowCuts}
+            className={`inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-2xl border text-[10px] font-black uppercase tracking-widest shadow-sm transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              showCutsControls
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            {cutsLoading ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Scissors size={14} aria-hidden="true" />}
+            {showCutsControls ? 'Hide Cuts' : 'Show Cuts'}
+          </button>
+        )}
       </div>
 
       {/* FILTERS */}
@@ -857,12 +1006,12 @@ function RosterContent() {
       )}
 
       {/* CUTS SUMMARY BAR */}
-      {data && (activeTab === 'ROSTER' || activeTab === 'STATS') && cutsError && (
+      {showCutsControls && data && (activeTab === 'ROSTER' || activeTab === 'STATS') && cutsError && (
         <div role="alert" className="bg-red-50 border border-red-200 text-red-700 rounded-2xl p-4 text-sm font-bold">
           {cutsError}
         </div>
       )}
-      {data && activeTab === 'ROSTER' && cutsLoaded && (
+      {data && activeTab === 'ROSTER' && showActiveCuts && (
         <CutsSummaryBar
           cutsYear={cutsConfig.cutsYear}
           counts={cutCounts}
@@ -879,8 +1028,8 @@ function RosterContent() {
       {data && activeTab === 'ROSTER' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
-             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           <div className="lg:col-span-4 space-y-10">
@@ -918,7 +1067,7 @@ function RosterContent() {
               </div>
             </div>
 
-            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={cutsLoaded} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           {/* TACTICAL DEPTH CHART (Full Width Bottom) */}
@@ -963,7 +1112,7 @@ function RosterContent() {
                             <span className="truncate">
                               {idx + 1}. <span className="text-[9px] text-slate-400 font-black mr-1">[{p.pos || p.position}]</span> {p.name || `${p.first} ${p.last}`} {isIR && <span className="text-[8px] opacity-60">(IR)</span>}
                             </span>
-                            {cutsLoaded && <CutStatusMiniBadge status={resolvePlayerCutStatus(p, cutSelections)} />}
+                            {showActiveCuts && <CutStatusMiniBadge status={resolvePlayerCutStatus(p, cutSelections)} />}
                           </button>
                         );
                       })}
@@ -979,11 +1128,24 @@ function RosterContent() {
       {/* DRAFT HISTORY CONTENT */}
       {data && activeTab === 'HISTORY' && (
         <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden pb-20">
-          <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <div className="px-8 py-6 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3 bg-slate-50/50">
               <h2 className="font-black uppercase tracking-tighter text-xl">All-Time Draft Selections</h2>
-              <span className="text-[10px] font-bold px-2 py-1 bg-blue-100 text-blue-700 rounded-md">
-                  {filteredHistory.length} Picks
-              </span>
+              <div className="flex items-center gap-2">
+                {cutHistoryLoading && (
+                  <>
+                    <Loader2 size={14} className="animate-spin text-slate-500" aria-hidden="true" />
+                    <span className="sr-only">Loading cut history</span>
+                  </>
+                )}
+                {cutPickCount > 0 && (
+                  <span className="text-[10px] font-bold px-2.5 py-1 bg-red-50 text-red-700 border border-red-200 rounded-md inline-flex items-center gap-1">
+                    <Scissors size={11} aria-hidden="true" /> {cutPickCount} Cut
+                  </span>
+                )}
+                <span className="text-[10px] font-bold px-2 py-1 bg-blue-100 text-blue-700 rounded-md">
+                    {filteredHistory.length} Picks
+                </span>
+              </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -993,26 +1155,50 @@ function RosterContent() {
                   <th className="px-8 py-5">Pick</th>
                   <th className="px-8 py-5">Player Selected</th>
                   <th className="px-8 py-5">Original Team</th>
+                  <th className="px-8 py-5">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
-                {filteredHistory.map((pick, i) => (
-                  <tr key={i} className="hover:bg-slate-50 transition-colors group">
-                    <td className="px-8 py-6 font-bold text-slate-400">{pick.year}</td>
-                    <td className="px-8 py-6">
-                      <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg font-black italic text-xs">
-                        R{pick.round} P{pick.overall}
-                      </span>
-                    </td>
-                    <td className="px-8 py-6">
-                      <p className="font-black text-slate-900 uppercase italic tracking-tight text-lg leading-none">{pick.draftedPlayer}</p>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase mt-1.5 italic tracking-tighter">{pick.timestamp}</p>
-                    </td>
-                    <td className="px-8 py-6 text-slate-500 font-bold text-xs uppercase">
-                      {pick.originalTeam || 'Own Pick'}
-                    </td>
-                  </tr>
-                ))}
+                {filteredHistory.map((pick, i) => {
+                  const cutKey = `${pick.id ?? ''}|${pick.year}|${pick.overall}|${pick.draftedPlayer}`;
+                  const cutInfo = draftHistoryCutMap.get(cutKey);
+                  return (
+                    <tr key={i} className="hover:bg-slate-50 transition-colors group">
+                      <td className="px-8 py-6 font-bold text-slate-400">{pick.year}</td>
+                      <td className="px-8 py-6">
+                        <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg font-black italic text-xs">
+                          R{pick.round} P{pick.overall}
+                        </span>
+                      </td>
+                      <td className="px-8 py-6">
+                        <p className="font-black text-slate-900 uppercase italic tracking-tight text-lg leading-none">{pick.draftedPlayer}</p>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase mt-1.5 italic tracking-tighter">{pick.timestamp}</p>
+                      </td>
+                      <td className="px-8 py-6 text-slate-500 font-bold text-xs uppercase">
+                        {pick.originalTeam || 'Own Pick'}
+                      </td>
+                      <td className="px-8 py-6 whitespace-nowrap">
+                        {cutInfo ? (
+                          <div className="inline-flex flex-col items-start gap-1">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border bg-red-50 text-red-700 border-red-200 text-[10px] font-black uppercase tracking-wider">
+                              <Scissors size={11} aria-hidden="true" /> Cut
+                            </span>
+                            {cutInfo.formattedDate && (
+                              <span className="text-[10px] font-bold text-slate-600">
+                                {cutInfo.formattedDate}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <>
+                            <span className="sr-only">Not cut</span>
+                            <span aria-hidden="true" className="text-slate-500 text-xs font-bold">—</span>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

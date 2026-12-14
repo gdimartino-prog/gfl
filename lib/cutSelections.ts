@@ -368,3 +368,126 @@ export function buildCutsPostPayload(
   }
   return payload;
 }
+
+export interface TeamCutHistoryRow {
+  year: number | null;
+  firstName: string | null;
+  lastName: string | null;
+  status: string | null;
+  datetime: string | null;
+}
+
+export interface DraftPickCutMatch {
+  year: number;
+  datetime: string | null;
+  formattedDate: string;
+}
+
+/**
+ * Normalizes a drafted player string or full name for draft-history cut matching.
+ * Strips an optional leading position prefix such as `"OLB - "` or `"WR/RET - "`.
+ */
+export function normalizeDraftPlayerName(raw: string | null | undefined): string {
+  return String(raw ?? '')
+    .replace(/^[A-Z0-9/-]+\s*-\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Formats a cut submission timestamp in Eastern time (`"Dec 11, 2026"`), falling
+ * back to `fallbackYear` when the timestamp is missing or unparseable.
+ */
+export function formatCutDate(datetime: string | null | undefined, fallbackYear?: number | null): string {
+  const raw = (datetime ?? '').trim();
+  if (raw) {
+    const ms = Date.parse(raw);
+    if (!Number.isNaN(ms)) {
+      return new Date(ms).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'America/New_York',
+      });
+    }
+  }
+  return fallbackYear ? String(fallbackYear) : '';
+}
+
+/**
+ * Resolves whether a drafted pick's latest season-end Roster Cut record (on or
+ * after the pick's draft year) has status `'cut'`. Returns `null` if never cut
+ * or if the latest record is `'protected'` / `'pullback'`.
+ */
+export function findDraftPickCutInfo(
+  pick: { draftedPlayer?: string | null; year?: string | number | null },
+  historyRows: TeamCutHistoryRow[],
+  liveOverlay?: { year: string; selections: Record<string, CutStatus> },
+): DraftPickCutMatch | null {
+  const pickName = normalizeDraftPlayerName(pick.draftedPlayer);
+  if (!pickName) return null;
+
+  const parsedPickYear = parseInt(String(pick.year ?? ''), 10);
+  const pickYear = Number.isFinite(parsedPickYear) ? parsedPickYear : 0;
+
+  type Candidate = { year: number; status: CutStatus; datetime: string | null };
+  const candidates: Candidate[] = [];
+
+  for (const row of historyRows) {
+    if (row.year == null || row.year < pickYear) continue;
+    const rowName = normalizeDraftPlayerName(`${row.firstName ?? ''} ${row.lastName ?? ''}`);
+    if (rowName !== pickName) continue;
+    candidates.push({
+      year: row.year,
+      status: normalizeCutStatus(row.status),
+      datetime: row.datetime ?? null,
+    });
+  }
+
+  if (liveOverlay) {
+    const overlayYear = parseInt(liveOverlay.year, 10);
+    if (Number.isFinite(overlayYear) && overlayYear >= pickYear) {
+      let overlayStatus: CutStatus | null = null;
+      for (const [key, st] of Object.entries(liveOverlay.selections)) {
+        const parts = key.split('|');
+        const keyName = normalizeDraftPlayerName(`${parts[0] ?? ''} ${parts[1] ?? ''}`);
+        if (keyName === pickName) {
+          overlayStatus = st;
+          break;
+        }
+      }
+      if (overlayStatus !== null) {
+        const existingIdx = candidates.findIndex((c) => c.year === overlayYear);
+        if (existingIdx >= 0) {
+          candidates[existingIdx] = {
+            year: overlayYear,
+            status: overlayStatus,
+            datetime: candidates[existingIdx].datetime,
+          };
+        } else {
+          candidates.push({ year: overlayYear, status: overlayStatus, datetime: null });
+        }
+      }
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  candidates.sort((a, b) => {
+    if (b.year !== a.year) return b.year - a.year;
+    const ta = a.datetime ? Date.parse(a.datetime) : 0;
+    const tb = b.datetime ? Date.parse(b.datetime) : 0;
+    return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
+  });
+
+  const latest = candidates[0];
+  if (latest.status !== 'cut') return null;
+
+  return {
+    year: latest.year,
+    datetime: latest.datetime,
+    formattedDate: formatCutDate(latest.datetime, latest.year),
+  };
+}
+

@@ -21,6 +21,25 @@ const _getLeagueRulesForCuts = unstable_cache(
   { revalidate: 60, tags: ['rules'] },
 );
 
+const _getTeamCutHistory = unstable_cache(
+  async (leagueId: number, teamUpper: string) => {
+    return db
+      .select({
+        year: cuts.year,
+        firstName: cuts.firstName,
+        lastName: cuts.lastName,
+        status: cuts.status,
+        datetime: cuts.datetime,
+      })
+      .from(cuts)
+      .innerJoin(teams, and(eq(cuts.teamId, teams.id), eq(teams.leagueId, leagueId)))
+      .where(and(eq(cuts.leagueId, leagueId), sql`upper(${teams.teamshort}) = ${teamUpper}`))
+      .orderBy(asc(cuts.year));
+  },
+  ['cuts-team-history-v1'],
+  { revalidate: 3600, tags: ['cuts'] },
+);
+
 export async function GET(req: NextRequest) {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -29,6 +48,7 @@ export async function GET(req: NextRequest) {
   const team = searchParams.get('team');
   const yearParam = searchParams.get('year');
   const yearsOnly = searchParams.get('yearsOnly') === 'true';
+  const historyMode = searchParams.get('history') === 'true';
 
   try {
     const leagueId = await getLeagueId();
@@ -41,6 +61,25 @@ export async function GET(req: NextRequest) {
         .orderBy(asc(cuts.year));
       const years = rows.map(r => String(r.year)).filter(Boolean);
       return NextResponse.json({ years });
+    }
+
+    if (historyMode) {
+      if (typeof team !== 'string' || !team.trim() || team.trim().length > 50) {
+        return NextResponse.json({ error: 'Invalid team' }, { status: 400 });
+      }
+      const rows = await _getTeamCutHistory(leagueId, team.trim().toUpperCase());
+      return NextResponse.json(
+        {
+          history: rows.map(r => ({
+            year: r.year,
+            firstName: r.firstName,
+            lastName: r.lastName,
+            status: (r.status || '').trim().toLowerCase(),
+            datetime: r.datetime ? new Date(r.datetime).toISOString() : null,
+          })),
+        },
+        { headers: { 'Cache-Control': 'private, max-age=30, stale-while-revalidate=60' } },
+      );
     }
 
     const year = yearParam ? parseInt(yearParam) : null;

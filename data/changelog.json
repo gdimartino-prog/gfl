@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-14-draft-history-cut-status",
+    "date": "2026-12-14",
+    "category": "Rosters",
+    "title": "Cut Status & Date on Roster Draft History",
+    "summary": "The Draft History tab on the Rosters page now displays an informational Cut badge and cut date whenever a drafted player was later cut in season-end Roster Cuts."
+  },
+  {
+    "id": "2026-12-14-roster-cuts-show-hide-toggle",
+    "date": "2026-12-14",
+    "category": "Rosters",
+    "title": "Show/Hide Cuts Toggle on Rosters & NFL Stats",
+    "summary": "Cut, Protect, and Pullback controls on the Rosters page and NFL Stats tab are now hidden by default during the regular season and can be turned on or off anytime using the Show Cuts button."
+  },
+  {
     "id": "2026-12-13-roster-and-nfl-stats-cuts",
     "date": "2026-12-13",
     "category": "Rosters",

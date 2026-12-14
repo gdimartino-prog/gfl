@@ -3,15 +3,19 @@ import assert from 'node:assert/strict';
 import {
   buildCutsPostPayload,
   countCutSelections,
+  findDraftPickCutInfo,
+  formatCutDate,
   getCutPlayerIdentity,
   isCutsDeadlinePassed,
   mergeCutsWithRoster,
   normalizeCutStatus,
+  normalizeDraftPlayerName,
   parseCutsConfig,
   resolvePlayerCutStatus,
   validateAndApplyCutToggle,
   type CutsConfig,
   type CutRosterPlayer,
+  type TeamCutHistoryRow,
 } from '../lib/cutSelections';
 
 const DEFAULT_CFG: CutsConfig = {
@@ -220,4 +224,78 @@ test('countCutSelections, resolvePlayerCutStatus, and buildCutsPostPayload inclu
     { identity: 'james|cook|26|rb||', status: 'cut' },
     { identity: 'old|vet|34|lb||', status: 'pullback' },
   ]);
+});
+
+test('normalizeDraftPlayerName strips position prefixes and normalizes spacing/casing', () => {
+  assert.equal(normalizeDraftPlayerName('OLB - Abdul Carter'), 'abdul carter');
+  assert.equal(normalizeDraftPlayerName('WR/RET - Isaiah Williams'), 'isaiah williams');
+  assert.equal(normalizeDraftPlayerName('DE-LB - Kwity Paye'), 'kwity paye');
+  assert.equal(normalizeDraftPlayerName('  Kai   Kroeger '), 'kai kroeger');
+  assert.equal(normalizeDraftPlayerName(null), '');
+});
+
+test('formatCutDate formats ET dates cleanly and falls back to year', () => {
+  assert.equal(formatCutDate('2026-12-11T16:18:29.118Z', 2026), 'Dec 11, 2026');
+  assert.equal(formatCutDate(null, 2025), '2025');
+  assert.equal(formatCutDate('not-a-date', 2025), '2025');
+  assert.equal(formatCutDate(null, null), '');
+});
+
+test('findDraftPickCutInfo matches same-year and later-year cuts while ignoring protected, pullback, and prior-year rows', () => {
+  const historyRows: TeamCutHistoryRow[] = [
+    // Prior-year cut before the 2026 draft pick (must be ignored)
+    { year: 2025, firstName: 'Abdul', lastName: 'Carter', status: 'cut', datetime: '2026-01-08T22:23:46.000Z' },
+    // Same-year cut
+    { year: 2026, firstName: 'Devin', lastName: 'White', status: 'cut', datetime: '2026-12-11T16:18:29.118Z' },
+    // Later-year cut
+    { year: 2027, firstName: 'Tyquan', lastName: 'Thornton', status: 'cut', datetime: '2027-12-10T16:30:16.109Z' },
+    // Protected & pullback must not show as Cut
+    { year: 2026, firstName: 'Tetairoa', lastName: 'McMillan', status: 'protected', datetime: '2026-12-11T16:18:29.118Z' },
+    { year: 2026, firstName: 'Jaxson', lastName: 'Dart', status: 'pullback', datetime: '2026-12-11T16:18:29.118Z' },
+    // Cut in 2026, then protected in 2027 -> latest is protected so returns null
+    { year: 2026, firstName: 'Jayden', lastName: 'Higgins', status: 'cut', datetime: '2026-12-11T16:18:29.118Z' },
+    { year: 2027, firstName: 'Jayden', lastName: 'Higgins', status: 'protected', datetime: '2027-12-11T16:18:29.118Z' },
+  ];
+
+  // Prior-year cut ignored
+  assert.equal(
+    findDraftPickCutInfo({ draftedPlayer: 'OLB - Abdul Carter', year: 2026 }, historyRows),
+    null,
+  );
+
+  // Same-year cut matched with formatted date
+  const devin = findDraftPickCutInfo({ draftedPlayer: 'LB - Devin White', year: 2026 }, historyRows);
+  assert.deepEqual(devin, {
+    year: 2026,
+    datetime: '2026-12-11T16:18:29.118Z',
+    formattedDate: 'Dec 11, 2026',
+  });
+
+  // Later-year cut matched
+  const tyquan = findDraftPickCutInfo({ draftedPlayer: 'WR/KR - Tyquan Thornton', year: 2026 }, historyRows);
+  assert.equal(tyquan?.year, 2027);
+  assert.equal(tyquan?.formattedDate, 'Dec 10, 2027');
+
+  // Protected and pullback ignored
+  assert.equal(findDraftPickCutInfo({ draftedPlayer: 'WR - Tetairoa McMillan', year: 2026 }, historyRows), null);
+  assert.equal(findDraftPickCutInfo({ draftedPlayer: 'QB - Jaxson Dart', year: 2026 }, historyRows), null);
+
+  // Cut in 2026 then protected in 2027 -> null
+  assert.equal(findDraftPickCutInfo({ draftedPlayer: 'WR - Jayden Higgins', year: 2026 }, historyRows), null);
+
+  // liveOverlay overrides the active cutsYear in-memory
+  const liveProtected = findDraftPickCutInfo(
+    { draftedPlayer: 'LB - Devin White', year: 2026 },
+    historyRows,
+    { year: '2026', selections: { 'devin|white|27||lb|': 'protected' } },
+  );
+  assert.equal(liveProtected, null);
+
+  const liveCut = findDraftPickCutInfo(
+    { draftedPlayer: 'WR - Tetairoa McMillan', year: 2026 },
+    historyRows,
+    { year: '2026', selections: { 'tetairoa|mcmillan|23|wr||': 'cut' } },
+  );
+  assert.equal(liveCut?.year, 2026);
+  assert.equal(liveCut?.formattedDate, 'Dec 11, 2026');
 });
