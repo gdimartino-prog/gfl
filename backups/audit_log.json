@@ -23929,5 +23929,212 @@
     "team": "Old Bridge",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2660,
+    "leagueId": 2,
+    "timestamp": "2026-12-13T21:55:27.735Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2661,
+    "leagueId": 2,
+    "timestamp": "2026-12-13T21:56:11.176Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2662,
+    "leagueId": 2,
+    "timestamp": "2026-12-13T21:56:33.651Z",
+    "coach": "VV",
+    "team": "VV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 2663,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:00:14.721Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (68d 18h remaining)"
+  },
+  {
+    "id": 2664,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:00:15.286Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 68d 18h remaining\n\n*Pending:* Pyongyang, Amalfi, LBI, Crimson, Kigali, Satriale, LE, Tampa, Newark Bay, Jefferson, Las Vegas, Urban, Tetbury\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2665,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:16:36.650Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2666,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:17:09.632Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 7 pullback"
+  },
+  {
+    "id": 2667,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:23:35.307Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2668,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:24:24.738Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2669,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:24:31.246Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2670,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T05:24:57.356Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2671,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T13:00:15.334Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 12"
+  },
+  {
+    "id": 2672,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T13:00:16.192Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n🏈 Urban @ LBI - Final: 48-31\n🏈 Newark Bay @ Old Bridge - Final: 6-24\n❌ Pyongyang @ Tetbury - 🚨 PAST DUE\n🏈 Vico @ Fur Peace - Final: 3-31\n❌ Tampa @ Kigali - 🚨 PAST DUE\n🏈 LE @"
+  },
+  {
+    "id": 2673,
+    "leagueId": 2,
+    "timestamp": "2026-12-14T13:50:17.888Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2674,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T14:23:14.402Z",
+    "coach": "James Thurlow",
+    "team": "Pyongyang",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2675,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T21:00:35.605Z",
+    "coach": "Alex Matsikoudis",
+    "team": "DC",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2676,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:16:16.086Z",
+    "coach": "Bill Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DL - Solomon Thomas for injury to DT - Ed Oliver in week 11 for 1 weeks"
+  },
+  {
+    "id": 2677,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:16:16.163Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Kigali (DL) · Dec 14, 6:16 PM"
+  },
+  {
+    "id": 2678,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:16:18.362Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Kigali:*\n• DL - Solomon Thomas for injury to DT - Ed Oliver in week 11 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2679,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:24:05.788Z",
+    "coach": "Bill Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DL - Denico Autry for injury to DE - Dayo Odeyingbo in week 11 for 7 weeks"
+  },
+  {
+    "id": 2680,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:24:05.901Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Kigali (DL) · Dec 14, 6:24 PM"
+  },
+  {
+    "id": 2681,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:24:07.195Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Kigali:*\n• DL - Denico Autry for injury to DE - Dayo Odeyingbo in week 11 for 7 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2682,
+    "leagueId": 1,
+    "timestamp": "2026-12-14T23:26:10.802Z",
+    "coach": "Bill Matsikoudis",
+    "team": "Kig",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded KIGALI.COA"
   }
 ]

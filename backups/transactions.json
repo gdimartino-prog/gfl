@@ -5874,6 +5874,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1327,
+    "leagueId": 1,
+    "date": "2026-12-14T23:16:16.043Z",
+    "type": "INJURY PICKUP",
+    "description": "DL - Solomon Thomas for injury to DT - Ed Oliver in week 11 for 1 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Kigali",
+    "owner": "Bill Matsikoudis",
+    "status": "Pending",
+    "weekBack": 12,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-14T23:16:16.013Z",
+    "touch_id": "Bill Matsikoudis"
+  },
+  {
     "id": 1044,
     "leagueId": 2,
     "date": "2026-11-01T23:34:08.017Z",
@@ -6636,6 +6655,25 @@
     "conditionalDetails": null,
     "touch_dt": "2026-11-23T23:33:44.365Z",
     "touch_id": "VV"
+  },
+  {
+    "id": 1328,
+    "leagueId": 1,
+    "date": "2026-12-14T23:24:05.765Z",
+    "type": "INJURY PICKUP",
+    "description": "DL - Denico Autry for injury to DE - Dayo Odeyingbo in week 11 for 7 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Kigali",
+    "owner": "Bill Matsikoudis",
+    "status": "Pending",
+    "weekBack": 18,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-14T23:24:05.742Z",
+    "touch_id": "Bill Matsikoudis"
   },
   {
     "id": 1058,
