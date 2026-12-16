@@ -24136,5 +24136,446 @@
     "team": "Kig",
     "action": "COA_UPLOAD",
     "details": "Uploaded KIGALI.COA"
+  },
+  {
+    "id": 2683,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T02:45:12.022Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1328 marked On Team"
+  },
+  {
+    "id": 2684,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T02:45:22.372Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1327 marked On Team"
+  },
+  {
+    "id": 2685,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T02:46:19.906Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_EDIT",
+    "details": "Transaction #1327 updated"
+  },
+  {
+    "id": 2686,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T02:46:35.446Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_EDIT",
+    "details": "Transaction #1327 updated"
+  },
+  {
+    "id": 2687,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:41:25.175Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2688,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:41:38.161Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 7 pullback"
+  },
+  {
+    "id": 2689,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:41:48.130Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2690,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:42:01.430Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2691,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:42:27.244Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2692,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:43:01.363Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2693,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:43:15.525Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2694,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:44:58.263Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2695,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:45:11.581Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2696,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:48:30.813Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2697,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:48:40.495Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2698,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T03:48:58.482Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2699,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T17:50:30.825Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2700,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T17:50:34.667Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2701,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T17:50:34.674Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2702,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:43:17.192Z",
+    "coach": "Pete Vuckovaz",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "CB - Adoree' Jackson for injury to CB - Denzel Ward in week 13 for 2 weeks"
+  },
+  {
+    "id": 2703,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:43:17.296Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Carolina (CB) · Dec 15, 4:43 PM"
+  },
+  {
+    "id": 2704,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:43:17.946Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Carolina:*\n• CB - Adoree' Jackson for injury to CB - Denzel Ward in week 13 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2705,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:53:47.110Z",
+    "coach": "Pete Vuckovaz",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "S - Ifeatu Melifonwu for injury to S - Brandon Jones in week 13 for 2 weeks"
+  },
+  {
+    "id": 2706,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:53:47.223Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Carolina (S) · Dec 15, 4:53 PM"
+  },
+  {
+    "id": 2707,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:53:47.760Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Carolina:*\n• S - Ifeatu Melifonwu for injury to S - Brandon Jones in week 13 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2708,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:56:55.471Z",
+    "coach": "Pete Vuckovaz",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "WR - DeAndre Hopkins for injury to WR - Tee Higgins in week 13 for 1 weeks"
+  },
+  {
+    "id": 2709,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:56:55.576Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Carolina (WR) · Dec 15, 4:56 PM"
+  },
+  {
+    "id": 2710,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T21:56:55.981Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Carolina:*\n• WR - DeAndre Hopkins for injury to WR - Tee Higgins in week 13 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2711,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:11:53.014Z",
+    "coach": "Bob Glade",
+    "team": "CK",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded CRIMSON.COA"
+  },
+  {
+    "id": 2712,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:43:12.722Z",
+    "coach": "Bob Glade",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "TE/KR - Austin Hooper for injury to TE - Greg Dulcich in week 12 for 3 weeks"
+  },
+  {
+    "id": 2713,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:43:12.865Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Crimson (TE/KR) · Dec 15, 5:43 PM"
+  },
+  {
+    "id": 2714,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:43:14.056Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Crimson:*\n• TE/KR - Austin Hooper for injury to TE - Greg Dulcich in week 12 for 3 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2715,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:46:43.708Z",
+    "coach": "Bob Glade",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DT - Kalia Davis for injury to DT - Devonte Wyatt in week 12 for 4 weeks"
+  },
+  {
+    "id": 2716,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:46:43.775Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Crimson (DT) · Dec 15, 5:46 PM"
+  },
+  {
+    "id": 2717,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:46:47.452Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Crimson:*\n• DT - Kalia Davis for injury to DT - Devonte Wyatt in week 12 for 4 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2718,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:48:39.966Z",
+    "coach": "Bob Glade",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DT - Jerry Tillery for injury to DT - Tim Settle Jr. in week 12 for 3 weeks"
+  },
+  {
+    "id": 2719,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:48:40.023Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Crimson (DT) · Dec 15, 5:48 PM"
+  },
+  {
+    "id": 2720,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:48:40.445Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Crimson:*\n• DT - Jerry Tillery for injury to DT - Tim Settle Jr. in week 12 for 3 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2721,
+    "leagueId": 1,
+    "timestamp": "2026-12-15T22:53:05.150Z",
+    "coach": "Bob Glade",
+    "team": "CK",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded CRIMSON.COA"
+  },
+  {
+    "id": 2722,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:20:08.390Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1329 marked On Team"
+  },
+  {
+    "id": 2723,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:20:22.546Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1330 marked Done"
+  },
+  {
+    "id": 2724,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:20:33.922Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1331 marked On Team"
+  },
+  {
+    "id": 2725,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:20:35.985Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1330 marked On Team"
+  },
+  {
+    "id": 2726,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:22:04.248Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1332 marked On Team"
+  },
+  {
+    "id": 2727,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:22:25.252Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1333 marked On Team"
+  },
+  {
+    "id": 2728,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:22:39.176Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1334 marked On Team"
+  },
+  {
+    "id": 2729,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:24:26.436Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2730,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:24:29.812Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2731,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T00:24:29.818Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
   }
 ]
