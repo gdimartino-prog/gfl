@@ -24577,5 +24577,302 @@
     "team": "Vico",
     "action": "IR_FLAGS_RESTORED",
     "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2732,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:32:33.948Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2733,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:32:55.064Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 2 protected, 0 pullback"
+  },
+  {
+    "id": 2734,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:02.590Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 2735,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:26.347Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 4 protected, 0 pullback"
+  },
+  {
+    "id": 2736,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:29.168Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 5 protected, 0 pullback"
+  },
+  {
+    "id": 2737,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:31.396Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 6 protected, 0 pullback"
+  },
+  {
+    "id": 2738,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:38.811Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 7 protected, 0 pullback"
+  },
+  {
+    "id": 2739,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:49.759Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 8 protected, 0 pullback"
+  },
+  {
+    "id": 2740,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:33:52.041Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 9 protected, 0 pullback"
+  },
+  {
+    "id": 2741,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:00.636Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 11 protected, 0 pullback"
+  },
+  {
+    "id": 2742,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:04.891Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 0 pullback"
+  },
+  {
+    "id": 2743,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:07.213Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 13 protected, 0 pullback"
+  },
+  {
+    "id": 2744,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:27.584Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 14 protected, 0 pullback"
+  },
+  {
+    "id": 2745,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:30.866Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 15 protected, 0 pullback"
+  },
+  {
+    "id": 2746,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:42.767Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 0 pullback"
+  },
+  {
+    "id": 2747,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:34:46.979Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 20 protected, 0 pullback"
+  },
+  {
+    "id": 2748,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:35:03.469Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 0 pullback"
+  },
+  {
+    "id": 2749,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:35:09.247Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 24 protected, 0 pullback"
+  },
+  {
+    "id": 2750,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:35:13.233Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 26 protected, 0 pullback"
+  },
+  {
+    "id": 2751,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:35:19.491Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 27 protected, 0 pullback"
+  },
+  {
+    "id": 2752,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:35:36.037Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 0 pullback"
+  },
+  {
+    "id": 2753,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:36:48.823Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 0 pullback"
+  },
+  {
+    "id": 2754,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:36:55.307Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 0 pullback"
+  },
+  {
+    "id": 2755,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:37:07.597Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 1 pullback"
+  },
+  {
+    "id": 2756,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:37:13.271Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 2 pullback"
+  },
+  {
+    "id": 2757,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:37:26.462Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 3 pullback"
+  },
+  {
+    "id": 2758,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:37:37.098Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2759,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:37:52.687Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2760,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:38:04.756Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2761,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:38:29.585Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2762,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T03:40:32.434Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2763,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T13:00:16.714Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 12"
+  },
+  {
+    "id": 2764,
+    "leagueId": 1,
+    "timestamp": "2026-12-16T13:00:18.421Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n🏈 Urban @ LBI - Final: 48-31\n🏈 Newark Bay @ Old Bridge - Final: 6-24\n❌ Pyongyang @ Tetbury - 🚨 PAST DUE\n🏈 Vico @ Fur Peace - Final: 3-31\n🏈 Tampa @ Kigali - Final: 10-17\n🏈 LE"
   }
 ]
