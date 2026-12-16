@@ -12,26 +12,27 @@ config({ path: '.env.local' });
 const { db } = await import('../lib/db');
 const { sql } = await import('drizzle-orm');
 
-// Query all tables in the public schema dynamically so newly added
-// tables or non-standard tables (e.g. nfl_draft) are never missed.
-const result = await db.execute<{ tablename: string; rowsecurity: boolean }>(sql`
-  SELECT tablename, rowsecurity
+// Query all tables in the public and drizzle schemas dynamically so newly added
+// tables or non-standard tables (e.g. nfl_draft, __drizzle_migrations) are never missed.
+const result = await db.execute<{ schemaname: string; tablename: string; rowsecurity: boolean }>(sql`
+  SELECT schemaname, tablename, rowsecurity
   FROM pg_tables
-  WHERE schemaname = 'public'
-  ORDER BY tablename;
+  WHERE schemaname IN ('public', 'drizzle')
+  ORDER BY schemaname, tablename;
 `);
 
 const allTables = result.rows;
-console.log(`Discovered ${allTables.length} tables in public schema.\n`);
+console.log(`Discovered ${allTables.length} tables in public and drizzle schemas.\n`);
 
 const failures: string[] = [];
-for (const { tablename, rowsecurity } of allTables) {
+for (const { schemaname, tablename, rowsecurity } of allTables) {
+  const fullName = `${schemaname}.${tablename}`;
   try {
-    await db.execute(sql.raw(`ALTER TABLE "${tablename}" ENABLE ROW LEVEL SECURITY`));
-    console.log(`✓ RLS enabled: ${tablename}${rowsecurity ? ' (was already enabled)' : ' (ENABLED)'}`);
+    await db.execute(sql.raw(`ALTER TABLE "${schemaname}"."${tablename}" ENABLE ROW LEVEL SECURITY`));
+    console.log(`✓ RLS enabled: ${fullName}${rowsecurity ? ' (was already enabled)' : ' (ENABLED)'}`);
   } catch (e: any) {
-    console.log(`  FAIL: ${tablename} - ${e.message}`);
-    failures.push(tablename);
+    console.log(`  FAIL: ${fullName} - ${e.message}`);
+    failures.push(fullName);
   }
 }
 
