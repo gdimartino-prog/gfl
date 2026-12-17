@@ -24874,5 +24874,194 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 12 (2026)*\n----------------------------------\n\n*WEEK 12*\n🏈 Carolina @ Amalfi - Final: 27-38\n🏈 Urban @ LBI - Final: 48-31\n🏈 Newark Bay @ Old Bridge - Final: 6-24\n❌ Pyongyang @ Tetbury - 🚨 PAST DUE\n🏈 Vico @ Fur Peace - Final: 3-31\n🏈 Tampa @ Kigali - Final: 10-17\n🏈 LE"
+  },
+  {
+    "id": 2765,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T01:57:53.120Z",
+    "coach": "James Thurlow",
+    "team": "Pyongyang",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2766,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T01:59:12.655Z",
+    "coach": "Bill Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "ILB - Denzel Perryman for injury to LB - Tremaine Edmunds in week 11 for 2 weeks"
+  },
+  {
+    "id": 2767,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T01:59:12.747Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Kigali (ILB) · Dec 16, 8:59 PM"
+  },
+  {
+    "id": 2768,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T01:59:13.208Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Kigali:*\n• ILB - Denzel Perryman for injury to LB - Tremaine Edmunds in week 11 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2769,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T02:01:11.121Z",
+    "coach": "Bill Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "S - Dadr Taylor-Demerson for injury to S - Brian Branch in week 11 for 5 weeks"
+  },
+  {
+    "id": 2770,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T02:01:11.181Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Kigali (S) · Dec 16, 9:01 PM"
+  },
+  {
+    "id": 2771,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T02:01:11.620Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Kigali:*\n• S - Dadr Taylor-Demerson for injury to S - Brian Branch in week 11 for 5 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2772,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:22:20.495Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1336 marked On Team"
+  },
+  {
+    "id": 2773,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:22:22.146Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1335 marked On Team"
+  },
+  {
+    "id": 2774,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:23:20.630Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2775,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:23:24.775Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2776,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:23:24.793Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2777,
+    "leagueId": 2,
+    "timestamp": "2026-12-17T03:42:20.438Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2778,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:45:36.067Z",
+    "coach": "Administrator",
+    "team": "System",
+    "action": "LOGIN",
+    "details": "Superuser accessed Front Office"
+  },
+  {
+    "id": 2779,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:57:08.577Z",
+    "coach": "VV",
+    "team": "Kig",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback [Commissioner injury-pickup override: 1]"
+  },
+  {
+    "id": 2780,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:57:12.724Z",
+    "coach": "VV",
+    "team": "Kig",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 2781,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:57:46.066Z",
+    "coach": "VV",
+    "team": "Kig",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback [Commissioner injury-pickup override: 1]"
+  },
+  {
+    "id": 2782,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T03:58:22.052Z",
+    "coach": "VV",
+    "team": "Kig",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 2783,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T04:03:38.115Z",
+    "coach": "Administrator",
+    "team": "System",
+    "action": "LOGIN",
+    "details": "Superuser accessed Front Office"
+  },
+  {
+    "id": 2784,
+    "leagueId": 2,
+    "timestamp": "2026-12-17T04:05:01.917Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2785,
+    "leagueId": 1,
+    "timestamp": "2026-12-17T12:11:15.937Z",
+    "coach": "Administrator",
+    "team": "System",
+    "action": "LOGIN",
+    "details": "Superuser accessed Front Office"
   }
 ]
