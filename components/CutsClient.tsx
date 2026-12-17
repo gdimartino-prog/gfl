@@ -7,6 +7,7 @@ import { useTeam } from '@/context/TeamContext';
 import { useSession } from "next-auth/react";
 import {
   Clock,
+  Lock,
   Search,
   UserCheck,
   Scissors,
@@ -14,6 +15,18 @@ import {
 } from 'lucide-react';
 import { Team, Player } from '@/types';
 import StatCard from './StatCard';
+import {
+  CutStatus,
+  CutsConfig,
+  OrphanedCutEntry,
+  buildCutsPostPayload,
+  getCutPlayerIdentity,
+  isPlayerCutLocked,
+  mergeCutsWithRoster,
+  normalizeCutStatus,
+  resolveEffectiveCutStatus,
+  validateAndApplyCutToggle,
+} from '@/lib/cutSelections';
 
 interface GroupStats {
   avgAge: string | number;
@@ -33,12 +46,6 @@ interface Config {
   protected: number;
   pullback: number;
   cuts_due_date: string;
-}
-
-interface OrphanedPlayer {
-  id: string;
-  status: string;
-  name: string;
 }
 
 function CountdownTimer({ dueDate }: { dueDate: string }) {
@@ -83,9 +90,11 @@ export default function CutsClient() {
   const { selectedTeam, setSelectedTeam } = useTeam();
 
   const [roster, setRoster] = useState<Player[]>([]);
-  const [initialSelections, setInitialSelections] = useState<Record<string, string>>({});
-  const [selections, setSelections] = useState<Record<string, string>>({});
-  const [orphanedPlayers, setOrphanedPlayers] = useState<OrphanedPlayer[]>([]);
+  const [initialSelections, setInitialSelections] = useState<Record<string, CutStatus>>({});
+  const [selections, setSelections] = useState<Record<string, CutStatus>>({});
+  const [orphanedPlayers, setOrphanedPlayers] = useState<OrphanedCutEntry[]>([]);
+  const [lockedInjuryPickups, setLockedInjuryPickups] = useState<Set<string>>(() => new Set());
+  const [serverIsPrivileged, setServerIsPrivileged] = useState<boolean | null>(null);
   const [summary, setSummary] = useState<Record<string, TeamSummary>>({});
   const [config, setConfig] = useState<Config>({ cuts_year: '', draft_year: '', protected: 30, pullback: 8, cuts_due_date: '' });
   const [viewYear, setViewYear] = useState<string>('');
@@ -101,7 +110,7 @@ export default function CutsClient() {
   const rosterHeaderRef = useRef<HTMLDivElement>(null);
 
   const userRole = (session?.user as { role?: string })?.role;
-  const isCommissioner = userRole === "admin" || userRole === "superuser";
+  const isCommissioner = serverIsPrivileged ?? (userRole === "admin" || userRole === "superuser");
   const userTeamId = (session?.user as { id?: string })?.id;
 
   const isCurrentYear = viewYear === config.cuts_year;
@@ -166,53 +175,41 @@ export default function CutsClient() {
   }, [viewYear]);
 
   useEffect(() => {
-    if (!selectedTeam || !viewYear) return;
+    if (!selectedTeam || !viewYear || status === 'loading') return;
     async function loadTeam() {
       try {
         if (isCurrentYear) {
-          // Current year: load live roster + apply cuts with age-change fallback
+          // Current year: load live roster + apply cuts with age-change fallback and injury locks
           const [pRes, cRes] = await Promise.all([
             fetch(`/api/players?team=${selectedTeam}`).then(r => r.json()),
             fetch(`/api/cuts?team=${selectedTeam}&year=${viewYear}`).then(r => r.json())
           ]);
 
-          const processedRoster = pRes.map((p: Player) => ({
+          const processedRoster: Player[] = pRes.map((p: Player) => ({
             ...p,
-            identity: [p.first, p.last, p.age, p.offense, p.defense, p.special].map(v => String(v || '').trim().toLowerCase()).join('|')
+            identity: getCutPlayerIdentity(p),
           }));
 
-          const currentRosterIdentities = new Set(processedRoster.map((p: Player) => p.identity));
-          const cutsData = cRes.selections || {};
+          const lockedSet = new Set<string>(
+            Array.isArray(cRes.lockedInjuryPickups)
+              ? cRes.lockedInjuryPickups.map((s: string) => String(s).trim().toLowerCase()).filter(Boolean)
+              : [],
+          );
+          const resolvedPrivileged =
+            typeof cRes.isPrivileged === 'boolean'
+              ? cRes.isPrivileged
+              : (userRole === 'admin' || userRole === 'superuser');
+          const merged = mergeCutsWithRoster(processedRoster, cRes.selections || {}, {
+            lockedIdentities: lockedSet,
+            allowLockedOverrides: resolvedPrivileged,
+          });
 
-          // Age-change fallback: if exact identity not found, match by first|last|offense|defense|special
-          const partialKey = (first: string, last: string, off: string, def: string, spec: string) =>
-            [first, last, off, def, spec].map(v => String(v || '').trim().toLowerCase()).join('|');
-          const cutsByPartial: Record<string, string> = {};
-          for (const [id, st] of Object.entries(cutsData)) {
-            const parts = id.split('|');
-            if (parts.length >= 6) {
-              const pk = partialKey(parts[0], parts[1], parts[3], parts[4], parts[5]);
-              if (!(pk in cutsByPartial)) cutsByPartial[pk] = st as string;
-            }
-          }
-          const mergedCuts: Record<string, string> = { ...cutsData };
-          for (const p of processedRoster) {
-            if (!(p.identity in mergedCuts)) {
-              const pk = partialKey(p.first || '', p.last || '', p.offense || '', p.defense || '', p.special || '');
-              if (pk in cutsByPartial) mergedCuts[p.identity] = cutsByPartial[pk];
-            }
-          }
-          const orphaned = Object.entries(cutsData)
-            .filter(([id, s]) => s !== 'cut' && !currentRosterIdentities.has(id))
-            .map(([id, s]): OrphanedPlayer => {
-              const parts = id.split('|');
-              return { id, status: String(s), name: `${parts[0]} ${parts[1]}`.toUpperCase() };
-            });
-
-          setInitialSelections(mergedCuts);
-          setOrphanedPlayers(orphaned);
+          setServerIsPrivileged(typeof cRes.isPrivileged === 'boolean' ? cRes.isPrivileged : null);
+          setLockedInjuryPickups(lockedSet);
+          setInitialSelections(merged.selections);
+          setOrphanedPlayers(merged.orphanedPlayers);
           setRoster(processedRoster.sort((a: Player, b: Player) => (a.last || '').localeCompare(b.last || '')));
-          setSelections(mergedCuts);
+          setSelections(merged.selections);
         } else {
           // Past year: reconstruct read-only roster from cuts table entries
           const cRes = await fetch(`/api/cuts?team=${selectedTeam}&year=${viewYear}`, { cache: 'no-store' }).then(r => r.json());
@@ -232,19 +229,43 @@ export default function CutsClient() {
             } as Player;
           });
 
+          const normalizedHist: Record<string, CutStatus> = {};
+          for (const [id, st] of Object.entries(cutsData)) {
+            normalizedHist[id.trim().toLowerCase()] = normalizeCutStatus(st);
+          }
+
+          setServerIsPrivileged(typeof cRes.isPrivileged === 'boolean' ? cRes.isPrivileged : null);
+          setLockedInjuryPickups(new Set());
           setOrphanedPlayers([]);
-          setInitialSelections(cutsData);
-          setSelections(cutsData);
+          setInitialSelections(normalizedHist);
+          setSelections(normalizedHist);
           setRoster(pseudoRoster.sort((a, b) => (a.last || '').localeCompare(b.last || '')));
         }
       } catch (e) { console.error(e); }
     }
     loadTeam();
-  }, [selectedTeam, viewYear, isCurrentYear]);
+  }, [selectedTeam, viewYear, isCurrentYear, status, userRole]);
+
+  const cutsConfigObj = useMemo<CutsConfig>(() => ({
+    cutsYear: config.cuts_year || config.draft_year,
+    protectedLimit: config.protected,
+    pullbackLimit: config.pullback,
+    cutsDueDate: config.cuts_due_date,
+  }), [config]);
+
+  const lockOptions = useMemo(() => ({
+    lockedIdentities: isCurrentYear ? lockedInjuryPickups : null,
+    allowLockedOverrides: isCommissioner,
+  }), [isCurrentYear, lockedInjuryPickups, isCommissioner]);
+
+  const lockedRosterCount = useMemo(() => {
+    if (!isCurrentYear || lockedInjuryPickups.size === 0) return 0;
+    return roster.filter(p => isPlayerCutLocked(p, lockedInjuryPickups)).length;
+  }, [isCurrentYear, roster, lockedInjuryPickups]);
 
   const stats = useMemo(() => {
-    const getStats = (type: string): GroupStats => {
-      const rosterList = roster.filter(p => (selections[p.identity] || 'cut') === type);
+    const getStats = (type: CutStatus): GroupStats => {
+      const rosterList = roster.filter(p => resolveEffectiveCutStatus(p, selections, lockOptions) === type);
       const orphanedList = orphanedPlayers.filter(p => p.status === type);
       const totalAge = rosterList.reduce((sum, p) => sum + (p.age || 0), 0);
       const posMap: Record<string, number> = {};
@@ -263,16 +284,13 @@ export default function CutsClient() {
       pullback: getStats('pullback'),
       cut: getStats('cut')
     };
-  }, [roster, selections, orphanedPlayers]);
+  }, [roster, selections, orphanedPlayers, lockOptions]);
 
   const save = useCallback(async (isAutoSave = false) => {
     if (isExpired || !canEdit) return;
     setSaving(true);
     try {
-      const combined = [
-        ...roster.map(p => ({ identity: p.identity, status: selections[p.identity] || 'cut' })),
-        ...orphanedPlayers.map(p => ({ identity: p.id, status: p.status }))
-      ];
+      const combined = buildCutsPostPayload(roster, selections, orphanedPlayers, lockOptions);
       const res = await fetch('/api/cuts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -292,35 +310,33 @@ export default function CutsClient() {
     } catch {
       if (!isAutoSave) alert("Error saving cuts.");
     } finally { setSaving(false); }
-  }, [isExpired, canEdit, roster, orphanedPlayers, selections, selectedTeam, config.cuts_year]);
+  }, [isExpired, canEdit, roster, orphanedPlayers, selections, lockOptions, selectedTeam, config.cuts_year]);
 
   useEffect(() => {
     const hasChanged = JSON.stringify(selections) !== JSON.stringify(initialSelections);
-    if (!hasChanged || Object.keys(selections).length === 0) return;
+    if (!hasChanged || (Object.keys(selections).length === 0 && Object.keys(initialSelections).length === 0)) return;
 
     const handler = setTimeout(() => save(true), 2000);
     return () => clearTimeout(handler);
   }, [selections, initialSelections, save]);
 
-  const handleToggle = (id: string, s: string) => {
+  const handleToggle = (id: string, s: CutStatus) => {
     if (isExpired || !canEdit) return;
-    const currentStatus = selections[id] || 'cut';
-    if (s !== currentStatus) {
-      const player = roster.find(p => p.identity === id);
-      if (player && player.offense === 'QB' && (s === 'protected' || s === 'pullback')) {
-        const keptQBs = roster.filter(p => {
-          const sel = selections[p.identity] || 'cut';
-          return (sel === 'protected' || sel === 'pullback') && p.offense === 'QB';
-        });
-        if (keptQBs.length >= 2) {
-          alert("You can only keep a maximum of 2 QBs.");
-          return;
-        }
-      }
-      if (s === 'protected' && stats.protected.count >= config.protected) return alert(`Limit ${config.protected} Protected.`);
-      if (s === 'pullback' && stats.pullback.count >= config.pullback) return alert(`Limit ${config.pullback} Pullback.`);
+    const res = validateAndApplyCutToggle({
+      roster,
+      selections,
+      orphanedPlayers,
+      config: cutsConfigObj,
+      playerIdentity: id,
+      targetStatus: s,
+      lockedIdentities: isCurrentYear ? lockedInjuryPickups : null,
+      allowLockedOverrides: isCommissioner,
+    });
+    if (!res.ok) {
+      alert(res.error);
+      return;
     }
-    setSelections(prev => ({ ...prev, [id]: prev[id] === s ? 'cut' : s }));
+    setSelections(res.nextSelections);
   };
 
   const fetchPlayerDetails = async (id: string) => {
@@ -475,14 +491,26 @@ export default function CutsClient() {
             </button>
           </div>
 
+          {/* INJURY PICKUP LOCK CALLOUT */}
+          {isCurrentYear && lockedRosterCount > 0 && (
+            <div className="bg-teal-50 border border-teal-200 rounded-2xl px-6 py-4 flex items-start gap-3 text-left text-teal-900">
+              <Lock size={16} className="text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-xs font-bold leading-relaxed">
+                {lockedRosterCount} player{lockedRosterCount === 1 ? '' : 's'} picked up for injury after the free agent deadline return{lockedRosterCount === 1 ? 's' : ''} to Free Agency when healed and cannot be marked as Protected, Pullback, or Cut.
+                {isCommissioner && ' Commissioner override is enabled.'}
+              </p>
+            </div>
+          )}
+
           {/* ROSTER LIST */}
           <div className="grid grid-cols-1 gap-4">
             {roster.filter(p => {
               if (!`${p.first} ${p.last}`.toLowerCase().includes(searchTerm.toLowerCase())) return false;
-              if (statusFilter !== 'all' && (selections[p.identity] || 'cut') !== statusFilter) return false;
+              if (statusFilter !== 'all' && resolveEffectiveCutStatus(p, selections, lockOptions) !== statusFilter) return false;
               return true;
             }).map((p) => {
-              const s = selections[p.identity] || 'cut';
+              const isLocked = isCurrentYear && isPlayerCutLocked(p, lockedInjuryPickups);
+              const s = resolveEffectiveCutStatus(p, selections, lockOptions);
               return (
                 <div key={p.identity} className="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex flex-col sm:flex-row justify-between items-center group hover:shadow-xl transition-all gap-6">
                   <div className="text-left flex-1">
@@ -499,16 +527,43 @@ export default function CutsClient() {
                       <h3 onClick={() => window.open(`https://www.google.com/search?q=${encodeURIComponent(p.first + ' ' + p.last)}`, '_blank')} className="font-black text-2xl text-slate-800 uppercase italic tracking-tighter leading-none cursor-pointer hover:text-blue-600 transition-all">{p.first} {p.last}</h3>
                       <button onClick={() => fetchPlayerDetails(p.identity)} className="bg-slate-50 text-slate-400 text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all italic">Stats Terminal</button>
                     </div>
-                    <div className="flex items-center gap-3 mt-3">
+                    <div className="flex flex-wrap items-center gap-3 mt-3">
                       <span className="text-[10px] font-black text-blue-600 bg-blue-50 px-3 py-1 rounded-lg uppercase tracking-widest">{p.offense || p.defense || p.special || 'UNK'}</span>
                       <span className="text-[10px] font-black text-slate-300 uppercase italic">Age {p.age}</span>
+                      {isLocked && (
+                        <span
+                          title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
+                          className="inline-flex items-center gap-1 text-[10px] font-black text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg uppercase tracking-wider"
+                        >
+                          <Lock size={11} aria-hidden="true" />
+                          Injury Pickup · Returns to FA{isCommissioner ? ' (Override)' : ''}
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <div className={`flex gap-3 w-full sm:w-auto ${!canEdit ? 'pointer-events-none grayscale opacity-30' : ''}`}>
-                    <StatusBtn label="Protect" active={s === 'protected'} color="bg-emerald-500" onClick={() => handleToggle(p.identity, 'protected')} />
-                    <StatusBtn label="Pullback" active={s === 'pullback'} color="bg-blue-500" onClick={() => handleToggle(p.identity, 'pullback')} />
-                    <StatusBtn label="Release" active={s === 'cut'} color="bg-red-500" onClick={() => handleToggle(p.identity, 'cut')} isCutType />
-                  </div>
+                  {isLocked && !isCommissioner ? (
+                    <span
+                      title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl border-2 border-teal-200 bg-teal-50 text-teal-800 text-[10px] font-black uppercase tracking-widest w-full sm:w-auto"
+                    >
+                      <Lock size={14} aria-hidden="true" />
+                      Injury Pickup — Returns to FA
+                    </span>
+                  ) : (
+                    <div className={`flex gap-3 w-full sm:w-auto ${!canEdit ? 'pointer-events-none grayscale opacity-30' : ''}`}>
+                      <StatusBtn label="Protect" active={s === 'protected'} color="bg-emerald-500" onClick={() => handleToggle(p.identity, 'protected')} />
+                      <StatusBtn label="Pullback" active={s === 'pullback'} color="bg-blue-500" onClick={() => handleToggle(p.identity, 'pullback')} />
+                      <StatusBtn
+                        label={isLocked ? 'Clear' : 'Release'}
+                        active={s === 'cut'}
+                        color="bg-red-500"
+                        onClick={() => handleToggle(p.identity, 'cut')}
+                        isCutType
+                        disabled={isLocked && s === null}
+                        title={isLocked ? 'Clear override (returns to FA)' : undefined}
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -520,8 +575,24 @@ export default function CutsClient() {
   );
 }
 
-function StatusBtn({ label, active, color, onClick, isCutType }: { label: string, active: boolean, color: string, onClick: () => void, isCutType?: boolean }) {
-  const base = "flex-1 sm:flex-none px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all min-w-[125px] italic shadow-sm active:scale-95";
-  if (active) return <button onClick={onClick} className={`${base} ${color} text-white border-transparent shadow-lg scale-105 z-10`}>{label}</button>;
-  return <button onClick={onClick} className={`${base} bg-white ${isCutType ? 'text-red-500 border-red-50 hover:bg-red-50' : 'text-slate-300 border-slate-100 hover:bg-slate-50'}`}>{label}</button>;
+function StatusBtn({
+  label,
+  active,
+  color,
+  onClick,
+  isCutType,
+  disabled = false,
+  title,
+}: {
+  label: string;
+  active: boolean;
+  color: string;
+  onClick: () => void;
+  isCutType?: boolean;
+  disabled?: boolean;
+  title?: string;
+}) {
+  const base = "flex-1 sm:flex-none px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all min-w-[125px] italic shadow-sm active:scale-95 disabled:opacity-40 disabled:pointer-events-none";
+  if (active) return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} ${color} text-white border-transparent shadow-lg scale-105 z-10`}>{label}</button>;
+  return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} bg-white ${isCutType ? 'text-red-500 border-red-50 hover:bg-red-50' : 'text-slate-300 border-slate-100 hover:bg-slate-50'}`}>{label}</button>;
 }

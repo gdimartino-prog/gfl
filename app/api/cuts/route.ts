@@ -1,25 +1,44 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { cuts, teams, rules } from '@/schema';
-import { eq, and, asc, sql } from 'drizzle-orm';
+import { cuts, teams, rules, players, transactions } from '@/schema';
+import { eq, and, asc, sql, gt, inArray, notInArray } from 'drizzle-orm';
 import { getLeagueId } from '@/lib/getLeagueId';
 import { logSystemEvent } from '@/lib/db-helpers';
 import { auth } from '@/auth';
 import { isPrivileged } from '@/lib/auth';
 import { revalidateTag, unstable_cache } from 'next/cache';
-import { parseCutsConfig, isCutsDeadlinePassed } from '@/lib/cutSelections';
+import { getPlayers } from '@/lib/players';
+import { getPickupTransactionsForCuts } from '@/lib/transactions';
+import { FA_DEADLINE_RULE, parseFaDeadline } from '@/lib/pickupRules';
+import {
+  parseCutsConfig,
+  isCutsDeadlinePassed,
+  findPostDeadlineInjuryPickupNames,
+  resolveLockedCutIdentities,
+  getCutPartialKey,
+  getCutPlayerNormalizedName,
+} from '@/lib/cutSelections';
 
 const _getLeagueRulesForCuts = unstable_cache(
   async (leagueId: number) => {
     return db
-      .select({ rule: rules.rule, value: rules.value })
+      .select({ rule: rules.rule, value: rules.value, year: rules.year })
       .from(rules)
       .where(eq(rules.leagueId, leagueId))
       .orderBy(asc(rules.year), asc(rules.rule));
   },
-  ['cuts-post-rules-v1'],
+  ['cuts-post-rules-v2'],
   { revalidate: 60, tags: ['rules'] },
 );
+
+function extractFaDeadlineRule(
+  ruleRows: Array<{ rule: string; value: string; year: number | null }>,
+): string | null {
+  const globalRow = ruleRows.find((r) => r.rule === FA_DEADLINE_RULE && r.year === null);
+  if (globalRow) return globalRow.value;
+  const anyRow = ruleRows.find((r) => r.rule === FA_DEADLINE_RULE);
+  return anyRow ? anyRow.value : null;
+}
 
 const _getTeamCutHistory = unstable_cache(
   async (leagueId: number, teamUpper: string) => {
@@ -85,20 +104,24 @@ export async function GET(req: NextRequest) {
     const year = yearParam ? parseInt(yearParam) : null;
     if (!year) return NextResponse.json({ summary: {}, selections: {}, lastUpdated: '' });
 
-    const rows = await db.select({
-      teamshort: teams.teamshort,
-      firstName: cuts.firstName,
-      lastName: cuts.lastName,
-      age: cuts.age,
-      offense: cuts.offense,
-      defense: cuts.defense,
-      special: cuts.special,
-      status: cuts.status,
-      datetime: cuts.datetime,
-    })
-    .from(cuts)
-    .leftJoin(teams, eq(cuts.teamId, teams.id))
-    .where(and(eq(cuts.leagueId, leagueId), eq(cuts.year, year)));
+    const [rows, ruleRows, privilegedForTeam] = await Promise.all([
+      db.select({
+        teamshort: teams.teamshort,
+        firstName: cuts.firstName,
+        lastName: cuts.lastName,
+        age: cuts.age,
+        offense: cuts.offense,
+        defense: cuts.defense,
+        special: cuts.special,
+        status: cuts.status,
+        datetime: cuts.datetime,
+      })
+      .from(cuts)
+      .leftJoin(teams, eq(cuts.teamId, teams.id))
+      .where(and(eq(cuts.leagueId, leagueId), eq(cuts.year, year))),
+      team ? _getLeagueRulesForCuts(leagueId) : Promise.resolve([]),
+      team ? isPrivileged() : Promise.resolve(false),
+    ]);
 
     const leagueSummary: Record<string, { protected: number; pullback: number; lastUpdated: string }> = {};
     const selections: Record<string, string> = {};
@@ -130,9 +153,40 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    return NextResponse.json({ summary: leagueSummary, selections, lastUpdated: lastTime }, {
-      headers: { 'Cache-Control': 'private, max-age=30, stale-while-revalidate=60' },
-    });
+    let lockedInjuryPickups: string[] = [];
+    if (team) {
+      const cfg = parseCutsConfig(ruleRows);
+      const faDeadlineRaw = extractFaDeadlineRule(ruleRows);
+      const deadline = parseFaDeadline(faDeadlineRaw);
+      if (cfg.cutsYear && String(year) === cfg.cutsYear && deadline) {
+        const [allPlayers, pickupTxs] = await Promise.all([
+          getPlayers(leagueId),
+          getPickupTransactionsForCuts(leagueId, deadline.toISOString()),
+        ]);
+        const teamUpper = team.trim().toUpperCase();
+        const teamPlayers = allPlayers.filter((p) => (p.team || '').toUpperCase() === teamUpper);
+        if (teamPlayers.length > 0) {
+          const lockedNames = findPostDeadlineInjuryPickupNames({
+            transactions: pickupTxs,
+            teamIdentifiers: [team.trim(), teamPlayers[0]?.teamName],
+            faDeadlineRaw,
+            seasonYear: year,
+          });
+          lockedInjuryPickups = Array.from(resolveLockedCutIdentities(teamPlayers, lockedNames));
+        }
+      }
+    }
+
+    return NextResponse.json(
+      {
+        summary: leagueSummary,
+        selections,
+        lastUpdated: lastTime,
+        lockedInjuryPickups,
+        ...(team ? { isPrivileged: privilegedForTeam } : {}),
+      },
+      { headers: { 'Cache-Control': 'private, max-age=30, stale-while-revalidate=60' } },
+    );
   } catch (err: unknown) {
     console.error('[Cuts GET]', err instanceof Error ? err.message : err);
     return NextResponse.json({ error: 'Internal Server Error', summary: {}, selections: {} }, { status: 500 });
@@ -164,7 +218,8 @@ export async function POST(req: NextRequest) {
       }
       const identity = typeof sel.identity === 'string' ? sel.identity.trim() : '';
       const status = typeof sel.status === 'string' ? sel.status.trim().toLowerCase() : '';
-      if (!identity || identity.length > 512 || !ALLOWED_STATUSES.has(status)) {
+      const identityParts = identity.split('|');
+      if (!identity || identity.length > 512 || identityParts.length !== 6 || !ALLOWED_STATUSES.has(status)) {
         return NextResponse.json({ error: 'Invalid selection identity or status' }, { status: 400 });
       }
       normalizedSelections.push({ identity, status: status as 'protected' | 'pullback' | 'cut' });
@@ -182,10 +237,10 @@ export async function POST(req: NextRequest) {
     const protCount = normalizedSelections.filter(s => s.status === 'protected').length;
     const pullCount = normalizedSelections.filter(s => s.status === 'pullback').length;
 
-    if (!privileged) {
-      const ruleRows = await _getLeagueRulesForCuts(leagueId);
-      const cfg = parseCutsConfig(ruleRows);
+    const ruleRows = await _getLeagueRulesForCuts(leagueId);
+    const cfg = parseCutsConfig(ruleRows);
 
+    if (!privileged) {
       if (cfg.cutsYear && String(yearInt) !== cfg.cutsYear) {
         return NextResponse.json({ error: 'Cuts can only be submitted for the active season.' }, { status: 403 });
       }
@@ -209,7 +264,7 @@ export async function POST(req: NextRequest) {
     }
 
     // upper() on both sides — some leagues have mixed-case teamshort seeds
-    const teamRow = await db.select({ id: teams.id })
+    const teamRow = await db.select({ id: teams.id, name: teams.name, teamshort: teams.teamshort })
       .from(teams)
       .where(and(sql`upper(${teams.teamshort}) = ${team.trim().toUpperCase()}`, eq(teams.leagueId, leagueId)))
       .limit(1);
@@ -218,13 +273,136 @@ export async function POST(req: NextRequest) {
     const teamId = teamRow[0].id;
     const touchActor = callerTeamshort || team.trim();
 
-    // Delete existing cuts for this team/year, then re-insert atomically
+    let injuryOverrideNote = '';
+    let lockedIdentities = new Set<string>();
+    const lockedPartialKeys = new Set<string>();
+    const lockedPlayerNames = new Set<string>();
+
+    const matchesLockedTarget = (idLower: string): boolean => {
+      if (lockedIdentities.has(idLower)) return true;
+      const parts = idLower.split('|');
+      if (parts.length >= 6) {
+        const pk = getCutPartialKey(parts[0], parts[1], parts[3], parts[4], parts[5]);
+        if (lockedPartialKeys.has(pk)) return true;
+      }
+      const normName = getCutPlayerNormalizedName({ identity: idLower });
+      return normName !== '' && lockedPlayerNames.has(normName);
+    };
+
+    if (cfg.cutsYear && String(yearInt) === cfg.cutsYear) {
+      const faDeadlineRaw = extractFaDeadlineRule(ruleRows);
+      const deadline = parseFaDeadline(faDeadlineRaw);
+      if (deadline) {
+        const [txRows, teamPlayers] = await Promise.all([
+          db
+            .select({
+              type: transactions.type,
+              date: transactions.date,
+              toTeam: transactions.toTeam,
+              description: transactions.description,
+              season: transactions.season,
+            })
+            .from(transactions)
+            .where(and(
+              eq(transactions.leagueId, leagueId),
+              inArray(transactions.type, ['INJURY PICKUP', 'ADD']),
+              gt(transactions.date, deadline),
+            )),
+          db
+            .select({
+              identity: players.identity,
+              name: players.name,
+              first: players.first,
+              last: players.last,
+              age: players.age,
+              offense: players.offense,
+              defense: players.defense,
+              special: players.special,
+            })
+            .from(players)
+            .where(and(eq(players.leagueId, leagueId), eq(players.teamId, teamId))),
+        ]);
+
+        const lockedNames = findPostDeadlineInjuryPickupNames({
+          transactions: txRows,
+          teamIdentifiers: [teamRow[0].teamshort, teamRow[0].name],
+          faDeadlineRaw,
+          seasonYear: yearInt,
+        });
+        lockedIdentities = resolveLockedCutIdentities(teamPlayers, lockedNames);
+        if (lockedIdentities.size > 0) {
+          for (const lockedId of lockedIdentities) {
+            const parts = lockedId.split('|');
+            if (parts.length >= 6) {
+              lockedPartialKeys.add(getCutPartialKey(parts[0], parts[1], parts[3], parts[4], parts[5]));
+            }
+            const normName = getCutPlayerNormalizedName({ identity: lockedId });
+            if (normName) lockedPlayerNames.add(normName);
+          }
+          const matchedLocked = normalizedSelections.filter((sel) =>
+            matchesLockedTarget(sel.identity.toLowerCase()),
+          );
+          if (matchedLocked.length > 0) {
+            if (!privileged) {
+              return NextResponse.json(
+                {
+                  error:
+                    'Players picked up for injury after the free agent deadline return to Free Agency when healed and cannot be marked as protected, pullback, or cut.',
+                },
+                { status: 400 },
+              );
+            }
+            injuryOverrideNote = ` [Commissioner injury-pickup override: ${matchedLocked.length}]`;
+          }
+        }
+      }
+    }
+
+    // Delete existing cuts for this team/year, preserving any prior commissioner
+    // overrides on locked injury pickups when a non-privileged coach saves.
     await db.transaction(async (tx) => {
-      await tx.delete(cuts).where(and(
+      let preservedOverrideIds: number[] = [];
+      if (!privileged && lockedIdentities.size > 0) {
+        const existingRows = await tx
+          .select({
+            id: cuts.id,
+            firstName: cuts.firstName,
+            lastName: cuts.lastName,
+            age: cuts.age,
+            offense: cuts.offense,
+            defense: cuts.defense,
+            special: cuts.special,
+            status: cuts.status,
+          })
+          .from(cuts)
+          .where(and(
+            eq(cuts.leagueId, leagueId),
+            eq(cuts.teamId, teamId),
+            eq(cuts.year, yearInt),
+          ));
+        preservedOverrideIds = existingRows
+          .filter((r) => {
+            const st = (r.status || '').trim().toLowerCase();
+            if (st !== 'protected' && st !== 'pullback') return false;
+            const rowId = [
+              r.firstName, r.lastName, r.age,
+              r.offense, r.defense, r.special,
+            ].map((v) => String(v || '').trim().toLowerCase()).join('|');
+            return matchesLockedTarget(rowId);
+          })
+          .map((r) => r.id);
+      }
+
+      const deleteConditions = [
         eq(cuts.leagueId, leagueId),
         eq(cuts.teamId, teamId),
         eq(cuts.year, yearInt),
-      ));
+      ];
+      if (preservedOverrideIds.length > 0) {
+        deleteConditions.push(notInArray(cuts.id, preservedOverrideIds));
+      }
+
+      await tx.delete(cuts).where(and(...deleteConditions));
 
       if (normalizedSelections.length > 0) {
         const now = new Date();
@@ -252,7 +430,7 @@ export async function POST(req: NextRequest) {
     });
 
     revalidateTag('cuts', 'max');
-    await logSystemEvent(touchActor, team.trim(), 'CUTS_SUBMITTED', `Year ${yearInt}: ${protCount} protected, ${pullCount} pullback`, leagueId);
+    await logSystemEvent(touchActor, team.trim(), 'CUTS_SUBMITTED', `Year ${yearInt}: ${protCount} protected, ${pullCount} pullback${injuryOverrideNote}`, leagueId);
 
     return NextResponse.json({ success: true });
   } catch (err: unknown) {

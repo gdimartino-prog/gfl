@@ -10,7 +10,8 @@ import {
   CutsConfig,
   CUT_STATUS_SORT_RANK,
   getCutPlayerIdentity,
-  resolvePlayerCutStatus,
+  isPlayerCutLocked,
+  resolveEffectiveCutStatus,
 } from '@/lib/cutSelections';
 import { CutStatusToggle, CutsSummaryBar, CutsSaveState } from '@/components/CutStatusControls';
 
@@ -18,6 +19,9 @@ export interface NflStatsCutsProps {
   config: CutsConfig;
   counts: { protected: number; pullback: number; cut: number };
   selections: Record<string, CutStatus>;
+  lockedIdentities: Set<string>;
+  lockedCount: number;
+  isCommissioner: boolean;
   statusFilter: CutStatusFilter;
   onStatusFilterChange: (f: CutStatusFilter) => void;
   canEdit: boolean;
@@ -211,7 +215,10 @@ function computePowerScore(p: PlayerStat): number {
   return libPowerScore(p.offense, p.defense, p.special, p.position, p.stats);
 }
 
-function useSortedPlayers(players: PlayerStat[], sort: SortState, selections?: Record<string, CutStatus>) {
+function useSortedPlayers(players: PlayerStat[], sort: SortState, cuts?: NflStatsCutsProps) {
+  const cutsSelections = cuts?.selections;
+  const cutsLockedIdentities = cuts?.lockedIdentities;
+  const cutsIsCommissioner = cuts?.isCommissioner;
   return useMemo(() => {
     if (!sort.key) return players;
     return [...players].sort((a, b) => {
@@ -219,9 +226,12 @@ function useSortedPlayers(players: PlayerStat[], sort: SortState, selections?: R
         const cmp = (a.name || '').localeCompare(b.name || '');
         return sort.dir === 'asc' ? cmp : -cmp;
       }
-      if (sort.key === 'cutStatus' && selections) {
-        const ra = CUT_STATUS_SORT_RANK[resolvePlayerCutStatus(a, selections)];
-        const rb = CUT_STATUS_SORT_RANK[resolvePlayerCutStatus(b, selections)];
+      if (sort.key === 'cutStatus' && cutsSelections) {
+        const lockOpts = { lockedIdentities: cutsLockedIdentities, allowLockedOverrides: cutsIsCommissioner };
+        const sa = resolveEffectiveCutStatus(a, cutsSelections, lockOpts);
+        const sb = resolveEffectiveCutStatus(b, cutsSelections, lockOpts);
+        const ra = sa ? CUT_STATUS_SORT_RANK[sa] : 3;
+        const rb = sb ? CUT_STATUS_SORT_RANK[sb] : 3;
         return sort.dir === 'asc' ? ra - rb : rb - ra;
       }
       if (sort.key === 'defPos') {
@@ -245,7 +255,7 @@ function useSortedPlayers(players: PlayerStat[], sort: SortState, selections?: R
       const vb = b.stats?.[sort.key] ?? -Infinity;
       return sort.dir === 'desc' ? vb - va : va - vb;
     });
-  }, [players, sort, selections]);
+  }, [players, sort, cutsSelections, cutsLockedIdentities, cutsIsCommissioner]);
 }
 
 function Th({ children, statKey, sort, setSort }: {
@@ -336,13 +346,20 @@ interface TableProps {
 
 function CutStatusCell({ player, cuts }: { player: PlayerStat; cuts?: NflStatsCutsProps }) {
   if (!cuts) return null;
+  const isLocked = isPlayerCutLocked(player, cuts.lockedIdentities);
+  const status = resolveEffectiveCutStatus(player, cuts.selections, {
+    lockedIdentities: cuts.lockedIdentities,
+    allowLockedOverrides: cuts.isCommissioner,
+  });
   return (
     <td className="py-2 px-3 whitespace-nowrap">
       <CutStatusToggle
         compact
-        status={resolvePlayerCutStatus(player, cuts.selections)}
+        status={status}
         canEdit={cuts.canEdit}
         playerName={player.name}
+        isInjuryLocked={isLocked}
+        allowOverride={cuts.isCommissioner}
         onSelect={(st) => cuts.onToggle(getCutPlayerIdentity(player), st)}
       />
     </td>
@@ -374,7 +391,7 @@ function DepthCell({ pos, rank }: { pos?: string | null; rank?: number | null })
 
 function QbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'passingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -431,7 +448,7 @@ function QbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
 
 function RbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'rushingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -482,7 +499,7 @@ function RbTable({ players, isCommissioner, onLink, cuts }: TableProps) {
 
 function WrTeTable({ players, label, isCommissioner, onLink, cuts }: TableProps & { label: string }) {
   const [sort, setSort] = useState<SortState>({ key: 'receivingYards', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -533,7 +550,7 @@ function WrTeTable({ players, label, isCommissioner, onLink, cuts }: TableProps 
 
 function DefTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'defPos', dir: 'asc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -587,7 +604,7 @@ function DefTable({ players, isCommissioner, onLink, cuts }: TableProps) {
 
 function OlTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'gamesPlayed', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -624,7 +641,7 @@ function OlTable({ players, isCommissioner, onLink, cuts }: TableProps) {
 
 function KickerTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'fieldGoalsMade', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -673,7 +690,7 @@ function KickerTable({ players, isCommissioner, onLink, cuts }: TableProps) {
 
 function PunterTable({ players, isCommissioner, onLink, cuts }: TableProps) {
   const [sort, setSort] = useState<SortState>({ key: 'punts', dir: 'desc' });
-  const sorted = useSortedPlayers(players, sort, cuts?.selections);
+  const sorted = useSortedPlayers(players, sort, cuts);
   if (!players.length) return null;
   const s = { sort, setSort };
   return (
@@ -1313,11 +1330,19 @@ export default function NflStatsTab({ teamshort, cuts }: Props) {
 
   const cutFilter = cuts?.statusFilter;
   const cutSelections = cuts?.selections;
+  const lockedIdentities = cuts?.lockedIdentities;
+  const allowLockedOverrides = cuts?.isCommissioner;
   const filteredData = useMemo(() => {
     if (!data) return null;
     if (!cutFilter || cutFilter === 'all' || !cutSelections) return data;
-    return data.filter((p) => resolvePlayerCutStatus(p, cutSelections) === cutFilter);
-  }, [data, cutFilter, cutSelections]);
+    return data.filter(
+      (p) =>
+        resolveEffectiveCutStatus(p, cutSelections, {
+          lockedIdentities,
+          allowLockedOverrides,
+        }) === cutFilter,
+    );
+  }, [data, cutFilter, cutSelections, lockedIdentities, allowLockedOverrides]);
 
   const groups = useMemo(() => filteredData
     ? {
@@ -1413,6 +1438,7 @@ export default function NflStatsTab({ teamshort, cuts }: Props) {
                   canEdit={cuts.canEdit}
                   isExpired={cuts.isExpired}
                   saveState={cuts.saveState}
+                  lockedCount={cuts.lockedCount}
                 />
               )}
               {notFound > 0 && (

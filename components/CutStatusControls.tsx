@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Check, Loader2, Scissors, RotateCw, UserCheck } from 'lucide-react';
+import { Check, Loader2, Lock, Scissors, RotateCw, UserCheck } from 'lucide-react';
 import { CutStatus, CutStatusFilter, CutsConfig } from '@/lib/cutSelections';
 
 export type CutsSaveState = 'idle' | 'pending' | 'saving' | 'saved' | 'error';
@@ -56,16 +56,48 @@ export function CutStatusToggle({
   canEdit,
   playerName,
   compact = false,
+  isInjuryLocked = false,
+  allowOverride = false,
   onSelect,
 }: {
-  status: CutStatus;
+  status: CutStatus | null;
   canEdit: boolean;
   playerName: string;
   compact?: boolean;
+  isInjuryLocked?: boolean;
+  allowOverride?: boolean;
   onSelect: (next: CutStatus) => void;
 }) {
+  if (isInjuryLocked && (!canEdit || !allowOverride)) {
+    if (status === 'protected' || status === 'pullback') {
+      const meta = STATUS_BADGE_MAP[status];
+      return (
+        <span
+          className={`inline-flex items-center gap-1 rounded-lg border font-black uppercase tracking-wider whitespace-nowrap ${meta.cls} ${
+            compact ? 'px-2.5 py-1 text-[10px]' : 'px-3 py-2 text-[10px] w-full justify-center'
+          }`}
+          title={`Commissioner override: ${meta.label} (post-deadline injury pickup)`}
+        >
+          <Lock size={compact ? 11 : 12} aria-hidden="true" />
+          {compact ? `${meta.short} · OVR` : `${meta.label} · Override`}
+        </span>
+      );
+    }
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 font-black uppercase tracking-wider whitespace-nowrap ${
+          compact ? 'px-2.5 py-1 text-[10px]' : 'px-3 py-2 text-[10px] w-full justify-center'
+        }`}
+        title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
+      >
+        <Lock size={compact ? 11 : 12} aria-hidden="true" />
+        {compact ? 'Injury · FA' : 'Injury Pickup — Returns to FA'}
+      </span>
+    );
+  }
+
   if (!canEdit) {
-    const meta = STATUS_BADGE_MAP[status];
+    const meta = STATUS_BADGE_MAP[status ?? 'cut'];
     return (
       <span
         className={`inline-flex items-center px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider whitespace-nowrap ${meta.cls}`}
@@ -76,41 +108,82 @@ export function CutStatusToggle({
     );
   }
 
-  return (
-    <div
-      role="group"
-      aria-label={`Cut status for ${playerName}`}
-      className={compact ? 'inline-flex items-center gap-1' : 'flex items-center gap-1.5 w-full'}
-    >
-      {TOGGLE_OPTIONS.map((opt) => {
-        const active = status === opt.value;
-        const sizeCls = compact
-          ? 'px-2.5 py-1.5 min-h-11 md:min-h-8 rounded-lg text-[10px]'
-          : 'flex-1 py-2 px-3 min-h-11 sm:min-h-9 rounded-xl text-[10px]';
-        const stateCls = active
-          ? opt.activeCls
-          : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:text-slate-900';
+  const effectiveStatus = isInjuryLocked ? status : (status ?? 'cut');
 
-        return (
-          <button
-            key={opt.value}
-            type="button"
-            aria-pressed={active}
-            aria-label={`${opt.fullLabel} ${playerName}`}
-            title={opt.fullLabel}
-            onClick={() => onSelect(opt.value)}
-            className={`${sizeCls} ${stateCls} border font-black uppercase tracking-wider whitespace-nowrap transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}
-          >
-            {compact ? opt.compactLabel : opt.fullLabel}
-          </button>
-        );
-      })}
+  return (
+    <div className={compact ? 'inline-flex items-center gap-1.5' : 'flex flex-col gap-1.5 w-full'}>
+      {isInjuryLocked && (
+        <span
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-teal-200 bg-teal-50 text-teal-800 text-[9px] font-black uppercase tracking-wider whitespace-nowrap self-start"
+          title="Post-deadline injury pickup — locked for coaches; Commissioner override enabled"
+        >
+          <Lock size={10} aria-hidden="true" />
+          {compact ? 'Inj Override' : 'Injury Pickup (Override)'}
+        </span>
+      )}
+      <div
+        role="group"
+        aria-label={`Cut status for ${playerName}`}
+        className={compact ? 'inline-flex items-center gap-1' : 'flex items-center gap-1.5 w-full'}
+      >
+        {TOGGLE_OPTIONS.map((opt) => {
+          const active = effectiveStatus === opt.value;
+          const isClearNoOp = opt.value === 'cut' && isInjuryLocked && effectiveStatus === null;
+          const sizeCls = compact
+            ? 'px-2.5 py-1.5 min-h-11 md:min-h-8 rounded-lg text-[10px]'
+            : 'flex-1 py-2 px-3 min-h-11 sm:min-h-9 rounded-xl text-[10px]';
+          const stateCls = active
+            ? opt.activeCls
+            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:text-slate-900';
+          const label =
+            opt.value === 'cut' && isInjuryLocked
+              ? 'Clear'
+              : compact
+                ? opt.compactLabel
+                : opt.fullLabel;
+          const ariaLabel =
+            opt.value === 'cut' && isInjuryLocked
+              ? `Clear override for ${playerName}`
+              : `${label} ${playerName}`;
+
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              disabled={isClearNoOp}
+              aria-pressed={active}
+              aria-label={ariaLabel}
+              title={opt.value === 'cut' && isInjuryLocked ? 'Clear override (returns to FA)' : opt.fullLabel}
+              onClick={() => onSelect(opt.value)}
+              className={`${sizeCls} ${stateCls} border font-black uppercase tracking-wider whitespace-nowrap transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
-export function CutStatusMiniBadge({ status }: { status: CutStatus }) {
-  const meta = STATUS_BADGE_MAP[status];
+export function CutStatusMiniBadge({
+  status,
+  isInjuryLocked = false,
+}: {
+  status: CutStatus | null;
+  isInjuryLocked?: boolean;
+}) {
+  if (isInjuryLocked && !status) {
+    return (
+      <span
+        title="Injury Pickup — Returns to FA"
+        className="shrink-0 inline-block px-1.5 py-0.5 rounded border text-[8px] font-black uppercase tracking-wider leading-none bg-teal-50 text-teal-800 border-teal-200"
+      >
+        INJ
+      </span>
+    );
+  }
+  const meta = STATUS_BADGE_MAP[status ?? 'cut'];
   return (
     <span
       title={meta.label}
@@ -130,6 +203,7 @@ export function CutsSummaryBar({
   canEdit,
   isExpired,
   saveState,
+  lockedCount = 0,
   compact = false,
 }: {
   cutsYear: string;
@@ -140,6 +214,7 @@ export function CutsSummaryBar({
   canEdit: boolean;
   isExpired: boolean;
   saveState: CutsSaveState;
+  lockedCount?: number;
   compact?: boolean;
 }) {
   const filterOptions: Array<{ key: CutStatusFilter; label: string }> = [
@@ -189,6 +264,19 @@ export function CutsSummaryBar({
               Cut {counts.cut}
             </span>
           </div>
+          {lockedCount > 0 && (
+            <span
+              title="Players picked up for injury after the FA deadline return to Free Agency when healed and cannot be marked"
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider ${
+                isDark
+                  ? 'bg-teal-500/15 text-teal-300 border-teal-500/30'
+                  : 'bg-teal-50 text-teal-800 border-teal-200'
+              }`}
+            >
+              <Lock size={11} aria-hidden="true" />
+              {lockedCount} Locked (Injury)
+            </span>
+          )}
         </div>
       </div>
 

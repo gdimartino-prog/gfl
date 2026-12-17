@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-16-lock-post-deadline-injury-pickups-on-cuts",
+    "date": "2026-12-16",
+    "category": "Rosters",
+    "title": "Post-Deadline Injury Pickups Locked on Roster Cuts",
+    "summary": "Players picked up as injury replacements after the free agent deadline can no longer be marked as Protected, Pullback, or Cut on the Roster Cuts, Rosters, or NFL Stats screens. They now display an Injury Pickup badge, are excluded from cut totals, and will return to Free Agency once the injured player is healthy."
+  },
+  {
     "id": "2026-12-14-draft-history-cut-status",
     "date": "2026-12-14",
     "category": "Rosters",

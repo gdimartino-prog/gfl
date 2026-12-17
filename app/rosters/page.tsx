@@ -15,7 +15,8 @@ import {
   parseCutsConfig,
   isCutsDeadlinePassed,
   mergeCutsWithRoster,
-  resolvePlayerCutStatus,
+  resolveEffectiveCutStatus,
+  isPlayerCutLocked,
   countCutSelections,
   validateAndApplyCutToggle,
   buildCutsPostPayload,
@@ -87,6 +88,8 @@ function RosterContent() {
   });
   const [cutSelections, setCutSelections] = useState<Record<string, CutStatus>>({});
   const [orphanedCuts, setOrphanedCuts] = useState<OrphanedCutEntry[]>([]);
+  const [lockedInjuryPickups, setLockedInjuryPickups] = useState<Set<string>>(() => new Set());
+  const [serverIsPrivileged, setServerIsPrivileged] = useState<boolean | null>(null);
   const [cutStatusFilter, setCutStatusFilter] = useState<CutStatusFilter>('all');
   const [cutsSaveState, setCutsSaveState] = useState<CutsSaveState>('idle');
   const [cutsLoaded, setCutsLoaded] = useState(false);
@@ -261,6 +264,8 @@ function RosterContent() {
     setCutsError(null);
     setCutSelections({});
     setOrphanedCuts([]);
+    setLockedInjuryPickups(new Set());
+    setServerIsPrivileged(null);
     setTeamCutHistory([]);
     setCutHistoryLoading(false);
     setCutsSaveState('idle');
@@ -392,6 +397,12 @@ function RosterContent() {
     loadFranchiseData();
   }, [selectedTeam, normalize, flushPendingSave]);
 
+  const jwtIsCommissioner = useMemo(() => {
+    const userRole = ((session?.user as { role?: string })?.role || '').toLowerCase();
+    return userRole === 'admin' || userRole === 'superuser';
+  }, [session]);
+  const isCommissioner = serverIsPrivileged ?? jwtIsCommissioner;
+
   useEffect(() => {
     if (
       status !== 'authenticated' ||
@@ -422,7 +433,19 @@ function RosterContent() {
           if (wasMutated) mutatedTeamsRef.current.delete(cutsKey);
           const cutsJson = await cutsRes.json();
           if (seq !== cutsLoadSeqRef.current) return;
-          const mergedCuts = mergeCutsWithRoster(data.roster, cutsJson?.selections || {});
+          const lockedSet = new Set<string>(
+            Array.isArray(cutsJson?.lockedInjuryPickups)
+              ? cutsJson.lockedInjuryPickups.map((s: string) => String(s).trim().toLowerCase()).filter(Boolean)
+              : [],
+          );
+          const resolvedPrivileged =
+            typeof cutsJson?.isPrivileged === 'boolean' ? cutsJson.isPrivileged : jwtIsCommissioner;
+          const mergedCuts = mergeCutsWithRoster(data.roster, cutsJson?.selections || {}, {
+            lockedIdentities: lockedSet,
+            allowLockedOverrides: resolvedPrivileged,
+          });
+          setServerIsPrivileged(typeof cutsJson?.isPrivileged === 'boolean' ? cutsJson.isPrivileged : null);
+          setLockedInjuryPickups(lockedSet);
           setCutSelections(mergedCuts.selections);
           setOrphanedCuts(mergedCuts.orphanedPlayers);
           lastSavedSelectionsRef.current = mergedCuts.selections;
@@ -443,7 +466,7 @@ function RosterContent() {
     };
 
     void loadCuts();
-  }, [status, showCutsControls, data, selectedTeam, cutsConfig.cutsYear]);
+  }, [status, showCutsControls, data, selectedTeam, cutsConfig.cutsYear, jwtIsCommissioner]);
 
   useEffect(() => {
     if (activeTab !== 'HISTORY' || status !== 'authenticated' || !selectedTeam) return;
@@ -555,8 +578,6 @@ function RosterContent() {
 
   const canEditCuts = useMemo(() => {
     if (status !== 'authenticated' || !session?.user || isCutsExpired) return false;
-    const userRole = ((session.user as { role?: string })?.role || '').toLowerCase();
-    const isCommissioner = userRole === 'admin' || userRole === 'superuser';
     if (isCommissioner) return true;
     const sessionUserId = ((session.user as { id?: string })?.id || '').toUpperCase();
     if (!sessionUserId) return false;
@@ -565,12 +586,22 @@ function RosterContent() {
       sessionUserId === (data?.coachContact?.short || '').toUpperCase() ||
       sessionUserId === (data?.coachContact?.teamshort || '').toUpperCase()
     );
-  }, [status, session, isCutsExpired, selectedTeam, data?.coachContact]);
+  }, [status, session, isCutsExpired, isCommissioner, selectedTeam, data?.coachContact]);
+
+  const lockOptions = useMemo(() => ({
+    lockedIdentities: lockedInjuryPickups,
+    allowLockedOverrides: isCommissioner,
+  }), [lockedInjuryPickups, isCommissioner]);
 
   const cutCounts = useMemo(
-    () => countCutSelections(data?.roster || [], cutSelections, orphanedCuts),
-    [data?.roster, cutSelections, orphanedCuts],
+    () => countCutSelections(data?.roster || [], cutSelections, orphanedCuts, lockOptions),
+    [data?.roster, cutSelections, orphanedCuts, lockOptions],
   );
+
+  const lockedRosterCount = useMemo(() => {
+    if (!data?.roster || lockedInjuryPickups.size === 0) return 0;
+    return data.roster.filter(p => isPlayerCutLocked(p, lockedInjuryPickups)).length;
+  }, [data?.roster, lockedInjuryPickups]);
 
   const handleCutToggle = useCallback((playerIdentity: string, targetStatus: CutStatus) => {
     if (!canEditCuts || !data?.roster || !cutsConfig.cutsYear) return;
@@ -581,6 +612,8 @@ function RosterContent() {
       config: cutsConfig,
       playerIdentity,
       targetStatus,
+      lockedIdentities: lockedInjuryPickups,
+      allowLockedOverrides: isCommissioner,
     });
     if (!res.ok) {
       showToast(res.error, 'error');
@@ -590,7 +623,7 @@ function RosterContent() {
 
     setCutSelections(res.nextSelections);
     setCutsSaveState('pending');
-    const payload = buildCutsPostPayload(data.roster, res.nextSelections, orphanedCuts);
+    const payload = buildCutsPostPayload(data.roster, res.nextSelections, orphanedCuts, lockOptions);
     const pending = {
       team: selectedTeam,
       year: cutsConfig.cutsYear,
@@ -604,7 +637,7 @@ function RosterContent() {
       saveTimerRef.current = null;
       void flushPendingSave(pending, { isCurrentTeam: true });
     }, 1200);
-  }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, selectedTeam, showToast, flushPendingSave]);
+  }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, lockedInjuryPickups, isCommissioner, lockOptions, selectedTeam, showToast, flushPendingSave]);
 
   const showActiveCuts = showCutsControls && cutsLoaded;
 
@@ -634,6 +667,9 @@ function RosterContent() {
       config: cutsConfig,
       counts: cutCounts,
       selections: cutSelections,
+      lockedIdentities: lockedInjuryPickups,
+      lockedCount: lockedRosterCount,
+      isCommissioner,
       statusFilter: cutStatusFilter,
       onStatusFilterChange: setCutStatusFilter,
       canEdit: canEditCuts,
@@ -641,7 +677,7 @@ function RosterContent() {
       saveState: cutsSaveState,
       onToggle: handleCutToggle,
     };
-  }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
+  }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, lockedInjuryPickups, lockedRosterCount, isCommissioner, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
 
   const recentForm = useMemo(() => {
     if (!data?.schedule || !data?.stats?.currentYear || !data?.coachContact) return [];
@@ -709,7 +745,7 @@ function RosterContent() {
       const matchesSearch = (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || (p.pos || '').toLowerCase().includes(searchTerm.toLowerCase());
       if (!matchesSearch) return false;
       if (cutStatusFilter !== 'all' && showActiveCuts) {
-        return resolvePlayerCutStatus(p, cutSelections) === cutStatusFilter;
+        return resolveEffectiveCutStatus(p, cutSelections, lockOptions) === cutStatusFilter;
       }
       return true;
     });
@@ -725,7 +761,7 @@ function RosterContent() {
       DEF: sortFn(filtered.filter(p => p.group === 'DEF')),
       SPEC: sortFn(filtered.filter(p => p.group && ['SPEC', 'ST', 'SPECIAL'].includes(p.group))),
     };
-  }, [data, sortBy, searchTerm, cutStatusFilter, showActiveCuts, cutSelections]);
+  }, [data, sortBy, searchTerm, cutStatusFilter, showActiveCuts, cutSelections, lockOptions]);
 
   const filteredHistory = useMemo(() => {
     if (!data?.history) return [];
@@ -1021,6 +1057,7 @@ function RosterContent() {
           canEdit={canEditCuts}
           isExpired={isCutsExpired}
           saveState={cutsSaveState}
+          lockedCount={lockedRosterCount}
         />
       )}
 
@@ -1028,8 +1065,8 @@ function RosterContent() {
       {data && activeTab === 'ROSTER' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
-             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           <div className="lg:col-span-4 space-y-10">
@@ -1067,7 +1104,7 @@ function RosterContent() {
               </div>
             </div>
 
-            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           {/* TACTICAL DEPTH CHART (Full Width Bottom) */}
@@ -1112,7 +1149,12 @@ function RosterContent() {
                             <span className="truncate">
                               {idx + 1}. <span className="text-[9px] text-slate-400 font-black mr-1">[{p.pos || p.position}]</span> {p.name || `${p.first} ${p.last}`} {isIR && <span className="text-[8px] opacity-60">(IR)</span>}
                             </span>
-                            {showActiveCuts && <CutStatusMiniBadge status={resolvePlayerCutStatus(p, cutSelections)} />}
+                            {showActiveCuts && (
+                              <CutStatusMiniBadge
+                                status={resolveEffectiveCutStatus(p, cutSelections, lockOptions)}
+                                isInjuryLocked={isPlayerCutLocked(p, lockedInjuryPickups)}
+                              />
+                            )}
                           </button>
                         );
                       })}
@@ -1231,6 +1273,8 @@ function RosterSection({
   detailLoading,
   showCuts,
   cutSelections,
+  lockedInjuryPickups,
+  isCommissioner,
   canEditCuts,
   onToggleCut,
 }: {
@@ -1245,6 +1289,8 @@ function RosterSection({
   detailLoading?: string | null;
   showCuts: boolean;
   cutSelections: Record<string, CutStatus>;
+  lockedInjuryPickups: Set<string>;
+  isCommissioner: boolean;
   canEditCuts: boolean;
   onToggleCut: (playerIdentity: string, status: CutStatus) => void;
 }) {
@@ -1273,7 +1319,11 @@ function RosterSection({
         {players.map((p: RosterPlayer, i: number) => {
           const isOnBlock = tradeBlock.has(p.identity);
           const cutId = getCutPlayerIdentity(p);
-          const cutStatus = resolvePlayerCutStatus(p, cutSelections);
+          const isLocked = showCuts && isPlayerCutLocked(p, lockedInjuryPickups);
+          const cutStatus = resolveEffectiveCutStatus(p, cutSelections, {
+            lockedIdentities: lockedInjuryPickups,
+            allowLockedOverrides: isCommissioner,
+          });
           return (
             <div key={p.identity || i} className="group flex flex-col gap-3 p-5 hover:bg-slate-50 transition-all">
               <div className="flex items-center justify-between gap-2">
@@ -1289,9 +1339,10 @@ function RosterSection({
                     />
                   )}
                   <div className="min-w-0">
-                    <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 truncate block flex items-center gap-2">
-                      {p.name}
-                      {p.isIR && <span className="text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
+                    <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 min-w-0 flex items-center gap-2">
+                      <span className="truncate">{p.name}</span>
+                      {p.isIR && <span className="shrink-0 text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
+                      {isLocked && <span title="Picked up for injury after the FA deadline — returns to Free Agency when healed" className="shrink-0 text-[9px] font-black bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md border border-teal-200 not-italic tracking-widest">INJ</span>}
                     </a>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Age {p.core?.age || p.age || '??'}</span>
@@ -1349,6 +1400,8 @@ function RosterSection({
                     status={cutStatus}
                     canEdit={canEditCuts}
                     playerName={p.name || ''}
+                    isInjuryLocked={isLocked}
+                    allowOverride={isCommissioner}
                     onSelect={(next) => onToggleCut(cutId, next)}
                   />
                 </div>
