@@ -1,7 +1,7 @@
 
 import { db } from './db';
 import { transactions, rules } from '@/schema';
-import { desc, eq, and, isNull, inArray, gt } from 'drizzle-orm';
+import { desc, eq, and, isNull, inArray, or } from 'drizzle-orm';
 import { unstable_cache } from 'next/cache';
 
 export async function logTransaction(tx: {
@@ -98,7 +98,7 @@ export async function getActiveInjuryPickups(leagueId: number = 1) {
 }
 
 const _getPickupTransactionsForCuts = unstable_cache(
-  async (leagueId: number, afterIso: string) => {
+  async (leagueId: number, seasonYear: number) => {
     return db.select({
       type: transactions.type,
       date: transactions.date,
@@ -109,20 +109,19 @@ const _getPickupTransactionsForCuts = unstable_cache(
       .where(and(
         eq(transactions.leagueId, leagueId),
         inArray(transactions.type, ['INJURY PICKUP', 'ADD']),
-        gt(transactions.date, new Date(afterIso)),
+        or(eq(transactions.season, seasonYear), isNull(transactions.season)),
       ));
   },
-  ['pickup-transactions-for-cuts-v2'],
+  ['pickup-transactions-for-cuts-v3'],
   { revalidate: 3600, tags: ['transactions'] }
 );
 
 /**
- * Returns post-deadline `INJURY PICKUP` and `ADD` transaction rows for `leagueId`
- * strictly after `afterIso` so cut-selection readers can determine which rostered
- * players were picked up for injury after the FA deadline.
+ * Returns `INJURY PICKUP` and `ADD` transaction rows for `leagueId` and `seasonYear`
+ * (including null-season rows) so cut-selection readers can lock injury pickups at Release.
  */
-export async function getPickupTransactionsForCuts(leagueId: number, afterIso: string) {
-  return _getPickupTransactionsForCuts(leagueId, afterIso);
+export async function getPickupTransactionsForCuts(leagueId: number, seasonYear: number) {
+  return _getPickupTransactionsForCuts(leagueId, seasonYear);
 }
 
 export async function updateTransactionStatus(id: number, status: string, leagueId: number, actor: string = 'commissioner') {

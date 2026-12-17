@@ -21,7 +21,6 @@ export interface NflStatsCutsProps {
   selections: Record<string, CutStatus>;
   lockedIdentities: Set<string>;
   lockedCount: number;
-  isCommissioner: boolean;
   statusFilter: CutStatusFilter;
   onStatusFilterChange: (f: CutStatusFilter) => void;
   canEdit: boolean;
@@ -218,7 +217,6 @@ function computePowerScore(p: PlayerStat): number {
 function useSortedPlayers(players: PlayerStat[], sort: SortState, cuts?: NflStatsCutsProps) {
   const cutsSelections = cuts?.selections;
   const cutsLockedIdentities = cuts?.lockedIdentities;
-  const cutsIsCommissioner = cuts?.isCommissioner;
   return useMemo(() => {
     if (!sort.key) return players;
     return [...players].sort((a, b) => {
@@ -227,7 +225,7 @@ function useSortedPlayers(players: PlayerStat[], sort: SortState, cuts?: NflStat
         return sort.dir === 'asc' ? cmp : -cmp;
       }
       if (sort.key === 'cutStatus' && cutsSelections) {
-        const lockOpts = { lockedIdentities: cutsLockedIdentities, allowLockedOverrides: cutsIsCommissioner };
+        const lockOpts = { lockedIdentities: cutsLockedIdentities };
         const sa = resolveEffectiveCutStatus(a, cutsSelections, lockOpts);
         const sb = resolveEffectiveCutStatus(b, cutsSelections, lockOpts);
         const ra = sa ? CUT_STATUS_SORT_RANK[sa] : 3;
@@ -255,7 +253,7 @@ function useSortedPlayers(players: PlayerStat[], sort: SortState, cuts?: NflStat
       const vb = b.stats?.[sort.key] ?? -Infinity;
       return sort.dir === 'desc' ? vb - va : va - vb;
     });
-  }, [players, sort, cutsSelections, cutsLockedIdentities, cutsIsCommissioner]);
+  }, [players, sort, cutsSelections, cutsLockedIdentities]);
 }
 
 function Th({ children, statKey, sort, setSort }: {
@@ -349,7 +347,6 @@ function CutStatusCell({ player, cuts }: { player: PlayerStat; cuts?: NflStatsCu
   const isLocked = isPlayerCutLocked(player, cuts.lockedIdentities);
   const status = resolveEffectiveCutStatus(player, cuts.selections, {
     lockedIdentities: cuts.lockedIdentities,
-    allowLockedOverrides: cuts.isCommissioner,
   });
   return (
     <td className="py-2 px-3 whitespace-nowrap">
@@ -359,7 +356,6 @@ function CutStatusCell({ player, cuts }: { player: PlayerStat; cuts?: NflStatsCu
         canEdit={cuts.canEdit}
         playerName={player.name}
         isInjuryLocked={isLocked}
-        allowOverride={cuts.isCommissioner}
         onSelect={(st) => cuts.onToggle(getCutPlayerIdentity(player), st)}
       />
     </td>
@@ -1331,7 +1327,6 @@ export default function NflStatsTab({ teamshort, cuts }: Props) {
   const cutFilter = cuts?.statusFilter;
   const cutSelections = cuts?.selections;
   const lockedIdentities = cuts?.lockedIdentities;
-  const allowLockedOverrides = cuts?.isCommissioner;
   const filteredData = useMemo(() => {
     if (!data) return null;
     if (!cutFilter || cutFilter === 'all' || !cutSelections) return data;
@@ -1339,10 +1334,9 @@ export default function NflStatsTab({ teamshort, cuts }: Props) {
       (p) =>
         resolveEffectiveCutStatus(p, cutSelections, {
           lockedIdentities,
-          allowLockedOverrides,
         }) === cutFilter,
     );
-  }, [data, cutFilter, cutSelections, lockedIdentities, allowLockedOverrides]);
+  }, [data, cutFilter, cutSelections, lockedIdentities]);
 
   const groups = useMemo(() => filteredData
     ? {

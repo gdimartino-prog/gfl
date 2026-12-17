@@ -5,7 +5,7 @@ import {
   countCutSelections,
   extractInjuryPickupPlayerName,
   findDraftPickCutInfo,
-  findPostDeadlineInjuryPickupNames,
+  findInjuryPickupNames,
   formatCutDate,
   getCutPlayerIdentity,
   isCutsDeadlinePassed,
@@ -334,26 +334,17 @@ test('extractInjuryPickupPlayerName handles standard, combo-pos, hyphenated, apo
   assert.equal(extractInjuryPickupPlayerName(null), '');
 });
 
-test('findPostDeadlineInjuryPickupNames filters by deadline, team identifiers, season, and subsequent ADD override', () => {
-  const deadline = '2026-11-03T16:00:00-05:00'; // 2026-11-03T21:00:00.000Z
+test('findInjuryPickupNames locks all season injury pickups regardless of date while respecting team, season, and subsequent ADD override', () => {
   const txs: InjuryPickupTxRow[] = [
-    // Pre-deadline injury pickup -> NOT locked
+    // Early-season (pre-deadline) injury pickup -> LOCKED
     {
       type: 'INJURY PICKUP',
-      date: '2026-10-25T14:15:11.221Z',
-      toTeam: 'Kigali',
+      date: '2026-09-26T20:25:52.912Z',
+      toTeam: 'LE',
       description: 'RB - Nick Chubb for injury to DT - Ed Oliver in week 1 for 5 weeks',
       season: 2026,
     },
-    // Exactly at deadline -> NOT locked (strictly after)
-    {
-      type: 'INJURY PICKUP',
-      date: '2026-11-03T21:00:00.000Z',
-      toTeam: 'Kigali',
-      description: 'WR - Exact Deadline for injury to WR - Someone in week 9 for 2 weeks',
-      season: 2026,
-    },
-    // Post-deadline injury pickup matched by team full name -> LOCKED
+    // Late-season (post-deadline) injury pickup matched by team full name -> LOCKED
     {
       type: 'INJURY PICKUP',
       date: '2026-11-11T04:20:05.452Z',
@@ -361,7 +352,7 @@ test('findPostDeadlineInjuryPickupNames filters by deadline, team identifiers, s
       description: 'S - Jordan Poyer for injury to S - Jalen Pitre in week 7 for 3 weeks',
       season: 2026,
     },
-    // Post-deadline injury pickup matched by teamshort -> LOCKED
+    // Injury pickup matched by teamshort -> LOCKED
     {
       type: 'INJURY PICKUP',
       date: '2026-11-11T04:21:04.406Z',
@@ -388,14 +379,14 @@ test('findPostDeadlineInjuryPickupNames filters by deadline, team identifiers, s
     // Superseded by a later permanent ADD -> NOT locked
     {
       type: 'INJURY PICKUP',
-      date: '2026-11-10T10:00:00.000Z',
+      date: '2026-10-10T10:00:00.000Z',
       toTeam: 'LE',
-      description: 'WR - ReSigned Player for injury to WR - Starter in week 10 for 3 weeks',
+      description: 'WR - ReSigned Player for injury to WR - Starter in week 6 for 3 weeks',
       season: 2026,
     },
     {
       type: 'ADD',
-      date: '2026-11-12T10:00:00.000Z',
+      date: '2026-10-15T10:00:00.000Z',
       toTeam: 'LE',
       description: 'WR - ReSigned Player',
       season: 2026,
@@ -410,32 +401,20 @@ test('findPostDeadlineInjuryPickupNames filters by deadline, team identifiers, s
     },
   ];
 
-  const lockedForLe = findPostDeadlineInjuryPickupNames({
+  const lockedForLe = findInjuryPickupNames({
     transactions: txs,
     teamIdentifiers: ['LES', 'LE'],
-    faDeadlineRaw: deadline,
     seasonYear: 2026,
   });
   assert.deepEqual(
     Array.from(lockedForLe).sort(),
-    ['brandin echols', 'jordan poyer', 'null season'],
+    ['brandin echols', 'jordan poyer', 'nick chubb', 'null season'],
   );
 
-  // Unset or invalid FA deadline yields empty set
   assert.equal(
-    findPostDeadlineInjuryPickupNames({
+    findInjuryPickupNames({
       transactions: txs,
-      teamIdentifiers: ['LES', 'LE'],
-      faDeadlineRaw: '',
-      seasonYear: 2026,
-    }).size,
-    0,
-  );
-  assert.equal(
-    findPostDeadlineInjuryPickupNames({
-      transactions: txs,
-      teamIdentifiers: ['LES', 'LE'],
-      faDeadlineRaw: 'not-a-date',
+      teamIdentifiers: [],
       seasonYear: 2026,
     }).size,
     0,
@@ -471,7 +450,7 @@ test('resolveLockedCutIdentities and isPlayerCutLocked work across roster/stats 
   );
 });
 
-test('locked post-deadline injury pickups are excluded from counts/payload for coaches and overridable by commissioners', () => {
+test('locked post-deadline injury pickups are unconditionally locked at Release and excluded from counts/payload', () => {
   const keeper: CutRosterPlayer = { first: 'Josh', last: 'Allen', age: 29, offensePos: 'QB' };
   const normalCut: CutRosterPlayer = { first: 'Bench', last: 'Guy', age: 27, offensePos: 'WR' };
   const injPlayer: CutRosterPlayer = { first: 'Cole', last: 'Kmet', age: 27, offensePos: 'TE' };
@@ -482,35 +461,22 @@ test('locked post-deadline injury pickups are excluded from counts/payload for c
   const rawFromDb = {
     'josh|allen|29|qb||': 'Protected',
     'bench|guy|27|wr||': 'Cut',
-    'cole|kmet|27|te||': 'Cut',
+    'cole|kmet|27|te||': 'Protected',
   };
 
-  // Coach mode: locked player omitted from selections, counts, and payload; toggle rejected
-  const coachMerged = mergeCutsWithRoster(roster, rawFromDb, {
-    lockedIdentities,
-    allowLockedOverrides: false,
-  });
-  assert.equal(coachMerged.orphanedPlayers.length, 0);
-  assert.equal('cole|kmet|27|te||' in coachMerged.selections, false);
+  const merged = mergeCutsWithRoster(roster, rawFromDb, { lockedIdentities });
+  assert.equal(merged.orphanedPlayers.length, 0);
+  assert.equal('cole|kmet|27|te||' in merged.selections, false);
   assert.equal(
-    resolveEffectiveCutStatus(injPlayer, coachMerged.selections, {
-      lockedIdentities,
-      allowLockedOverrides: false,
-    }),
+    resolveEffectiveCutStatus(injPlayer, merged.selections, { lockedIdentities }),
     null,
   );
   assert.deepEqual(
-    countCutSelections(roster, coachMerged.selections, coachMerged.orphanedPlayers, {
-      lockedIdentities,
-      allowLockedOverrides: false,
-    }),
+    countCutSelections(roster, merged.selections, merged.orphanedPlayers, { lockedIdentities }),
     { protected: 1, pullback: 0, cut: 1 },
   );
   assert.deepEqual(
-    buildCutsPostPayload(roster, coachMerged.selections, coachMerged.orphanedPlayers, {
-      lockedIdentities,
-      allowLockedOverrides: false,
-    }),
+    buildCutsPostPayload(roster, merged.selections, merged.orphanedPlayers, { lockedIdentities }),
     [
       { identity: 'josh|allen|29|qb||', status: 'protected' },
       { identity: 'bench|guy|27|wr||', status: 'cut' },
@@ -520,71 +486,13 @@ test('locked post-deadline injury pickups are excluded from counts/payload for c
   for (const targetStatus of ['protected', 'pullback', 'cut'] as const) {
     const blocked = validateAndApplyCutToggle({
       roster,
-      selections: coachMerged.selections,
+      selections: merged.selections,
       orphanedPlayers: [],
       config: DEFAULT_CFG,
       playerIdentity: 'cole|kmet|27|te||',
       targetStatus,
       lockedIdentities,
-      allowLockedOverrides: false,
     });
     assert.equal(blocked.ok, false);
-  }
-
-  // Commissioner mode: unmarked by default, can override to protected/pullback, and clear back to unmarked
-  const commishMerged = mergeCutsWithRoster(roster, rawFromDb, {
-    lockedIdentities,
-    allowLockedOverrides: true,
-  });
-  assert.equal('cole|kmet|27|te||' in commishMerged.selections, false);
-
-  const overrideProt = validateAndApplyCutToggle({
-    roster,
-    selections: commishMerged.selections,
-    orphanedPlayers: [],
-    config: DEFAULT_CFG,
-    playerIdentity: 'cole|kmet|27|te||',
-    targetStatus: 'protected',
-    lockedIdentities,
-    allowLockedOverrides: true,
-  });
-  assert.equal(overrideProt.ok, true);
-  if (overrideProt.ok) {
-    assert.equal(overrideProt.nextStatus, 'protected');
-    assert.deepEqual(
-      countCutSelections(roster, overrideProt.nextSelections, [], {
-        lockedIdentities,
-        allowLockedOverrides: true,
-      }),
-      { protected: 2, pullback: 0, cut: 1 },
-    );
-    assert.deepEqual(
-      buildCutsPostPayload(roster, overrideProt.nextSelections, [], {
-        lockedIdentities,
-        allowLockedOverrides: true,
-      }),
-      [
-        { identity: 'josh|allen|29|qb||', status: 'protected' },
-        { identity: 'bench|guy|27|wr||', status: 'cut' },
-        { identity: 'cole|kmet|27|te||', status: 'protected' },
-      ],
-    );
-
-    // Clicking 'cut' (Clear) clears the commissioner override back to unmarked
-    const cleared = validateAndApplyCutToggle({
-      roster,
-      selections: overrideProt.nextSelections,
-      orphanedPlayers: [],
-      config: DEFAULT_CFG,
-      playerIdentity: 'cole|kmet|27|te||',
-      targetStatus: 'cut',
-      lockedIdentities,
-      allowLockedOverrides: true,
-    });
-    assert.equal(cleared.ok, true);
-    if (cleared.ok) {
-      assert.equal(cleared.nextStatus, null);
-      assert.equal('cole|kmet|27|te||' in cleared.nextSelections, false);
-    }
   }
 });

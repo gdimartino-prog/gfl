@@ -195,13 +195,8 @@ export default function CutsClient() {
               ? cRes.lockedInjuryPickups.map((s: string) => String(s).trim().toLowerCase()).filter(Boolean)
               : [],
           );
-          const resolvedPrivileged =
-            typeof cRes.isPrivileged === 'boolean'
-              ? cRes.isPrivileged
-              : (userRole === 'admin' || userRole === 'superuser');
           const merged = mergeCutsWithRoster(processedRoster, cRes.selections || {}, {
             lockedIdentities: lockedSet,
-            allowLockedOverrides: resolvedPrivileged,
           });
 
           setServerIsPrivileged(typeof cRes.isPrivileged === 'boolean' ? cRes.isPrivileged : null);
@@ -255,8 +250,7 @@ export default function CutsClient() {
 
   const lockOptions = useMemo(() => ({
     lockedIdentities: isCurrentYear ? lockedInjuryPickups : null,
-    allowLockedOverrides: isCommissioner,
-  }), [isCurrentYear, lockedInjuryPickups, isCommissioner]);
+  }), [isCurrentYear, lockedInjuryPickups]);
 
   const lockedRosterCount = useMemo(() => {
     if (!isCurrentYear || lockedInjuryPickups.size === 0) return 0;
@@ -330,7 +324,6 @@ export default function CutsClient() {
       playerIdentity: id,
       targetStatus: s,
       lockedIdentities: isCurrentYear ? lockedInjuryPickups : null,
-      allowLockedOverrides: isCommissioner,
     });
     if (!res.ok) {
       alert(res.error);
@@ -496,8 +489,7 @@ export default function CutsClient() {
             <div className="bg-teal-50 border border-teal-200 rounded-2xl px-6 py-4 flex items-start gap-3 text-left text-teal-900">
               <Lock size={16} className="text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
               <p className="text-xs font-bold leading-relaxed">
-                {lockedRosterCount} player{lockedRosterCount === 1 ? '' : 's'} picked up for injury after the free agent deadline return{lockedRosterCount === 1 ? 's' : ''} to Free Agency when healed and cannot be marked as Protected, Pullback, or Cut.
-                {isCommissioner && ' Commissioner override is enabled.'}
+                {lockedRosterCount} injury pickup{lockedRosterCount === 1 ? ' is' : 's are'} locked at Release — {lockedRosterCount === 1 ? 'this player must return' : 'they must return'} to Free Agency when healed and cannot be marked as Protected or Pullback.
               </p>
             </div>
           )}
@@ -532,38 +524,42 @@ export default function CutsClient() {
                       <span className="text-[10px] font-black text-slate-300 uppercase italic">Age {p.age}</span>
                       {isLocked && (
                         <span
-                          title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
+                          title="Injury pickup — locked at Release and must be returned to Free Agency when healed"
                           className="inline-flex items-center gap-1 text-[10px] font-black text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg uppercase tracking-wider"
                         >
                           <Lock size={11} aria-hidden="true" />
-                          Injury Pickup · Returns to FA{isCommissioner ? ' (Override)' : ''}
+                          Injury Pickup · Returns to FA
                         </span>
                       )}
                     </div>
                   </div>
-                  {isLocked && !isCommissioner ? (
-                    <span
-                      title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl border-2 border-teal-200 bg-teal-50 text-teal-800 text-[10px] font-black uppercase tracking-widest w-full sm:w-auto"
-                    >
-                      <Lock size={14} aria-hidden="true" />
-                      Injury Pickup — Returns to FA
-                    </span>
-                  ) : (
-                    <div className={`flex gap-3 w-full sm:w-auto ${!canEdit ? 'pointer-events-none grayscale opacity-30' : ''}`}>
-                      <StatusBtn label="Protect" active={s === 'protected'} color="bg-emerald-500" onClick={() => handleToggle(p.identity, 'protected')} />
-                      <StatusBtn label="Pullback" active={s === 'pullback'} color="bg-blue-500" onClick={() => handleToggle(p.identity, 'pullback')} />
-                      <StatusBtn
-                        label={isLocked ? 'Clear' : 'Release'}
-                        active={s === 'cut'}
-                        color="bg-red-500"
-                        onClick={() => handleToggle(p.identity, 'cut')}
-                        isCutType
-                        disabled={isLocked && s === null}
-                        title={isLocked ? 'Clear override (returns to FA)' : undefined}
-                      />
-                    </div>
-                  )}
+                  <div className={`flex gap-3 w-full sm:w-auto ${!canEdit && !isLocked ? 'pointer-events-none grayscale opacity-30' : ''}`}>
+                    <StatusBtn
+                      label="Protect"
+                      active={isLocked ? false : s === 'protected'}
+                      color="bg-emerald-500"
+                      onClick={() => handleToggle(p.identity, 'protected')}
+                      locked={isLocked}
+                      title={isLocked ? 'Injury pickup — locked at Release (returns to FA when healed)' : undefined}
+                    />
+                    <StatusBtn
+                      label="Pullback"
+                      active={isLocked ? false : s === 'pullback'}
+                      color="bg-blue-500"
+                      onClick={() => handleToggle(p.identity, 'pullback')}
+                      locked={isLocked}
+                      title={isLocked ? 'Injury pickup — locked at Release (returns to FA when healed)' : undefined}
+                    />
+                    <StatusBtn
+                      label="Release"
+                      active={isLocked ? true : s === 'cut'}
+                      color="bg-red-500"
+                      onClick={() => handleToggle(p.identity, 'cut')}
+                      isCutType
+                      locked={isLocked}
+                      title={isLocked ? 'Injury pickup — locked at Release (returns to FA when healed)' : undefined}
+                    />
+                  </div>
                 </div>
               );
             })}
@@ -582,6 +578,7 @@ function StatusBtn({
   onClick,
   isCutType,
   disabled = false,
+  locked = false,
   title,
 }: {
   label: string;
@@ -590,9 +587,24 @@ function StatusBtn({
   onClick: () => void;
   isCutType?: boolean;
   disabled?: boolean;
+  locked?: boolean;
   title?: string;
 }) {
-  const base = "flex-1 sm:flex-none px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all min-w-[125px] italic shadow-sm active:scale-95 disabled:opacity-40 disabled:pointer-events-none";
-  if (active) return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} ${color} text-white border-transparent shadow-lg scale-105 z-10`}>{label}</button>;
-  return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} bg-white ${isCutType ? 'text-red-500 border-red-50 hover:bg-red-50' : 'text-slate-300 border-slate-100 hover:bg-slate-50'}`}>{label}</button>;
+  const base = "flex-1 sm:flex-none px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all min-w-[125px] italic shadow-sm inline-flex items-center justify-center gap-1.5";
+  if (locked) {
+    return (
+      <button
+        type="button"
+        disabled
+        title={title}
+        aria-pressed={active}
+        className={`${base} ${active ? `${color} opacity-85 text-white border-transparent shadow-md` : 'bg-slate-50 text-slate-400 border-slate-100 opacity-50'} cursor-not-allowed`}
+      >
+        {active && <Lock size={12} aria-hidden="true" />}
+        {label}
+      </button>
+    );
+  }
+  if (active) return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} ${color} text-white border-transparent shadow-lg scale-105 z-10 active:scale-95 disabled:opacity-40 disabled:pointer-events-none`}>{label}</button>;
+  return <button type="button" disabled={disabled} title={title} onClick={onClick} className={`${base} bg-white ${isCutType ? 'text-red-500 border-red-50 hover:bg-red-50' : 'text-slate-300 border-slate-100 hover:bg-slate-50'} active:scale-95 disabled:opacity-40 disabled:pointer-events-none`}>{label}</button>;
 }

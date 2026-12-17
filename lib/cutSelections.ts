@@ -1,5 +1,4 @@
 import { buildPlayerIdentity } from './playerUtils';
-import { parseFaDeadline } from './pickupRules';
 
 export type CutStatus = 'protected' | 'pullback' | 'cut';
 export type CutStatusFilter = 'all' | CutStatus;
@@ -41,7 +40,6 @@ export interface InjuryPickupTxRow {
 
 export interface CutLockOptions {
   lockedIdentities?: Set<string> | null;
-  allowLockedOverrides?: boolean;
 }
 
 export const CUT_STATUS_SORT_RANK: Record<CutStatus, number> = {
@@ -177,24 +175,19 @@ export function getCutPlayerNormalizedName(p: CutRosterPlayer): string {
 }
 
 /**
- * Finds normalized player names picked up as `INJURY PICKUP` strictly after
- * `faDeadlineRaw` for the given team in `seasonYear` (unless superseded by a
- * later permanent `ADD` transaction for that player to the same team).
+ * Finds normalized player names picked up as `INJURY PICKUP` for the given team
+ * in `seasonYear` regardless of pickup date (unless superseded by a later permanent
+ * `ADD` transaction for that player to the same team).
  */
-export function findPostDeadlineInjuryPickupNames({
+export function findInjuryPickupNames({
   transactions,
   teamIdentifiers,
-  faDeadlineRaw,
   seasonYear,
 }: {
   transactions: InjuryPickupTxRow[];
   teamIdentifiers: Array<string | null | undefined>;
-  faDeadlineRaw?: string | null;
   seasonYear?: number | string | null;
 }): Set<string> {
-  const deadline = parseFaDeadline(faDeadlineRaw);
-  if (!deadline) return new Set();
-
   const teamSet = new Set(
     teamIdentifiers
       .map((t) => String(t ?? '').trim().toUpperCase())
@@ -207,7 +200,6 @@ export function findPostDeadlineInjuryPickupNames({
       ? parseInt(String(seasonYear), 10)
       : NaN;
   const targetSeason = Number.isFinite(parsedSeason) ? parsedSeason : null;
-  const deadlineMs = deadline.getTime();
 
   const latestInjuryMs = new Map<string, number>();
   const latestAddMs = new Map<string, number>();
@@ -223,13 +215,13 @@ export function findPostDeadlineInjuryPickupNames({
       continue;
     }
 
-    const txMs =
+    const rawMs =
       tx.date instanceof Date
         ? tx.date.getTime()
         : tx.date
           ? Date.parse(String(tx.date))
-          : NaN;
-    if (!Number.isFinite(txMs) || txMs <= deadlineMs) continue;
+          : 0;
+    const txMs = Number.isFinite(rawMs) ? rawMs : 0;
 
     const playerName =
       typeUpper === 'INJURY PICKUP'
@@ -257,7 +249,7 @@ export function findPostDeadlineInjuryPickupNames({
 }
 
 /**
- * Maps normalized post-deadline injury-pickup player names to canonical roster
+ * Maps normalized injury-pickup player names to canonical roster
  * cut identities (`first|last|age|off|def|spec`).
  */
 export function resolveLockedCutIdentities(
@@ -320,8 +312,7 @@ export function isPlayerCutLocked(
  * Merges persisted cut selections with the current roster, applying the age-change
  * partial-key fallback without double-counting matched entries as orphans.
  * Locked post-deadline injury pickups are consumed (never orphaned) and omitted
- * from `selections` unless `allowLockedOverrides` is true with an explicit
- * `'protected'` or `'pullback'` override.
+ * from `selections` (they are locked at Release and return to Free Agency).
  */
 export function mergeCutsWithRoster(
   roster: CutRosterPlayer[],
@@ -379,14 +370,8 @@ export function mergeCutsWithRoster(
       consumedRawKeys.add(matchedKey);
     }
 
-    if (canonicalId) {
-      if (isPlayerCutLocked(p, options?.lockedIdentities)) {
-        if (options?.allowLockedOverrides && (matchedStatus === 'protected' || matchedStatus === 'pullback')) {
-          selections[canonicalId] = matchedStatus;
-        }
-      } else {
-        selections[canonicalId] = matchedStatus;
-      }
+    if (canonicalId && !isPlayerCutLocked(p, options?.lockedIdentities)) {
+      selections[canonicalId] = matchedStatus;
     }
   }
 
@@ -438,8 +423,7 @@ export function resolvePlayerCutStatus(
 
 /**
  * Resolves a player's cut status while respecting post-deadline injury-pickup locks.
- * Returns `null` for locked players unless `allowLockedOverrides` is true and an
- * explicit `'protected'` or `'pullback'` override is present in `selections`.
+ * Returns `null` for locked injury-pickup players (locked at Release; returns to FA).
  */
 export function resolveEffectiveCutStatus(
   p: CutRosterPlayer,
@@ -447,33 +431,6 @@ export function resolveEffectiveCutStatus(
   options?: CutLockOptions,
 ): CutStatus | null {
   if (isPlayerCutLocked(p, options?.lockedIdentities)) {
-    if (!options?.allowLockedOverrides) return null;
-    const canonicalId = getCutPlayerIdentity(p);
-    if (canonicalId && canonicalId in selections) {
-      const st = selections[canonicalId];
-      return st === 'protected' || st === 'pullback' ? st : null;
-    }
-    const storedId = (p.identity ?? '').trim().toLowerCase();
-    if (storedId && storedId in selections) {
-      const st = selections[storedId];
-      return st === 'protected' || st === 'pullback' ? st : null;
-    }
-    const pk = getCutPartialKey(
-      p.first,
-      p.last,
-      p.offense ?? p.offensePos,
-      p.defense ?? p.defensePos,
-      p.special ?? p.specialPos,
-    );
-    for (const [k, st] of Object.entries(selections)) {
-      const parts = k.split('|');
-      if (parts.length >= 6) {
-        const candidatePk = getCutPartialKey(parts[0], parts[1], parts[3], parts[4], parts[5]);
-        if (candidatePk === pk) {
-          return st === 'protected' || st === 'pullback' ? st : null;
-        }
-      }
-    }
     return null;
   }
   return resolvePlayerCutStatus(p, selections);
@@ -529,7 +486,6 @@ export function validateAndApplyCutToggle({
   playerIdentity,
   targetStatus,
   lockedIdentities,
-  allowLockedOverrides = false,
 }: {
   roster: CutRosterPlayer[];
   selections: Record<string, CutStatus>;
@@ -538,71 +494,20 @@ export function validateAndApplyCutToggle({
   playerIdentity: string;
   targetStatus: CutStatus;
   lockedIdentities?: Set<string> | null;
-  allowLockedOverrides?: boolean;
 }):
-  | { ok: true; nextSelections: Record<string, CutStatus>; nextStatus: CutStatus | null }
+  | { ok: true; nextSelections: Record<string, CutStatus>; nextStatus: CutStatus }
   | { ok: false; error: string } {
   const canonicalTarget = playerIdentity.trim().toLowerCase();
   const toggledPlayer = roster.find((p) => getCutPlayerIdentity(p) === canonicalTarget);
-  const lockOptions: CutLockOptions = { lockedIdentities, allowLockedOverrides };
+  const lockOptions: CutLockOptions = { lockedIdentities };
   const isLocked = toggledPlayer
     ? isPlayerCutLocked(toggledPlayer, lockedIdentities)
     : isPlayerCutLocked({ identity: canonicalTarget }, lockedIdentities);
 
-  if (isLocked && !allowLockedOverrides) {
+  if (isLocked) {
     return {
       ok: false,
-      error: 'Injury pickups after the FA deadline return to Free Agency when healed and cannot be marked.',
-    };
-  }
-
-  if (isLocked && allowLockedOverrides) {
-    const existingOverride =
-      canonicalTarget in selections && (selections[canonicalTarget] === 'protected' || selections[canonicalTarget] === 'pullback')
-        ? selections[canonicalTarget]
-        : null;
-
-    // Clicking 'cut' or re-clicking active override clears back to unmarked/omitted
-    if (targetStatus === 'cut' || existingOverride === targetStatus) {
-      if (!(canonicalTarget in selections)) {
-        return { ok: true, nextSelections: selections, nextStatus: null };
-      }
-      const nextSelections = { ...selections };
-      delete nextSelections[canonicalTarget];
-      return { ok: true, nextSelections, nextStatus: null };
-    }
-
-    if (isQbPlayer(toggledPlayer)) {
-      let otherKeptQBs = 0;
-      for (const p of roster) {
-        const pid = getCutPlayerIdentity(p);
-        if (pid === canonicalTarget) continue;
-        if (!isQbPlayer(p)) continue;
-        const st = resolveEffectiveCutStatus(p, selections, lockOptions);
-        if (st === 'protected' || st === 'pullback') otherKeptQBs++;
-      }
-      for (const o of orphanedPlayers) {
-        if ((o.status === 'protected' || o.status === 'pullback') && isQbIdentity(o.id)) {
-          otherKeptQBs++;
-        }
-      }
-      if (otherKeptQBs >= 2) {
-        return { ok: false, error: 'You can only keep a maximum of 2 QBs.' };
-      }
-    }
-
-    const counts = countCutSelections(roster, selections, orphanedPlayers, lockOptions);
-    if (targetStatus === 'protected' && existingOverride !== 'protected' && counts.protected >= config.protectedLimit) {
-      return { ok: false, error: `Limit ${config.protectedLimit} Protected players reached.` };
-    }
-    if (targetStatus === 'pullback' && existingOverride !== 'pullback' && counts.pullback >= config.pullbackLimit) {
-      return { ok: false, error: `Limit ${config.pullbackLimit} Pullback players reached.` };
-    }
-
-    return {
-      ok: true,
-      nextSelections: { ...selections, [canonicalTarget]: targetStatus },
-      nextStatus: targetStatus,
+      error: 'Injury pickups are locked at Release and must be returned to Free Agency when healed.',
     };
   }
 

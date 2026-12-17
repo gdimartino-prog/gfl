@@ -57,7 +57,6 @@ export function CutStatusToggle({
   playerName,
   compact = false,
   isInjuryLocked = false,
-  allowOverride = false,
   onSelect,
 }: {
   status: CutStatus | null;
@@ -65,34 +64,53 @@ export function CutStatusToggle({
   playerName: string;
   compact?: boolean;
   isInjuryLocked?: boolean;
-  allowOverride?: boolean;
   onSelect: (next: CutStatus) => void;
 }) {
-  if (isInjuryLocked && (!canEdit || !allowOverride)) {
-    if (status === 'protected' || status === 'pullback') {
-      const meta = STATUS_BADGE_MAP[status];
-      return (
-        <span
-          className={`inline-flex items-center gap-1 rounded-lg border font-black uppercase tracking-wider whitespace-nowrap ${meta.cls} ${
-            compact ? 'px-2.5 py-1 text-[10px]' : 'px-3 py-2 text-[10px] w-full justify-center'
-          }`}
-          title={`Commissioner override: ${meta.label} (post-deadline injury pickup)`}
-        >
-          <Lock size={compact ? 11 : 12} aria-hidden="true" />
-          {compact ? `${meta.short} · OVR` : `${meta.label} · Override`}
-        </span>
-      );
-    }
+  if (isInjuryLocked) {
+    const lockTitle = 'Injury pickup — locked at Release and must be returned to Free Agency when healed';
     return (
-      <span
-        className={`inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 font-black uppercase tracking-wider whitespace-nowrap ${
-          compact ? 'px-2.5 py-1 text-[10px]' : 'px-3 py-2 text-[10px] w-full justify-center'
-        }`}
-        title="Picked up for injury after the FA deadline — returns to Free Agency when healed and cannot be marked"
-      >
-        <Lock size={compact ? 11 : 12} aria-hidden="true" />
-        {compact ? 'Injury · FA' : 'Injury Pickup — Returns to FA'}
-      </span>
+      <div className={compact ? 'inline-flex items-center gap-1' : 'flex flex-col gap-1.5 w-full'}>
+        {!compact && (
+          <span
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-teal-200 bg-teal-50 text-teal-800 text-[9px] font-black uppercase tracking-wider whitespace-nowrap self-start"
+            title={lockTitle}
+          >
+            <Lock size={10} aria-hidden="true" />
+            Injury Pickup — Returns to FA
+          </span>
+        )}
+        <div
+          role="group"
+          aria-label={`Cut status for ${playerName} (locked at Release)`}
+          className={compact ? 'inline-flex items-center gap-1' : 'flex items-center gap-1.5 w-full'}
+        >
+          {TOGGLE_OPTIONS.map((opt) => {
+            const isCutBtn = opt.value === 'cut';
+            const sizeCls = compact
+              ? 'px-2.5 py-1.5 min-h-11 md:min-h-8 rounded-lg text-[10px]'
+              : 'flex-1 py-2 px-3 min-h-11 sm:min-h-9 rounded-xl text-[10px]';
+            const stateCls = isCutBtn
+              ? 'bg-red-600/85 text-white border-red-600 shadow-sm cursor-not-allowed'
+              : 'bg-slate-100 text-slate-400 border-slate-200 opacity-45 cursor-not-allowed';
+            const label = compact ? opt.compactLabel : opt.fullLabel;
+
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                disabled
+                aria-pressed={isCutBtn}
+                aria-label={`${label} ${playerName} (locked at Release)`}
+                title={lockTitle}
+                className={`${sizeCls} ${stateCls} border font-black uppercase tracking-wider whitespace-nowrap inline-flex items-center justify-center gap-1`}
+              >
+                {isCutBtn && <Lock size={compact ? 10 : 11} aria-hidden="true" />}
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
     );
   }
 
@@ -108,60 +126,38 @@ export function CutStatusToggle({
     );
   }
 
-  const effectiveStatus = isInjuryLocked ? status : (status ?? 'cut');
+  const effectiveStatus = status ?? 'cut';
 
   return (
-    <div className={compact ? 'inline-flex items-center gap-1.5' : 'flex flex-col gap-1.5 w-full'}>
-      {isInjuryLocked && (
-        <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-teal-200 bg-teal-50 text-teal-800 text-[9px] font-black uppercase tracking-wider whitespace-nowrap self-start"
-          title="Post-deadline injury pickup — locked for coaches; Commissioner override enabled"
-        >
-          <Lock size={10} aria-hidden="true" />
-          {compact ? 'Inj Override' : 'Injury Pickup (Override)'}
-        </span>
-      )}
-      <div
-        role="group"
-        aria-label={`Cut status for ${playerName}`}
-        className={compact ? 'inline-flex items-center gap-1' : 'flex items-center gap-1.5 w-full'}
-      >
-        {TOGGLE_OPTIONS.map((opt) => {
-          const active = effectiveStatus === opt.value;
-          const isClearNoOp = opt.value === 'cut' && isInjuryLocked && effectiveStatus === null;
-          const sizeCls = compact
-            ? 'px-2.5 py-1.5 min-h-11 md:min-h-8 rounded-lg text-[10px]'
-            : 'flex-1 py-2 px-3 min-h-11 sm:min-h-9 rounded-xl text-[10px]';
-          const stateCls = active
-            ? opt.activeCls
-            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:text-slate-900';
-          const label =
-            opt.value === 'cut' && isInjuryLocked
-              ? 'Clear'
-              : compact
-                ? opt.compactLabel
-                : opt.fullLabel;
-          const ariaLabel =
-            opt.value === 'cut' && isInjuryLocked
-              ? `Clear override for ${playerName}`
-              : `${label} ${playerName}`;
+    <div
+      role="group"
+      aria-label={`Cut status for ${playerName}`}
+      className={compact ? 'inline-flex items-center gap-1' : 'flex items-center gap-1.5 w-full'}
+    >
+      {TOGGLE_OPTIONS.map((opt) => {
+        const active = effectiveStatus === opt.value;
+        const sizeCls = compact
+          ? 'px-2.5 py-1.5 min-h-11 md:min-h-8 rounded-lg text-[10px]'
+          : 'flex-1 py-2 px-3 min-h-11 sm:min-h-9 rounded-xl text-[10px]';
+        const stateCls = active
+          ? opt.activeCls
+          : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:text-slate-900';
+        const label = compact ? opt.compactLabel : opt.fullLabel;
 
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              disabled={isClearNoOp}
-              aria-pressed={active}
-              aria-label={ariaLabel}
-              title={opt.value === 'cut' && isInjuryLocked ? 'Clear override (returns to FA)' : opt.fullLabel}
-              onClick={() => onSelect(opt.value)}
-              className={`${sizeCls} ${stateCls} border font-black uppercase tracking-wider whitespace-nowrap transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            aria-pressed={active}
+            aria-label={`${label} ${playerName}`}
+            title={opt.fullLabel}
+            onClick={() => onSelect(opt.value)}
+            className={`${sizeCls} ${stateCls} border font-black uppercase tracking-wider whitespace-nowrap transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}
+          >
+            {label}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -266,7 +262,7 @@ export function CutsSummaryBar({
           </div>
           {lockedCount > 0 && (
             <span
-              title="Players picked up for injury after the FA deadline return to Free Agency when healed and cannot be marked"
+              title="Injury pickups are locked at Release and must be returned to Free Agency when healed"
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider ${
                 isDark
                   ? 'bg-teal-500/15 text-teal-300 border-teal-500/30'

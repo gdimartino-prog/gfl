@@ -438,11 +438,8 @@ function RosterContent() {
               ? cutsJson.lockedInjuryPickups.map((s: string) => String(s).trim().toLowerCase()).filter(Boolean)
               : [],
           );
-          const resolvedPrivileged =
-            typeof cutsJson?.isPrivileged === 'boolean' ? cutsJson.isPrivileged : jwtIsCommissioner;
           const mergedCuts = mergeCutsWithRoster(data.roster, cutsJson?.selections || {}, {
             lockedIdentities: lockedSet,
-            allowLockedOverrides: resolvedPrivileged,
           });
           setServerIsPrivileged(typeof cutsJson?.isPrivileged === 'boolean' ? cutsJson.isPrivileged : null);
           setLockedInjuryPickups(lockedSet);
@@ -466,7 +463,7 @@ function RosterContent() {
     };
 
     void loadCuts();
-  }, [status, showCutsControls, data, selectedTeam, cutsConfig.cutsYear, jwtIsCommissioner]);
+  }, [status, showCutsControls, data, selectedTeam, cutsConfig.cutsYear]);
 
   useEffect(() => {
     if (activeTab !== 'HISTORY' || status !== 'authenticated' || !selectedTeam) return;
@@ -590,8 +587,7 @@ function RosterContent() {
 
   const lockOptions = useMemo(() => ({
     lockedIdentities: lockedInjuryPickups,
-    allowLockedOverrides: isCommissioner,
-  }), [lockedInjuryPickups, isCommissioner]);
+  }), [lockedInjuryPickups]);
 
   const cutCounts = useMemo(
     () => countCutSelections(data?.roster || [], cutSelections, orphanedCuts, lockOptions),
@@ -613,7 +609,6 @@ function RosterContent() {
       playerIdentity,
       targetStatus,
       lockedIdentities: lockedInjuryPickups,
-      allowLockedOverrides: isCommissioner,
     });
     if (!res.ok) {
       showToast(res.error, 'error');
@@ -637,7 +632,7 @@ function RosterContent() {
       saveTimerRef.current = null;
       void flushPendingSave(pending, { isCurrentTeam: true });
     }, 1200);
-  }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, lockedInjuryPickups, isCommissioner, lockOptions, selectedTeam, showToast, flushPendingSave]);
+  }, [canEditCuts, data?.roster, cutsConfig, cutSelections, orphanedCuts, lockedInjuryPickups, lockOptions, selectedTeam, showToast, flushPendingSave]);
 
   const showActiveCuts = showCutsControls && cutsLoaded;
 
@@ -669,7 +664,6 @@ function RosterContent() {
       selections: cutSelections,
       lockedIdentities: lockedInjuryPickups,
       lockedCount: lockedRosterCount,
-      isCommissioner,
       statusFilter: cutStatusFilter,
       onStatusFilterChange: setCutStatusFilter,
       canEdit: canEditCuts,
@@ -677,7 +671,7 @@ function RosterContent() {
       saveState: cutsSaveState,
       onToggle: handleCutToggle,
     };
-  }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, lockedInjuryPickups, lockedRosterCount, isCommissioner, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
+  }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, lockedInjuryPickups, lockedRosterCount, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
 
   const recentForm = useMemo(() => {
     if (!data?.schedule || !data?.stats?.currentYear || !data?.coachContact) return [];
@@ -1065,8 +1059,8 @@ function RosterContent() {
       {data && activeTab === 'ROSTER' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
           <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
-             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           <div className="lg:col-span-4 space-y-10">
@@ -1104,7 +1098,7 @@ function RosterContent() {
               </div>
             </div>
 
-            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} isCommissioner={isCommissioner} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
           </div>
 
           {/* TACTICAL DEPTH CHART (Full Width Bottom) */}
@@ -1274,7 +1268,6 @@ function RosterSection({
   showCuts,
   cutSelections,
   lockedInjuryPickups,
-  isCommissioner,
   canEditCuts,
   onToggleCut,
 }: {
@@ -1290,7 +1283,6 @@ function RosterSection({
   showCuts: boolean;
   cutSelections: Record<string, CutStatus>;
   lockedInjuryPickups: Set<string>;
-  isCommissioner: boolean;
   canEditCuts: boolean;
   onToggleCut: (playerIdentity: string, status: CutStatus) => void;
 }) {
@@ -1322,7 +1314,6 @@ function RosterSection({
           const isLocked = showCuts && isPlayerCutLocked(p, lockedInjuryPickups);
           const cutStatus = resolveEffectiveCutStatus(p, cutSelections, {
             lockedIdentities: lockedInjuryPickups,
-            allowLockedOverrides: isCommissioner,
           });
           return (
             <div key={p.identity || i} className="group flex flex-col gap-3 p-5 hover:bg-slate-50 transition-all">
@@ -1342,7 +1333,7 @@ function RosterSection({
                     <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 min-w-0 flex items-center gap-2">
                       <span className="truncate">{p.name}</span>
                       {p.isIR && <span className="shrink-0 text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
-                      {isLocked && <span title="Picked up for injury after the FA deadline — returns to Free Agency when healed" className="shrink-0 text-[9px] font-black bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md border border-teal-200 not-italic tracking-widest">INJ</span>}
+                      {isLocked && <span title="Injury pickup — locked at Release and must be returned to Free Agency when healed" className="shrink-0 text-[9px] font-black bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md border border-teal-200 not-italic tracking-widest">INJ</span>}
                     </a>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Age {p.core?.age || p.age || '??'}</span>
@@ -1401,7 +1392,6 @@ function RosterSection({
                     canEdit={canEditCuts}
                     playerName={p.name || ''}
                     isInjuryLocked={isLocked}
-                    allowOverride={isCommissioner}
                     onSelect={(next) => onToggleCut(cutId, next)}
                   />
                 </div>
