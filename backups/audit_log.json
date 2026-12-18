@@ -25063,5 +25063,32 @@
     "team": "System",
     "action": "LOGIN",
     "details": "Superuser accessed Front Office"
+  },
+  {
+    "id": 2786,
+    "leagueId": 1,
+    "timestamp": "2026-12-18T02:51:04.617Z",
+    "coach": "Naz Kikta",
+    "team": "LE",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2787,
+    "leagueId": 1,
+    "timestamp": "2026-12-18T05:00:16.221Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (64d 18h remaining)"
+  },
+  {
+    "id": 2788,
+    "leagueId": 1,
+    "timestamp": "2026-12-18T05:00:16.715Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 64d 18h remaining\n\n*Pending:* Pyongyang, Amalfi, LBI, Satriale, LE, Tampa, Newark Bay, Jefferson, Las Vegas, Urban, Tetbury, Kigali\n\n🔗 https://afl.gddevco.com\n/cuts"
   }
 ]
