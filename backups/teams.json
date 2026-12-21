@@ -20,6 +20,16 @@
     "status": "Inactive"
   },
   {
+    "id": 45,
+    "leagueId": 1,
+    "name": "Fur Peace",
+    "coach": "Jack Wyville",
+    "teamshort": "FPR",
+    "nickname": "Ranchers",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
     "id": 82,
     "leagueId": 2,
     "name": "Las Vegas",
@@ -110,16 +120,6 @@
     "status": "active"
   },
   {
-    "id": 54,
-    "leagueId": 1,
-    "name": "Tampa",
-    "coach": "Bill Kobus",
-    "teamshort": "TC",
-    "nickname": "Cockatoos",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
     "id": 51,
     "leagueId": 1,
     "name": "Newark Bay",
@@ -166,16 +166,6 @@
     "coach": "John Yurchak",
     "teamshort": "UF",
     "nickname": "FUBAR Giants",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 45,
-    "leagueId": 1,
-    "name": "Fur Peace",
-    "coach": "Jack Wyville",
-    "teamshort": "FPR",
-    "nickname": "Ranchers",
     "isCommissioner": false,
     "status": "active"
   },
@@ -236,6 +226,16 @@
     "coach": "Bob Glade",
     "teamshort": "CK",
     "nickname": "Kings",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
+    "id": 54,
+    "leagueId": 1,
+    "name": "Tampa",
+    "coach": "Bill Kobus",
+    "teamshort": "TC",
+    "nickname": "Cockatoos",
     "isCommissioner": false,
     "status": "active"
   },

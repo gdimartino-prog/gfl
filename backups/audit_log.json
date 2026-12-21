@@ -25117,5 +25117,311 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 13 (2026)*\n----------------------------------\n\n*WEEK 13*\n❌ Amalfi @ Vico - 🚨 PAST DUE\n❌ Crimson @ Tampa - 🚨 PAST DUE\n🏈 LBI @ LE - Final: 10-21\n🏈 Old Bridge @ Fur Peace - Final: 21-33\n❌ Jefferson @ Kigali - 🚨 PAST DUE\n❌ Tetbury @ DC - 🚨 PAST DUE\n🏈 Newark Bay @ Carol"
+  },
+  {
+    "id": 2792,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:00:49.518Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "DIRECT_EMAIL_SENT",
+    "details": "Password reset for TC"
+  },
+  {
+    "id": 2793,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:00:49.531Z",
+    "coach": "Bill Kobus",
+    "team": "Tampa",
+    "action": "PASSWORD_RESET_REQUESTED",
+    "details": "Self-service reset link issued for TC"
+  },
+  {
+    "id": 2794,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:01:14.037Z",
+    "coach": "Bill Kobus",
+    "team": "Tampa",
+    "action": "PASSWORD_RESET_COMPLETED",
+    "details": "Password reset via self-service link (TC)"
+  },
+  {
+    "id": 2795,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:01:52.816Z",
+    "coach": "Bill Kobus",
+    "team": "Tampa",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2796,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:30:03.280Z",
+    "coach": "Bill Kobus",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "WR/PR - Calvin Austin III for injury to WR - Drake London in week 13 for 5 weeks"
+  },
+  {
+    "id": 2797,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:30:03.421Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Tampa (WR/PR) · Dec 20, 12:30 PM"
+  },
+  {
+    "id": 2798,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:30:07.091Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Tampa:*\n• WR/PR - Calvin Austin III for injury to WR - Drake London in week 13 for 5 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2799,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T17:41:51.204Z",
+    "coach": "Bill Kobus",
+    "team": "TC",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded TAMPA.COA"
+  },
+  {
+    "id": 2800,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T18:28:12.510Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1337 marked On Team"
+  },
+  {
+    "id": 2801,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T18:29:39.420Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_EDIT",
+    "details": "Transaction #1335 updated"
+  },
+  {
+    "id": 2802,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T18:31:12.996Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (2 updated, 0 inserted, 151 unchanged), standings (4 updated, 14 unchanged)"
+  },
+  {
+    "id": 2803,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T18:31:16.765Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2804,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T18:31:16.771Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2805,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T23:13:00.409Z",
+    "coach": "Bill Kobus",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DL - Zach Harrison for injury to DT - T'Vondre Sweat in week 13 for 5 weeks"
+  },
+  {
+    "id": 2806,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T23:13:00.511Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Tampa (DL) · Dec 20, 6:13 PM"
+  },
+  {
+    "id": 2807,
+    "leagueId": 1,
+    "timestamp": "2026-12-20T23:13:01.385Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Tampa:*\n• DL - Zach Harrison for injury to DT - T'Vondre Sweat in week 13 for 5 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2808,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T03:02:09.926Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #640 marked Done"
+  },
+  {
+    "id": 2809,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T03:03:16.817Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1338 marked On Team"
+  },
+  {
+    "id": 2810,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T03:04:09.745Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2811,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T03:04:13.457Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2812,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T03:04:13.475Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2813,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T05:00:17.324Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (61d 18h remaining)"
+  },
+  {
+    "id": 2814,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T05:00:17.869Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 61d 18h remaining\n\n*Pending:* Pyongyang, Amalfi, LBI, Satriale, LE, Newark Bay, Jefferson, Las Vegas, Urban, Tetbury, Kigali, Tampa\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2815,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:10:54.320Z",
+    "coach": "Jack Wyville",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "RB/KR - Raheem Mostert for injury to RB - Josh Jacobs in week 12 for 1 weeks"
+  },
+  {
+    "id": 2816,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:10:54.425Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Fur Peace (RB/KR) · Dec 21, 2:10 AM"
+  },
+  {
+    "id": 2817,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:10:54.937Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Fur Peace:*\n• RB/KR - Raheem Mostert for injury to RB - Josh Jacobs in week 12 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2818,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:11:55.501Z",
+    "coach": "Jack Wyville",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "CB - Chau Smith-Wade for injury to CB - James Pierre in week 12 for 1 weeks"
+  },
+  {
+    "id": 2819,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:11:55.557Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Fur Peace (CB) · Dec 21, 2:11 AM"
+  },
+  {
+    "id": 2820,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:11:56.015Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Fur Peace:*\n• CB - Chau Smith-Wade for injury to CB - James Pierre in week 12 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2821,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T07:13:39.253Z",
+    "coach": "Jack Wyville",
+    "team": "FPR",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded FUR_PEACE.COA"
+  },
+  {
+    "id": 2822,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T13:00:18.607Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 13"
+  },
+  {
+    "id": 2823,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T13:00:19.390Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 13 (2026)*\n----------------------------------\n\n*WEEK 13*\n❌ Amalfi @ Vico - 🚨 PAST DUE\n🏈 Crimson @ Tampa - Final: 16-10\n🏈 LBI @ LE - Final: 10-21\n🏈 Old Bridge @ Fur Peace - Final: 21-33\n❌ Jefferson @ Kigali - 🚨 PAST DUE\n❌ Tetbury @ DC - 🚨 PAST DUE\n🏈 Newark Bay @ Car"
+  },
+  {
+    "id": 2824,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T13:40:55.789Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1339 marked On Team"
+  },
+  {
+    "id": 2825,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T13:41:04.402Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1340 marked On Team"
   }
 ]

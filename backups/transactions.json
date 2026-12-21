@@ -2422,6 +2422,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1338,
+    "leagueId": 1,
+    "date": "2026-12-20T23:13:00.370Z",
+    "type": "INJURY PICKUP",
+    "description": "DL - Zach Harrison for injury to DT - T'Vondre Sweat in week 13 for 5 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Tampa",
+    "owner": "Bill Kobus",
+    "status": "On Team",
+    "weekBack": 18,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-20T23:13:00.314Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1015,
     "leagueId": 2,
     "date": "2026-11-14T02:04:36.625Z",
@@ -5000,6 +5019,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1340,
+    "leagueId": 1,
+    "date": "2026-12-21T07:11:55.484Z",
+    "type": "INJURY PICKUP",
+    "description": "CB - Chau Smith-Wade for injury to CB - James Pierre in week 12 for 1 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Fur Peace",
+    "owner": "Jack Wyville",
+    "status": "On Team",
+    "weekBack": 13,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-21T07:11:55.469Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1029,
     "leagueId": 2,
     "date": "2026-11-09T23:43:18.756Z",
@@ -5415,25 +5453,6 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-10-01T23:08:29.753Z",
-    "touch_id": "VV"
-  },
-  {
-    "id": 640,
-    "leagueId": 1,
-    "date": "2026-10-25T14:15:11.221Z",
-    "type": "INJURY PICKUP",
-    "description": "T - Jonah Williams for injury to T - Trent Brown in week 6 for 6 weeks",
-    "fromTeam": "FA",
-    "toTeam": "Tampa",
-    "owner": "Bill Kobus",
-    "status": "On Team",
-    "weekBack": 12,
-    "season": 2026,
-    "fee": 0,
-    "emailStatus": null,
-    "pickIds": null,
-    "conditionalDetails": null,
-    "touch_dt": "2026-10-25T14:15:11.183Z",
     "touch_id": "VV"
   },
   {
@@ -5874,6 +5893,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1339,
+    "leagueId": 1,
+    "date": "2026-12-21T07:10:54.279Z",
+    "type": "INJURY PICKUP",
+    "description": "RB/KR - Raheem Mostert for injury to RB - Josh Jacobs in week 12 for 1 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Fur Peace",
+    "owner": "Jack Wyville",
+    "status": "On Team",
+    "weekBack": 13,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-21T07:10:54.237Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1327,
     "leagueId": 1,
     "date": "2026-12-14T23:16:16.043Z",
@@ -5890,6 +5928,25 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-12-14T23:16:16.013Z",
+    "touch_id": "VV"
+  },
+  {
+    "id": 640,
+    "leagueId": 1,
+    "date": "2026-10-25T14:15:11.221Z",
+    "type": "INJURY PICKUP",
+    "description": "T - Jonah Williams for injury to T - Trent Brown in week 6 for 6 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Tampa",
+    "owner": "Bill Kobus",
+    "status": "Done",
+    "weekBack": 12,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-10-25T14:15:11.183Z",
     "touch_id": "VV"
   },
   {
@@ -10694,7 +10751,7 @@
     "toTeam": "Kigali",
     "owner": "Bill Matsikoudis",
     "status": "On Team",
-    "weekBack": 13,
+    "weekBack": 14,
     "season": 2026,
     "fee": 0,
     "emailStatus": null,
@@ -12374,5 +12431,24 @@
     "conditionalDetails": null,
     "touch_dt": "2026-12-05T14:17:39.641Z",
     "touch_id": "seed-demo"
+  },
+  {
+    "id": 1337,
+    "leagueId": 1,
+    "date": "2026-12-20T17:30:03.216Z",
+    "type": "INJURY PICKUP",
+    "description": "WR/PR - Calvin Austin III for injury to WR - Drake London in week 13 for 5 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Tampa",
+    "owner": "Bill Kobus",
+    "status": "On Team",
+    "weekBack": 18,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-20T17:30:03.165Z",
+    "touch_id": "VV"
   }
 ]

@@ -12649,19 +12649,6 @@
     "touch_id": "maintenance"
   },
   {
-    "id": 1490,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "13",
-    "homeTeamId": 54,
-    "awayTeamId": 43,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.778Z",
-    "touch_id": "maintenance"
-  },
-  {
     "id": 1493,
     "leagueId": 1,
     "year": 2026,
@@ -13663,17 +13650,17 @@
     "touch_id": "George Di Martino"
   },
   {
-    "id": 1497,
+    "id": 1490,
     "leagueId": 1,
     "year": 2026,
     "week": "13",
-    "homeTeamId": 57,
-    "awayTeamId": 59,
-    "home_score": null,
-    "away_score": null,
+    "homeTeamId": 54,
+    "awayTeamId": 43,
+    "home_score": 10,
+    "away_score": 16,
     "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.863Z",
-    "touch_id": "maintenance"
+    "touch_dt": "2026-12-21T03:04:09.679Z",
+    "touch_id": "George Di Martino"
   },
   {
     "id": 1498,
@@ -13699,19 +13686,6 @@
     "away_score": null,
     "is_bye": false,
     "touch_dt": "2026-05-06T14:16:49.883Z",
-    "touch_id": "maintenance"
-  },
-  {
-    "id": 1500,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "14",
-    "homeTeamId": 52,
-    "awayTeamId": 47,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.895Z",
     "touch_id": "maintenance"
   },
   {
@@ -14362,6 +14336,32 @@
     "away_score": 19,
     "is_bye": false,
     "touch_dt": "2026-12-18T12:52:40.704Z",
+    "touch_id": "George Di Martino"
+  },
+  {
+    "id": 1497,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "13",
+    "homeTeamId": 57,
+    "awayTeamId": 59,
+    "home_score": 30,
+    "away_score": 17,
+    "is_bye": false,
+    "touch_dt": "2026-12-20T18:31:12.938Z",
+    "touch_id": "George Di Martino"
+  },
+  {
+    "id": 1500,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "14",
+    "homeTeamId": 52,
+    "awayTeamId": 47,
+    "home_score": 40,
+    "away_score": 7,
+    "is_bye": false,
+    "touch_dt": "2026-12-20T18:31:12.938Z",
     "touch_id": "George Di Martino"
   },
   {
