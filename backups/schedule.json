@@ -12636,19 +12636,6 @@
     "touch_id": "George Di Martino"
   },
   {
-    "id": 1489,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "13",
-    "homeTeamId": 58,
-    "awayTeamId": 41,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.767Z",
-    "touch_id": "maintenance"
-  },
-  {
     "id": 1493,
     "leagueId": 1,
     "year": 2026,
@@ -13663,6 +13650,19 @@
     "touch_id": "George Di Martino"
   },
   {
+    "id": 1489,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "13",
+    "homeTeamId": 58,
+    "awayTeamId": 41,
+    "home_score": 17,
+    "away_score": 38,
+    "is_bye": false,
+    "touch_dt": "2026-12-22T01:03:26.647Z",
+    "touch_id": "George Di Martino"
+  },
+  {
     "id": 1498,
     "leagueId": 1,
     "year": 2026,
@@ -13686,19 +13686,6 @@
     "away_score": null,
     "is_bye": false,
     "touch_dt": "2026-05-06T14:16:49.883Z",
-    "touch_id": "maintenance"
-  },
-  {
-    "id": 1501,
-    "leagueId": 1,
-    "year": 2026,
-    "week": "14",
-    "homeTeamId": 59,
-    "awayTeamId": 45,
-    "home_score": null,
-    "away_score": null,
-    "is_bye": false,
-    "touch_dt": "2026-05-06T14:16:49.907Z",
     "touch_id": "maintenance"
   },
   {
@@ -14362,6 +14349,19 @@
     "away_score": 7,
     "is_bye": false,
     "touch_dt": "2026-12-20T18:31:12.938Z",
+    "touch_id": "George Di Martino"
+  },
+  {
+    "id": 1501,
+    "leagueId": 1,
+    "year": 2026,
+    "week": "14",
+    "homeTeamId": 59,
+    "awayTeamId": 45,
+    "home_score": 28,
+    "away_score": 45,
+    "is_bye": false,
+    "touch_dt": "2026-12-22T01:03:26.647Z",
     "touch_id": "George Di Martino"
   },
   {

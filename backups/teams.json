@@ -90,6 +90,16 @@
     "status": "active"
   },
   {
+    "id": 55,
+    "leagueId": 1,
+    "name": "Tetbury",
+    "coach": "Mike Fullen",
+    "teamshort": "TT",
+    "nickname": "Titans",
+    "isCommissioner": false,
+    "status": "active"
+  },
+  {
     "id": 89,
     "leagueId": 2,
     "name": "Tampa",
@@ -166,16 +176,6 @@
     "coach": "John Yurchak",
     "teamshort": "UF",
     "nickname": "FUBAR Giants",
-    "isCommissioner": false,
-    "status": "active"
-  },
-  {
-    "id": 55,
-    "leagueId": 1,
-    "name": "Tetbury",
-    "coach": "Mike Fullen",
-    "teamshort": "TT",
-    "nickname": "Titans",
     "isCommissioner": false,
     "status": "active"
   },

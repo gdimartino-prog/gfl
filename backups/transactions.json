@@ -6733,6 +6733,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1341,
+    "leagueId": 1,
+    "date": "2026-12-22T03:46:49.061Z",
+    "type": "INJURY PICKUP",
+    "description": "DL - Tershawn Wharton for injury to DT - Maliek Collins in week 13 for 5 weeks",
+    "fromTeam": "FA",
+    "toTeam": "DC",
+    "owner": "Alex Matsikoudis",
+    "status": "Pending",
+    "weekBack": 18,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-22T03:46:49.028Z",
+    "touch_id": "Alex Matsikoudis"
+  },
+  {
     "id": 1058,
     "leagueId": 2,
     "date": "2026-10-24T03:36:13.714Z",

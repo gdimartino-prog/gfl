@@ -25423,5 +25423,383 @@
     "team": "VV",
     "action": "TRANSACTION_STATUS",
     "details": "Transaction #1340 marked On Team"
+  },
+  {
+    "id": 2826,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:29.887Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2827,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:32.267Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 2 protected, 0 pullback"
+  },
+  {
+    "id": 2828,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:39.021Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 2829,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:44.637Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 5 protected, 0 pullback"
+  },
+  {
+    "id": 2830,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:48.694Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 6 protected, 0 pullback"
+  },
+  {
+    "id": 2831,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:48:51.369Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 7 protected, 0 pullback"
+  },
+  {
+    "id": 2832,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:02.063Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 13 protected, 0 pullback"
+  },
+  {
+    "id": 2833,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:11.216Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 15 protected, 0 pullback"
+  },
+  {
+    "id": 2834,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:17.249Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 17 protected, 0 pullback"
+  },
+  {
+    "id": 2835,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:19.878Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 0 pullback"
+  },
+  {
+    "id": 2836,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:27.246Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 19 protected, 0 pullback"
+  },
+  {
+    "id": 2837,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:49:48.063Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 19 protected, 1 pullback"
+  },
+  {
+    "id": 2838,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:50:06.697Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 20 protected, 1 pullback"
+  },
+  {
+    "id": 2839,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:50:39.891Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 1 pullback"
+  },
+  {
+    "id": 2840,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:50:42.342Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 23 protected, 1 pullback"
+  },
+  {
+    "id": 2841,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:51:33.321Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 24 protected, 1 pullback"
+  },
+  {
+    "id": 2842,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:51:43.557Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 1 pullback"
+  },
+  {
+    "id": 2843,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:53:29.098Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 26 protected, 1 pullback"
+  },
+  {
+    "id": 2844,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:53:44.189Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 27 protected, 1 pullback"
+  },
+  {
+    "id": 2845,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:54:08.791Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 1 pullback"
+  },
+  {
+    "id": 2853,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:57:23.719Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2846,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:54:43.043Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 1 pullback"
+  },
+  {
+    "id": 2847,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:55:30.789Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 2 pullback"
+  },
+  {
+    "id": 2848,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:55:53.430Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 3 pullback"
+  },
+  {
+    "id": 2849,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:55:57.540Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 4 pullback"
+  },
+  {
+    "id": 2850,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:56:18.963Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2851,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:56:38.831Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2852,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:56:52.161Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2854,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T22:58:36.272Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2855,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T23:00:08.122Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2856,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T23:08:54.917Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2857,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T23:11:38.225Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2858,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T23:11:50.216Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2859,
+    "leagueId": 1,
+    "timestamp": "2026-12-21T23:11:51.241Z",
+    "coach": "AFL",
+    "team": "AFL",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2860,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T01:03:26.723Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (2 updated, 0 inserted, 151 unchanged), standings (4 updated, 14 unchanged)"
+  },
+  {
+    "id": 2861,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T01:03:30.407Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2862,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T01:03:30.415Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2863,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T01:14:53.638Z",
+    "coach": "Mike Fullen",
+    "team": "TT",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded TETBURY.COA"
+  },
+  {
+    "id": 2864,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T03:46:49.094Z",
+    "coach": "Alex Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DL - Tershawn Wharton for injury to DT - Maliek Collins in week 13 for 5 weeks"
+  },
+  {
+    "id": 2865,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T03:46:49.166Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ DC (DL) · Dec 21, 10:46 PM"
+  },
+  {
+    "id": 2866,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T03:46:49.571Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ DC:*\n• DL - Tershawn Wharton for injury to DT - Maliek Collins in week 13 for 5 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2867,
+    "leagueId": 1,
+    "timestamp": "2026-12-22T07:30:02.602Z",
+    "coach": "Adrian Scherer",
+    "team": "Amalfi",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]
