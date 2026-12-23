@@ -25801,5 +25801,482 @@
     "team": "Amalfi",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2868,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T03:58:23.534Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (2 updated, 0 inserted, 151 unchanged), standings (4 updated, 14 unchanged)"
+  },
+  {
+    "id": 2869,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T03:58:27.350Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2213 players."
+  },
+  {
+    "id": 2870,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T03:58:27.356Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 23 player(s) after APCF sync"
+  },
+  {
+    "id": 2871,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:51:24.048Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2872,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:51:26.806Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2873,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:51:29.117Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2874,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:52:55.440Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2875,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:53:02.742Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2876,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:56:54.482Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2877,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:58:31.204Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2878,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T04:58:33.783Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2879,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:01:59.644Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2880,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:02:07.849Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2881,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:02:50.433Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2882,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:04:06.506Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 6 pullback"
+  },
+  {
+    "id": 2883,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:04:10.924Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2884,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:06:33.202Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2885,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:06:36.050Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2886,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:06:42.091Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2887,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:08:15.317Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2888,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:08:32.225Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2889,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:08:39.480Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2890,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:09:04.118Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2891,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:09:09.006Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2892,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:10:34.241Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 8 pullback"
+  },
+  {
+    "id": 2893,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:11:04.768Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2894,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:11:22.421Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2895,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:11:31.875Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2896,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:11:33.174Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2897,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:13:40.440Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2898,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:13:51.055Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2899,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:15:23.255Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2900,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:15:37.151Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2901,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:15:42.179Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2902,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:15:49.641Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2903,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:16:51.462Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 5 pullback"
+  },
+  {
+    "id": 2904,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:16:54.410Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2905,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:17:36.211Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 5 pullback"
+  },
+  {
+    "id": 2906,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:19:58.249Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 6 pullback"
+  },
+  {
+    "id": 2907,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:20:03.682Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 6 pullback"
+  },
+  {
+    "id": 2908,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:20:30.129Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 5 pullback"
+  },
+  {
+    "id": 2909,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:20:41.431Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 4 pullback"
+  },
+  {
+    "id": 2910,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:20:57.083Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 5 pullback"
+  },
+  {
+    "id": 2911,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:11.448Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 6 pullback"
+  },
+  {
+    "id": 2912,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:19.137Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2913,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:22.190Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2914,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:42.913Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2915,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:46.663Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2916,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:21:59.051Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2917,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:22:03.400Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2918,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T05:22:06.367Z",
+    "coach": "OBG",
+    "team": "OBG",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2919,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T13:00:17.184Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
+    "id": 2920,
+    "leagueId": 1,
+    "timestamp": "2026-12-23T13:00:17.887Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n❌ Amalfi @ Tetbury - 🚨 PAST DUE\n❌ Crimson @ Jefferson - 🚨 PAST DUE\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n❌ DC @ Newark Bay - 🚨 PAST DUE\n❌ Vic"
   }
 ]
