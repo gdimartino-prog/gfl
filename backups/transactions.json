@@ -10666,6 +10666,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1342,
+    "leagueId": 1,
+    "date": "2026-12-25T03:40:47.762Z",
+    "type": "WAIVE",
+    "description": "RB/KR - Raheem Mostert",
+    "fromTeam": "Fur Peace",
+    "toTeam": "FA",
+    "owner": "Jack Wyville",
+    "status": "Pending",
+    "weekBack": null,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-25T03:40:47.723Z",
+    "touch_id": "Jack Wyville"
+  },
+  {
     "id": 1330,
     "leagueId": 1,
     "date": "2026-12-15T21:53:47.084Z",

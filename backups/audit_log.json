@@ -26305,5 +26305,68 @@
     "team": "Amalfi",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2924,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T03:40:47.799Z",
+    "coach": "Jack Wyville",
+    "team": "Fur Peace",
+    "action": "WAIVE",
+    "details": "RB/KR - Raheem Mostert"
+  },
+  {
+    "id": 2925,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T03:40:47.871Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Fur Peace ➔ FA (RB/KR) · Dec 24, 10:40 PM"
+  },
+  {
+    "id": 2926,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T03:40:48.309Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Fur Peace ➔ FA:*\n• RB/KR - Raheem Mostert\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2927,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T05:00:17.693Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (57d 18h remaining)"
+  },
+  {
+    "id": 2928,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T05:00:18.176Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 57d 18h remaining\n\n*Pending:* Pyongyang, LBI, Tetbury, Newark Bay, Satriale, LE, Jefferson, Las Vegas, Urban, Kigali, Tampa\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2929,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T13:00:18.297Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
+    "id": 2930,
+    "leagueId": 1,
+    "timestamp": "2026-12-25T13:00:19.061Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n❌ Amalfi @ Tetbury - 🚨 PAST DUE\n❌ Crimson @ Jefferson - 🚨 PAST DUE\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n❌ DC @ Newark Bay - 🚨 PAST DUE\n❌ Vic"
   }
 ]
