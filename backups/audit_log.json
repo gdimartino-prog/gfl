@@ -26368,5 +26368,122 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n❌ Amalfi @ Tetbury - 🚨 PAST DUE\n❌ Crimson @ Jefferson - 🚨 PAST DUE\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n❌ DC @ Newark Bay - 🚨 PAST DUE\n❌ Vic"
+  },
+  {
+    "id": 2931,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:03:18.321Z",
+    "coach": "Bill Kobus",
+    "team": "Tampa",
+    "action": "WAIVE",
+    "details": "QB - Mitch Trubisky"
+  },
+  {
+    "id": 2932,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:03:18.430Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Tampa ➔ FA (QB) · Dec 26, 2:03 PM"
+  },
+  {
+    "id": 2933,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:03:19.453Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Tampa ➔ FA:*\n• QB - Mitch Trubisky\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2934,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:09:19.242Z",
+    "coach": "Bill Kobus",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "S - Theo Jackson for injury to S - Jalen Thompson in week 14 for 2 weeks"
+  },
+  {
+    "id": 2935,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:09:19.323Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Tampa (S) · Dec 26, 2:09 PM"
+  },
+  {
+    "id": 2936,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:09:19.768Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Tampa:*\n• S - Theo Jackson for injury to S - Jalen Thompson in week 14 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2937,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:28:41.912Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1341 marked Done"
+  },
+  {
+    "id": 2938,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:29:01.332Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1342 marked Done"
+  },
+  {
+    "id": 2939,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:29:19.911Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1343 marked Done"
+  },
+  {
+    "id": 2940,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:29:46.627Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1344 marked On Team"
+  },
+  {
+    "id": 2941,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:29:50.971Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1341 marked On Team"
+  },
+  {
+    "id": 2942,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:30:05.301Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #685 marked Done"
+  },
+  {
+    "id": 2943,
+    "leagueId": 1,
+    "timestamp": "2026-12-26T19:30:24.356Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1339 marked Done"
   }
 ]

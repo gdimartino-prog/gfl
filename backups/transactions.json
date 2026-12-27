@@ -3724,6 +3724,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 685,
+    "leagueId": 1,
+    "date": "2026-11-20T12:50:50.006Z",
+    "type": "INJURY PICKUP",
+    "description": "QB - Mitch Trubisky for injury to QB - Lamar Jackson in week 9 for 3 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Tampa",
+    "owner": "Bill Kobus",
+    "status": "Done",
+    "weekBack": 12,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-11-20T12:50:49.952Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 570,
     "leagueId": 1,
     "date": "2026-09-28T21:57:42.115Z",
@@ -4218,25 +4237,6 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-11-11T04:21:04.390Z",
-    "touch_id": "VV"
-  },
-  {
-    "id": 685,
-    "leagueId": 1,
-    "date": "2026-11-20T12:50:50.006Z",
-    "type": "INJURY PICKUP",
-    "description": "QB - Mitch Trubisky for injury to QB - Lamar Jackson in week 9 for 3 weeks",
-    "fromTeam": "FA",
-    "toTeam": "Tampa",
-    "owner": "Bill Kobus",
-    "status": "On Team",
-    "weekBack": 12,
-    "season": 2026,
-    "fee": 0,
-    "emailStatus": null,
-    "pickIds": null,
-    "conditionalDetails": null,
-    "touch_dt": "2026-11-20T12:50:49.952Z",
     "touch_id": "VV"
   },
   {
@@ -5893,25 +5893,6 @@
     "touch_id": "VV"
   },
   {
-    "id": 1339,
-    "leagueId": 1,
-    "date": "2026-12-21T07:10:54.279Z",
-    "type": "INJURY PICKUP",
-    "description": "RB/KR - Raheem Mostert for injury to RB - Josh Jacobs in week 12 for 1 weeks",
-    "fromTeam": "FA",
-    "toTeam": "Fur Peace",
-    "owner": "Jack Wyville",
-    "status": "On Team",
-    "weekBack": 13,
-    "season": 2026,
-    "fee": 0,
-    "emailStatus": null,
-    "pickIds": null,
-    "conditionalDetails": null,
-    "touch_dt": "2026-12-21T07:10:54.237Z",
-    "touch_id": "VV"
-  },
-  {
     "id": 1327,
     "leagueId": 1,
     "date": "2026-12-14T23:16:16.043Z",
@@ -5947,6 +5928,25 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-10-25T14:15:11.183Z",
+    "touch_id": "VV"
+  },
+  {
+    "id": 1339,
+    "leagueId": 1,
+    "date": "2026-12-21T07:10:54.279Z",
+    "type": "INJURY PICKUP",
+    "description": "RB/KR - Raheem Mostert for injury to RB - Josh Jacobs in week 12 for 1 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Fur Peace",
+    "owner": "Jack Wyville",
+    "status": "Done",
+    "weekBack": 13,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-21T07:10:54.237Z",
     "touch_id": "VV"
   },
   {
@@ -6741,7 +6741,7 @@
     "fromTeam": "FA",
     "toTeam": "DC",
     "owner": "Alex Matsikoudis",
-    "status": "Pending",
+    "status": "On Team",
     "weekBack": 18,
     "season": 2026,
     "fee": 0,
@@ -6749,7 +6749,7 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-12-22T03:46:49.028Z",
-    "touch_id": "Alex Matsikoudis"
+    "touch_id": "VV"
   },
   {
     "id": 1058,
@@ -10674,7 +10674,7 @@
     "fromTeam": "Fur Peace",
     "toTeam": "FA",
     "owner": "Jack Wyville",
-    "status": "Pending",
+    "status": "Done",
     "weekBack": null,
     "season": 2026,
     "fee": 0,
@@ -10682,7 +10682,7 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-12-25T03:40:47.723Z",
-    "touch_id": "Jack Wyville"
+    "touch_id": "VV"
   },
   {
     "id": 1330,
@@ -10704,6 +10704,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1343,
+    "leagueId": 1,
+    "date": "2026-12-26T19:03:18.288Z",
+    "type": "WAIVE",
+    "description": "QB - Mitch Trubisky",
+    "fromTeam": "Tampa",
+    "toTeam": "FA",
+    "owner": "Bill Kobus",
+    "status": "Done",
+    "weekBack": null,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-26T19:03:18.252Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1331,
     "leagueId": 1,
     "date": "2026-12-15T21:56:55.451Z",
@@ -10720,6 +10739,25 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-12-15T21:56:55.426Z",
+    "touch_id": "VV"
+  },
+  {
+    "id": 1344,
+    "leagueId": 1,
+    "date": "2026-12-26T19:09:19.221Z",
+    "type": "INJURY PICKUP",
+    "description": "S - Theo Jackson for injury to S - Jalen Thompson in week 14 for 2 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Tampa",
+    "owner": "Bill Kobus",
+    "status": "On Team",
+    "weekBack": 16,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-26T19:09:19.185Z",
     "touch_id": "VV"
   },
   {
