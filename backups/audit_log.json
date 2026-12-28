@@ -26485,5 +26485,104 @@
     "team": "VV",
     "action": "TRANSACTION_STATUS",
     "details": "Transaction #1339 marked Done"
+  },
+  {
+    "id": 2944,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T05:00:17.216Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (54d 18h remaining)"
+  },
+  {
+    "id": 2945,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T05:00:17.718Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 54d 18h remaining\n\n*Pending:* Pyongyang, LBI, Tetbury, Newark Bay, Satriale, LE, Jefferson, Las Vegas, Urban, Kigali, Tampa\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 2946,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T13:00:18.602Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n❌ Amalfi @ Tetbury - 🚨 PAST DUE\n❌ Crimson @ Jefferson - 🚨 PAST DUE\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n❌ DC @ Newark Bay - 🚨 PAST DUE\n❌ Vic"
+  },
+  {
+    "id": 2947,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T13:00:19.026Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
+    "id": 2948,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T14:49:46.898Z",
+    "coach": "George Di Martino",
+    "team": "admin",
+    "action": "RESET_PASSWORD",
+    "details": "Reset password for team UF"
+  },
+  {
+    "id": 2949,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T14:50:08.540Z",
+    "coach": "John Yurchak",
+    "team": "Urban",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2950,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T14:57:02.115Z",
+    "coach": "John Yurchak",
+    "team": "UF",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded URBAN.COA"
+  },
+  {
+    "id": 2951,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T15:41:43.443Z",
+    "coach": "George Di Martino",
+    "team": "Urban",
+    "action": "WAIVE",
+    "details": "DT - Christian Wilkins"
+  },
+  {
+    "id": 2952,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T15:41:43.517Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Urban ➔ FA (DT) · Dec 28, 10:41 AM"
+  },
+  {
+    "id": 2953,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T15:41:44.718Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Urban ➔ FA:*\n• DT - Christian Wilkins\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2954,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T15:41:49.846Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1345 marked Done"
   }
 ]

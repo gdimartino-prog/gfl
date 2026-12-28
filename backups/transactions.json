@@ -10780,6 +10780,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1345,
+    "leagueId": 1,
+    "date": "2026-12-28T15:41:43.413Z",
+    "type": "WAIVE",
+    "description": "DT - Christian Wilkins",
+    "fromTeam": "Urban",
+    "toTeam": "FA",
+    "owner": "George Di Martino",
+    "status": "Done",
+    "weekBack": null,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-28T15:41:43.367Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1333,
     "leagueId": 1,
     "date": "2026-12-15T22:46:43.689Z",
