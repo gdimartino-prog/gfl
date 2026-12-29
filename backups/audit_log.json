@@ -26584,5 +26584,68 @@
     "team": "VV",
     "action": "TRANSACTION_STATUS",
     "details": "Transaction #1345 marked Done"
+  },
+  {
+    "id": 2955,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T17:58:32.316Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2956,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T17:58:36.153Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2215 players."
+  },
+  {
+    "id": 2957,
+    "leagueId": 1,
+    "timestamp": "2026-12-28T17:58:36.160Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 22 player(s) after APCF sync"
+  },
+  {
+    "id": 2958,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T02:54:43.531Z",
+    "coach": "Jack Wyville",
+    "team": "FPR",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded FUR_PEACE.COA"
+  },
+  {
+    "id": 2959,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T04:44:23.501Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2960,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T04:45:04.673Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2961,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T05:56:55.879Z",
+    "coach": "Adrian Scherer",
+    "team": "Amalfi",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]
