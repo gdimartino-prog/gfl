@@ -25596,6 +25596,15 @@
     "details": "Year 2026: 27 protected, 1 pullback"
   },
   {
+    "id": 2972,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T13:00:18.846Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
     "id": 2845,
     "leagueId": 1,
     "timestamp": "2026-12-21T22:54:08.791Z",
@@ -26647,5 +26656,131 @@
     "team": "Amalfi",
     "action": "LOGIN",
     "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2962,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T19:18:55.805Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2963,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T19:19:11.995Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2964,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T19:19:15.865Z",
+    "coach": "FPR",
+    "team": "FPR",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2965,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T20:52:36.875Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2966,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T22:23:57.573Z",
+    "coach": "Phil Matsikoudis",
+    "team": "NBT",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded NEWARK_BAY.COA"
+  },
+  {
+    "id": 2967,
+    "leagueId": 2,
+    "timestamp": "2026-12-29T23:12:00.684Z",
+    "coach": "Demo Commissioner",
+    "team": "VV",
+    "action": "LOGIN",
+    "details": "Demo user accessed Front Office"
+  },
+  {
+    "id": 2968,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T23:49:06.141Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2969,
+    "leagueId": 1,
+    "timestamp": "2026-12-29T23:49:28.413Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2970,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T00:38:16.105Z",
+    "coach": "Alex Matsikoudis",
+    "team": "DC",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded DC.COA"
+  },
+  {
+    "id": 2971,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T01:44:21.215Z",
+    "coach": "Naz Kikta",
+    "team": "LES",
+    "action": "COA_UPLOAD",
+    "details": "Uploaded LE.COA"
+  },
+  {
+    "id": 2973,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T13:00:19.292Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n🏈 Amalfi @ Tetbury - Final: 33-22\n❌ Crimson @ Jefferson - 🚨 PAST DUE\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n❌ DC @ Newark Bay - 🚨 PAST DUE\n🏈 "
+  },
+  {
+    "id": 2974,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T13:31:58.918Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (3 updated, 0 inserted, 150 unchanged), standings (6 updated, 12 unchanged)"
+  },
+  {
+    "id": 2975,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T13:32:03.045Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2214 players."
+  },
+  {
+    "id": 2976,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T13:32:03.053Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 22 player(s) after APCF sync"
   }
 ]
