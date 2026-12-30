@@ -1,3 +1,7 @@
+import type { GflRating, GflStats } from '../lib/gflRosterStats';
+
+export type { GflRating, GflStats };
+
 export interface AutoPickQueueItem {
   id: number;
   playerId: number;
@@ -113,6 +117,8 @@ export interface Player {
   receiving?: string | number | null;
   stats?: PlayerStats;
   allStats?: Record<string, string>;
+  nflTeam?: string | null;
+  gflStats?: GflStats;
 }
 
 export interface DraftPick {

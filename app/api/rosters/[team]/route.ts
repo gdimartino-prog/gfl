@@ -1,4 +1,4 @@
-import { getPlayers } from '@/lib/players';
+import { getTeamRosterWithScouting } from '@/lib/players';
 import { getAllDraftPicks } from '@/lib/draftPicks';
 import { getActiveInjuryPickups } from '@/lib/transactions';
 import { getLeagueId } from '@/lib/getLeagueId';
@@ -16,16 +16,19 @@ export async function GET(_req: Request, { params }: RouteContext) {
   try {
     const resolvedParams = await params;
     const teamShort = resolvedParams.team.toUpperCase();
+    if (!/^[A-Z0-9_-]{1,10}$/.test(teamShort)) {
+      return NextResponse.json({ error: 'Invalid team code' }, { status: 400 });
+    }
 
     const leagueId = await getLeagueId();
-    const [allPlayers, allPicks, activeInjuryPickups] = await Promise.all([
-      getPlayers(leagueId),
+    const [teamResult, allPicks, activeInjuryPickups] = await Promise.all([
+      getTeamRosterWithScouting(leagueId, teamShort),
       getAllDraftPicks(leagueId),
       getActiveInjuryPickups(leagueId),
     ]);
 
-    const teamPlayers = allPlayers.filter(p => p.team?.toUpperCase() === teamShort);
-    const teamNameUpper = (teamPlayers[0]?.teamName || '').trim().toUpperCase();
+    const teamPlayers = teamResult.players;
+    const teamNameUpper = (teamResult.teamName || '').trim().toUpperCase();
     const injuryPickups = activeInjuryPickups.filter(tx => {
       const to = (tx.toTeam || '').trim().toUpperCase();
       return to === teamShort || (teamNameUpper !== '' && to === teamNameUpper);
@@ -55,6 +58,8 @@ export async function GET(_req: Request, { params }: RouteContext) {
         sack: p.sack,
         dur: p.dur,
         espnId: p.espnId ?? null,
+        nflTeam: p.nflTeam ?? null,
+        gflStats: p.gflStats,
       }));
 
     const picks = allPicks
@@ -69,7 +74,7 @@ export async function GET(_req: Request, { params }: RouteContext) {
       .sort((a, b) => (a.year ?? 0) - (b.year ?? 0) || (a.round ?? 0) - (b.round ?? 0) || (a.overall ?? 0) - (b.overall ?? 0));
 
     return NextResponse.json({ roster, picks, injuryPickups }, {
-      headers: { 'Cache-Control': 'private, max-age=60, stale-while-revalidate=120' },
+      headers: { 'Cache-Control': 'private, no-store' },
     });
   } catch (error: unknown) {
     console.error("Roster API Error:", error);

@@ -4,7 +4,8 @@ import React, { useState, useEffect, useMemo, useCallback, useRef, Suspense } fr
 import Link from 'next/link';
 import PlayerCard from '@/components/PlayerCard';
 import NflStatsTab, { NflStatsCutsProps } from '@/components/NflStatsTab';
-import { CutStatusToggle, CutStatusMiniBadge, CutsSummaryBar, CutsSaveState } from '@/components/CutStatusControls';
+import GflRosterTables, { GflRosterCutsProps } from '@/components/GflRosterTables';
+import { CutStatusMiniBadge, CutsSummaryBar, CutsSaveState } from '@/components/CutStatusControls';
 import {
   CutStatus,
   CutStatusFilter,
@@ -20,14 +21,13 @@ import {
   countCutSelections,
   validateAndApplyCutToggle,
   buildCutsPostPayload,
-  getCutPlayerIdentity,
   findDraftPickCutInfo,
 } from '@/lib/cutSelections';
 import TeamSelector from '@/components/TeamSelector';
 import { useTeam } from '@/context/TeamContext';
 import { useSession } from "next-auth/react";
 import { useSearchParams } from 'next/navigation';
-import { Search, ChevronRight, Star, Activity, GraduationCap, ShieldCheck, Mail, Phone, Users, Loader2, X, ShoppingCart, Scissors } from 'lucide-react';
+import { Search, Star, Activity, GraduationCap, ShieldCheck, Mail, Phone, Users, Loader2, X, ShoppingCart, Scissors } from 'lucide-react';
 import { getNormalizedCategories, positionWeights, formatPhone } from '@/lib/utils';
 import { Player, DraftPick, Team, StandingRow, ScheduleGame } from '../../types';
 
@@ -69,15 +69,21 @@ function RosterContent() {
   } | null>(null);
   const [rules, setRules] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(false);
-  const [sortBy, setSortBy] = useState<'default' | 'name' | 'pos'>('default');
-  const [activeTab, setActiveTab] = useState<'ROSTER' | 'HISTORY' | 'STATS'>('ROSTER');
+  const [newsIds, setNewsIds] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    fetch('/api/espn-news')
+      .then((r) => (r.ok ? r.json() : { ids: [] }))
+      .then((d) => setNewsIds(new Set<string>(Array.isArray(d?.ids) ? d.ids : [])))
+      .catch(() => {});
+  }, []);
+  const [activeTab, setActiveTab] = useState<'ROSTER' | 'HISTORY' | 'STATS' | 'DRAFT_CAPITAL' | 'SCHEDULE'>('ROSTER');
   const [viewingPlayer, setViewingPlayer] = useState<Player | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [tradeBlock, setTradeBlock] = useState<Set<string>>(new Set());
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [tradeBlockForm, setTradeBlockForm] = useState<{ player: Player; asking: string } | null>(null);
   const [removeConfirm, setRemoveConfirm] = useState<Player | null>(null);
-  const [detailLoading, setDetailLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const [cutsConfig, setCutsConfig] = useState<CutsConfig>({
@@ -501,11 +507,10 @@ function RosterContent() {
   }, [activeTab, status, selectedTeam]);
 
   const handlePlayerDetails = useCallback((p: Player) => {
-    setDetailLoading(p.identity);
     fetch(`/api/players/details/${encodeURIComponent(p.identity)}`)
       .then(r => r.json())
-      .then(data => { setViewingPlayer(data); setDetailLoading(null); })
-      .catch(() => setDetailLoading(null));
+      .then(data => { setViewingPlayer(data); })
+      .catch(() => {});
   }, []);
 
   const handleToggleTradeBlock = useCallback((player: Player) => {
@@ -673,6 +678,17 @@ function RosterContent() {
     };
   }, [showActiveCuts, cutsConfig, cutCounts, cutSelections, lockedInjuryPickups, lockedRosterCount, cutStatusFilter, canEditCuts, isCutsExpired, cutsSaveState, handleCutToggle]);
 
+  const gflRosterCutsProps = useMemo<GflRosterCutsProps | undefined>(() => {
+    if (!showActiveCuts) return undefined;
+    return {
+      selections: cutSelections,
+      lockedIdentities: lockedInjuryPickups,
+      statusFilter: cutStatusFilter,
+      canEdit: canEditCuts,
+      onToggle: handleCutToggle,
+    };
+  }, [showActiveCuts, cutSelections, lockedInjuryPickups, cutStatusFilter, canEditCuts, handleCutToggle]);
+
   const recentForm = useMemo(() => {
     if (!data?.schedule || !data?.stats?.currentYear || !data?.coachContact) return [];
     const teamShort = normalize(data.coachContact.short);
@@ -733,29 +749,15 @@ function RosterContent() {
     return teamNeeds.filter(n => n.status === 'THIN');
   }, [teamNeeds]);
 
-  const sortedGroups = useMemo(() => {
-    if (!data?.roster) return { OFF: [] as RosterPlayer[], DEF: [] as RosterPlayer[], SPEC: [] as RosterPlayer[] };
-    const filtered = data.roster.filter(p => {
-      const matchesSearch = (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || (p.pos || '').toLowerCase().includes(searchTerm.toLowerCase());
-      if (!matchesSearch) return false;
-      if (cutStatusFilter !== 'all' && showActiveCuts) {
-        return resolveEffectiveCutStatus(p, cutSelections, lockOptions) === cutStatusFilter;
-      }
-      return true;
+  const hasMultiPositionPlayers = useMemo(() => {
+    if (!data?.roster) return false;
+    return data.roster.some((p) => {
+      const slots = [p.offensePos, p.defensePos, p.specialPos].filter((s): s is string => Boolean(s));
+      const uniqueCats = new Set<string>();
+      slots.forEach((slot) => getNormalizedCategories(slot).forEach((cat) => uniqueCats.add(cat)));
+      return uniqueCats.size > 1;
     });
-    const sortFn = (players: Player[]) => [...players].sort((a, b) => {
-        if (sortBy === 'name') return (a.name || '').split(' ').pop()!.localeCompare((b.name || '').split(' ').pop()!);
-        const posA = (a.pos || '').split('-')[0].trim();
-        const posB = (b.pos || '').split('-')[0].trim();
-        if (sortBy === 'pos') return posA.localeCompare(posB);
-        return (positionWeights[posA] || 99) - (positionWeights[posB] || 99);
-    });
-    return {
-      OFF: sortFn(filtered.filter(p => p.group === 'OFF')),
-      DEF: sortFn(filtered.filter(p => p.group === 'DEF')),
-      SPEC: sortFn(filtered.filter(p => p.group && ['SPEC', 'ST', 'SPECIAL'].includes(p.group))),
-    };
-  }, [data, sortBy, searchTerm, cutStatusFilter, showActiveCuts, cutSelections, lockOptions]);
+  }, [data?.roster]);
 
   const filteredHistory = useMemo(() => {
     if (!data?.history) return [];
@@ -829,6 +831,13 @@ function RosterContent() {
 
     return groups;
   }, [data?.roster]);
+
+  const currentSeasonGames = useMemo(() => {
+    if (!data?.schedule || !data?.stats?.currentYear) return [];
+    return data.schedule.filter((g) => g.year?.toString() === data.stats?.currentYear);
+  }, [data?.schedule, data?.stats?.currentYear]);
+
+  const draftCapitalCount = data?.picks?.length || 0;
 
   return (
     <div className="max-w-7xl mx-auto p-4 md:p-8 space-y-10 bg-gray-50 min-h-screen text-slate-900 text-left">
@@ -941,25 +950,26 @@ function RosterContent() {
 
       {/* TAB SWITCHER & CUTS TOGGLE */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex bg-white p-1.5 rounded-[1.5rem] shadow-sm border border-slate-200 w-fit">
-          <button 
-            onClick={() => setActiveTab('ROSTER')}
-            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'ROSTER' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-          >
-            Personnel & Depth
-          </button>
-          <button
-            onClick={() => setActiveTab('HISTORY')}
-            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'HISTORY' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-          >
-            Draft History
-          </button>
-          <button
-            onClick={() => setActiveTab('STATS')}
-            className={`px-8 py-3 rounded-xl text-[10px] font-black uppercase transition-all ${activeTab === 'STATS' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}
-          >
-            NFL Stats
-          </button>
+        <div className="flex flex-wrap bg-white p-1.5 rounded-[1.5rem] shadow-sm border border-slate-200 w-fit gap-1">
+          {(
+            [
+              { key: 'ROSTER' as const, label: 'Personnel & Depth' },
+              { key: 'HISTORY' as const, label: 'Draft History' },
+              { key: 'STATS' as const, label: 'NFL Stats' },
+              { key: 'DRAFT_CAPITAL' as const, label: 'Draft Capital' },
+              { key: 'SCHEDULE' as const, label: 'Schedule' },
+            ] as const
+          ).map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={activeTab === key}
+              onClick={() => setActiveTab(key)}
+              className={`px-5 sm:px-7 py-3 rounded-xl text-[10px] font-black uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${activeTab === key ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-600 hover:text-slate-900'}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
         {(activeTab === 'ROSTER' || activeTab === 'STATS') && status === 'authenticated' && (
           <button
@@ -979,21 +989,14 @@ function RosterContent() {
       </div>
 
       {/* FILTERS */}
-      <div className="flex flex-col xl:flex-row gap-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
-          <input type="text" placeholder={activeTab === 'ROSTER' ? "Filter roster..." : "Search draft history..."} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full bg-white border border-slate-200 rounded-[1.5rem] py-6 pl-16 pr-8 text-slate-800 font-bold focus:ring-2 focus:ring-blue-500 outline-none transition-all text-lg shadow-sm" />
-        </div>
-        {activeTab === 'ROSTER' && (
-          <div className="flex gap-2">
-            <div className="flex bg-white p-2 rounded-[1.5rem] shadow-sm border border-slate-200 gap-2">
-              {(['default', 'name', 'pos'] as const).map((s) => (
-                <button key={s} onClick={() => setSortBy(s)} className={`px-8 py-4 text-[10px] font-black uppercase rounded-xl transition-all ${sortBy === s ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-900'}`}>{s}</button>
-              ))}
-            </div>
+      {(activeTab === 'ROSTER' || activeTab === 'HISTORY') && (
+        <div className="flex flex-col xl:flex-row gap-6">
+          <div className="relative flex-1">
+            <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+            <input type="text" placeholder={activeTab === 'ROSTER' ? "Filter roster..." : "Search draft history..."} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full bg-white border border-slate-200 rounded-[1.5rem] py-6 pl-16 pr-8 text-slate-800 font-bold focus:ring-2 focus:ring-blue-500 outline-none transition-all text-lg shadow-sm" />
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* COMPLIANCE WARNING BOX */}
       {activeTab === 'ROSTER' && !searchTerm && (rosterStatus.active > (data?.stats?.rosterLimit || 53) || complianceIssues.length > 0) && !loading && (
@@ -1023,12 +1026,17 @@ function RosterContent() {
       {/* POSITIONAL DASHBOARD */}
       {activeTab === 'ROSTER' && !searchTerm && !loading && (
         <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 p-8">
-            <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-8 flex items-center gap-2 italic"><GraduationCap size={16} /> Positional Requirements</h3>
+            <h3 className={`text-[10px] font-black text-slate-600 uppercase tracking-[0.3em] ${hasMultiPositionPlayers ? 'mb-2' : 'mb-8'} flex items-center gap-2 italic`}><GraduationCap size={16} /> Positional Requirements</h3>
+            {hasMultiPositionPlayers && (
+              <p className="text-xs text-slate-600 font-semibold mb-6">
+                Multi-position players count toward each eligible requirement and appear once below.
+              </p>
+            )}
             <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-3">
               {teamNeeds.map((need) => (
                 <div key={need.pos} className={`p-4 rounded-2xl border-2 flex flex-col items-center justify-center ${need.status === 'THIN' ? 'bg-red-50 border-red-200' : 'bg-slate-50 border-slate-100'}`}>
-                  <p className="text-[9px] font-black text-slate-400 uppercase mb-2 leading-none">{need.pos}</p>
-                  <p className="text-xl font-black italic">{need.current}<span className="text-[11px] text-slate-300 ml-1">{"/"}{need.min}</span></p>
+                  <p className="text-[9px] font-black text-slate-600 uppercase mb-2 leading-none">{need.pos}</p>
+                  <p className="text-xl font-black italic">{need.current}<span className="text-[11px] text-slate-500 ml-1">{"/"}{need.min}</span></p>
                 </div>
               ))}
             </div>
@@ -1057,52 +1065,21 @@ function RosterContent() {
 
       {/* MAIN CONTENT */}
       {data && activeTab === 'ROSTER' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20">
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-             <RosterSection title="Offense" players={sortedGroups.OFF} accent="bg-slate-800" color="text-blue-600 bg-blue-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
-             <RosterSection title="Defense" players={sortedGroups.DEF} accent="bg-red-900" color="text-red-600 bg-red-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
-          </div>
-
-          <div className="lg:col-span-4 space-y-10">
-            <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden text-left">
-              <div className="px-8 py-5 font-black text-white bg-blue-600 uppercase tracking-widest text-[10px]"><span>Schedule</span></div>
-              <div className="divide-y divide-slate-50 max-h-[400px] overflow-y-auto custom-scrollbar">
-                {data?.schedule?.filter(g => g.year?.toString() === data?.stats?.currentYear).map((game, i, arr) => {
-                  const targetIdx = arr.map(g => g.status).lastIndexOf("Final");
-                  const teamShort = data?.coachContact?.short?.toUpperCase() || "";
-                  const teamName = data?.coachContact?.name?.toUpperCase() || "";
-                  
-                  const cleanHome = normalize(game.home);
-                  const isHome = cleanHome === teamShort || cleanHome === teamName;
-                  
-                  const isWin = isHome ? (parseInt(String(game.hScore || '0')) > parseInt(String(game.vScore || '0'))) : (parseInt(String(game.vScore || '0')) > parseInt(String(game.hScore || '0')));
-                  return (
-                    <div key={i} className={`flex items-center justify-between p-6 transition-all ${i === targetIdx ? 'bg-amber-50/50' : 'hover:bg-slate-50'}`}>
-                      <div><span className="text-[8px] font-black text-slate-400 uppercase">Week {game.week}</span><p className="text-xs font-black uppercase italic mt-1">{isHome ? 'VS' : 'AT'} {isHome ? game.visitor : game.home}</p></div>
-                      <div className={`font-mono text-xs font-black ${game.status === 'Final' ? (isWin ? 'text-emerald-500' : 'text-red-500') : 'text-slate-200'}`}>{game.status === 'Final' ? `${game.hScore}-${game.vScore}` : 'UPCOMING'}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl p-8 border border-slate-800 text-left">
-              <h3 className="font-black text-white text-[10px] tracking-[0.3em] uppercase mb-8 flex items-center gap-2"><Star size={14} className="text-blue-500" /> Draft Capital</h3>
-              <div className="space-y-4 max-h-[400px] overflow-y-auto custom-scrollbar pr-2">
-                {data.picks?.map((pick: DraftPick, i: number) => (
-                  <div key={i} className="bg-slate-800/40 border border-slate-700/50 p-5 rounded-[1.5rem] flex items-center gap-6">
-                    <div className="bg-blue-600 text-white w-14 h-14 rounded-2xl flex flex-col items-center justify-center font-black shrink-0 leading-none"><span className="text-[9px] mb-1 opacity-60 font-black">{pick.year}</span><span className="text-base italic uppercase tracking-tighter">R{pick.round}</span></div>
-                    <div className="flex-grow"><p className="text-white font-black text-sm uppercase italic tracking-tighter leading-none mb-1.5">Pick #{pick.overall || 'TBD'}</p><p className="text-[10px] font-bold text-slate-500 uppercase italic leading-none">Origin: <span className="text-blue-400/80">{pick.originalTeam || '—'}</span></p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <RosterSection title="Special Teams" players={sortedGroups.SPEC} accent="bg-emerald-900" color="text-emerald-600 bg-emerald-50" onDetails={handlePlayerDetails} onToggleTradeBlock={handleToggleTradeBlock} canEdit={canEdit} tradeBlock={tradeBlock} detailLoading={detailLoading} showCuts={showActiveCuts} cutSelections={cutSelections} lockedInjuryPickups={lockedInjuryPickups} canEditCuts={canEditCuts} onToggleCut={handleCutToggle} />
+        <div className="space-y-10 pb-20">
+          <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 p-4 sm:p-6 md:p-8">
+            <GflRosterTables
+              roster={data.roster}
+              searchTerm={searchTerm}
+              newsIds={newsIds}
+              canEdit={canEdit}
+              tradeBlock={tradeBlock}
+              onToggleTradeBlock={(p) => handleToggleTradeBlock(p as Player)}
+              cuts={gflRosterCutsProps}
+            />
           </div>
 
           {/* TACTICAL DEPTH CHART (Full Width Bottom) */}
-          <div className="lg:col-span-12 bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
             <h2 className="font-black uppercase tracking-tighter text-xl mb-8 flex items-center gap-2 text-slate-900">
               <span className="w-2 h-8 bg-blue-600 rounded-full"></span>
               Tactical Depth Chart
@@ -1241,6 +1218,83 @@ function RosterContent() {
         </div>
       )}
 
+      {/* DRAFT CAPITAL CONTENT */}
+      {data && activeTab === 'DRAFT_CAPITAL' && (
+        <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl border border-slate-800 overflow-hidden text-left pb-4">
+          <div className="px-8 py-6 border-b border-slate-800 flex items-center justify-between">
+            <h2 className="font-black text-white uppercase tracking-tighter text-xl flex items-center gap-2">
+              <Star size={18} className="text-blue-500" /> Draft Capital
+            </h2>
+            <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">
+              {draftCapitalCount} Picks
+            </span>
+          </div>
+          <div className="p-6 md:p-8">
+            {draftCapitalCount === 0 ? (
+              <p className="text-sm font-semibold text-slate-300">No upcoming picks.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.picks?.map((pick: DraftPick, i: number) => (
+                  <div key={i} className="bg-slate-800/40 border border-slate-700/50 p-5 rounded-[1.5rem] flex items-center gap-6">
+                    <div className="bg-blue-600 text-white w-14 h-14 rounded-2xl flex flex-col items-center justify-center font-black shrink-0 leading-none">
+                      <span className="text-[9px] mb-1 opacity-90 font-black">{pick.year}</span>
+                      <span className="text-base italic uppercase tracking-tighter">R{pick.round}</span>
+                    </div>
+                    <div className="flex-grow">
+                      <p className="text-white font-black text-sm uppercase italic tracking-tighter leading-none mb-1.5">
+                        Pick #{pick.overall || 'TBD'}
+                      </p>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase italic leading-none">
+                        Origin: <span className="text-blue-300">{pick.originalTeam || '—'}</span>
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* SCHEDULE CONTENT */}
+      {data && activeTab === 'SCHEDULE' && (
+        <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden text-left">
+          <div className="px-8 py-6 bg-blue-600 text-white flex items-center justify-between">
+            <h2 className="font-black uppercase tracking-tighter text-xl">
+              Season {data.stats?.currentYear} Schedule
+            </h2>
+            <span className="text-[10px] font-black text-white/90 uppercase tracking-widest">
+              {currentSeasonGames.length} Games
+            </span>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {currentSeasonGames.length === 0 ? (
+              <p className="p-8 text-sm font-semibold text-slate-600">No games scheduled.</p>
+            ) : (
+              currentSeasonGames.map((game, i, arr) => {
+                const targetIdx = arr.map(g => g.status).lastIndexOf("Final");
+                const teamShort = data?.coachContact?.short?.toUpperCase() || "";
+                const teamName = data?.coachContact?.name?.toUpperCase() || "";
+                const cleanHome = normalize(game.home);
+                const isHome = cleanHome === teamShort || cleanHome === teamName;
+                const isWin = isHome ? (parseInt(String(game.hScore || '0')) > parseInt(String(game.vScore || '0'))) : (parseInt(String(game.vScore || '0')) > parseInt(String(game.hScore || '0')));
+                return (
+                  <div key={i} className={`flex items-center justify-between p-6 transition-all ${i === targetIdx ? 'bg-amber-50/50' : 'hover:bg-slate-50'}`}>
+                    <div>
+                      <span className="text-[9px] font-black text-slate-600 uppercase">Week {game.week}</span>
+                      <p className="text-sm font-black uppercase italic mt-1">{isHome ? 'VS' : 'AT'} {isHome ? game.visitor : game.home}</p>
+                    </div>
+                    <div className={`font-mono text-sm font-black ${game.status === 'Final' ? (isWin ? 'text-emerald-700' : 'text-red-700') : 'text-slate-500'}`}>
+                      {game.status === 'Final' ? `${game.hScore}-${game.vScore}` : 'UPCOMING'}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+
       {/* NFL STATS CONTENT */}
       {activeTab === 'STATS' && selectedTeam && (
         <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 p-8 pb-16">
@@ -1251,155 +1305,6 @@ function RosterContent() {
           <NflStatsTab teamshort={selectedTeam} cuts={nflStatsCutsProps} />
         </div>
       )}
-    </div>
-  );
-}
-
-function RosterSection({
-  title,
-  players,
-  accent,
-  color,
-  onDetails,
-  onToggleTradeBlock,
-  canEdit,
-  tradeBlock,
-  detailLoading,
-  showCuts,
-  cutSelections,
-  lockedInjuryPickups,
-  canEditCuts,
-  onToggleCut,
-}: {
-  title: string;
-  players: RosterPlayer[];
-  accent: string;
-  color: string;
-  onDetails: (p: Player) => void;
-  onToggleTradeBlock: (p: Player) => void;
-  canEdit: boolean;
-  tradeBlock: Set<string>;
-  detailLoading?: string | null;
-  showCuts: boolean;
-  cutSelections: Record<string, CutStatus>;
-  lockedInjuryPickups: Set<string>;
-  canEditCuts: boolean;
-  onToggleCut: (playerIdentity: string, status: CutStatus) => void;
-}) {
-  const avgAge = useMemo(() => {
-    const playersWithAge = players.filter(p => p.core?.age || p.age);
-    if (playersWithAge.length === 0) return 0;
-    const total = playersWithAge.reduce((sum, p) => sum + Number(p.core?.age || p.age || 0), 0);
-    return (total / playersWithAge.length).toFixed(1);
-  }, [players]);
-
-  return (
-    <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden text-left h-fit">
-      <div className={`px-8 py-5 font-black text-white ${accent} flex justify-between items-center uppercase tracking-widest text-[10px]`}>
-        <span>{title}</span>
-        <div className="flex items-center gap-4">
-          {Number(avgAge) > 0 && (
-            <span className="text-white/40">AVG AGE: <span className="text-white">{avgAge}</span></span>
-          )}
-          <span className="bg-white/20 px-3 py-1 rounded-lg italic">{players.length}</span>
-        </div>
-      </div>
-      <div className="divide-y divide-slate-50">
-        {players.length === 0 && (
-          <p className="p-6 text-center text-xs font-semibold text-slate-400">No players match current filters.</p>
-        )}
-        {players.map((p: RosterPlayer, i: number) => {
-          const isOnBlock = tradeBlock.has(p.identity);
-          const cutId = getCutPlayerIdentity(p);
-          const isLocked = showCuts && isPlayerCutLocked(p, lockedInjuryPickups);
-          const cutStatus = resolveEffectiveCutStatus(p, cutSelections, {
-            lockedIdentities: lockedInjuryPickups,
-          });
-          return (
-            <div key={p.identity || i} className="group flex flex-col gap-3 p-5 hover:bg-slate-50 transition-all">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-4 min-w-0">
-                  <span className={`shrink-0 font-mono text-[9px] font-black ${color} w-10 h-10 flex items-center justify-center rounded-xl uppercase italic shadow-inner`}>{p.pos}</span>
-                  {p.espnId && /^\d+$/.test(p.espnId) && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={`https://a.espncdn.com/i/headshots/nfl/players/full/${p.espnId}.png`}
-                      alt={p.name || ''}
-                      className="w-7 h-7 rounded-full object-cover bg-slate-100 flex-shrink-0"
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                    />
-                  )}
-                  <div className="min-w-0">
-                    <a href={`https://www.google.com/search?q=${encodeURIComponent(p.name || '')}`} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-slate-900 uppercase italic tracking-tighter leading-none hover:text-blue-600 min-w-0 flex items-center gap-2">
-                      <span className="truncate">{p.name}</span>
-                      {p.isIR && <span className="shrink-0 text-[9px] font-black bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md border border-amber-200 not-italic tracking-widest">IR</span>}
-                      {isLocked && <span title="Injury pickup — locked at Release and must be returned to Free Agency when healed" className="shrink-0 text-[9px] font-black bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md border border-teal-200 not-italic tracking-widest">INJ</span>}
-                    </a>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Age {p.core?.age || p.age || '??'}</span>
-                      {(() => {
-                        const pos = (p.pos || '').toUpperCase();
-                        // Fall back to offensePos when position column is missing
-                        const effectivePos = (pos && pos !== '??')
-                          ? pos
-                          : (p.offensePos || '').toUpperCase();
-                        const posParts = effectivePos.split(/[-/]/).map(s => s.trim());
-                        const isOL = posParts.some(part => ['C', 'G', 'OT', 'OG', 'T', 'OL'].includes(part));
-                        const isSkill = posParts.some(part => ['WR', 'TE', 'RB', 'HB', 'FB'].includes(part));
-                        const olRating = (() => {
-                          const run = Number((p as {run?: string}).run ?? 0);
-                          const pass = Number((p as {pass?: string}).pass ?? 0);
-                          if (run > 0 && pass > 0) return ((run + pass) / 2).toFixed(1);
-                          if (run > 0) return run.toFixed(1);
-                          if (pass > 0) return pass.toFixed(1);
-                          if (p.overall && Number(p.overall) > 0) return (Number(p.overall) / 2).toFixed(1);
-                          return null;
-                        })();
-                        const salaryVal = (p as {salary?: string | null}).salary;
-                        const ovrVal = isSkill
-                          ? (salaryVal && salaryVal !== '0' ? `$${salaryVal}` : null)
-                          : isOL
-                            ? olRating
-                            : (p.overall || null);
-                        return ovrVal ? <span className="text-[9px] font-black text-blue-400 uppercase tracking-widest">{isSkill ? ovrVal : `OVR ${ovrVal}`}</span> : null;
-                      })()}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center shrink-0">
-                  {canEdit && (
-                    <button
-                      onClick={() => onToggleTradeBlock(p)}
-                      className={`flex-shrink-0 ml-2 flex items-center justify-center w-11 h-11 rounded-xl active:scale-95 transition-all shadow-sm font-black text-xs ${
-                        isOnBlock
-                          ? 'bg-green-600 text-white'
-                          : 'bg-slate-100 text-slate-400 group-hover:bg-green-600 group-hover:text-white'
-                      }`}
-                      title={isOnBlock ? "Remove from Trade Block" : "Post to Trade Block"}
-                    >
-                      TB
-                    </button>
-                  )}
-                  <button onClick={() => onDetails(p)} disabled={detailLoading === p.identity} aria-label={`Player details for ${p.name || 'player'}`} className="flex-shrink-0 ml-2 flex items-center justify-center w-11 h-11 rounded-xl bg-slate-100 text-slate-400 group-hover:bg-blue-600 group-hover:text-white active:scale-95 transition-all shadow-sm disabled:opacity-60">
-                    {detailLoading === p.identity ? <Loader2 size={18} className="animate-spin" /> : <ChevronRight size={20} />}
-                  </button>
-                </div>
-              </div>
-              {showCuts && (
-                <div className="pt-1 border-t border-slate-100/80">
-                  <CutStatusToggle
-                    status={cutStatus}
-                    canEdit={canEditCuts}
-                    playerName={p.name || ''}
-                    isInjuryLocked={isLocked}
-                    onSelect={(next) => onToggleCut(cutId, next)}
-                  />
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }

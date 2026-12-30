@@ -3,6 +3,7 @@ import { db } from './db';
 import { players, teams } from '@/schema';
 import { eq, isNull, and, sql } from 'drizzle-orm';
 import { unstable_cache } from 'next/cache';
+import { normalizeGflStats } from './gflRosterStats';
 
 export type Player = {
   id: number;
@@ -139,6 +140,51 @@ export async function getFAPlayersWithScouting(leagueId: number): Promise<any[]>
   } catch (err) {
     console.error('getFAPlayersWithScouting Error:', err);
     return [];
+  }
+}
+
+const _getTeamRosterWithScouting = unstable_cache(
+  async (leagueId: number, teamShortUpper: string) => {
+    const teamRows = await db
+      .select({ id: teams.id, name: teams.name })
+      .from(teams)
+      .where(and(eq(teams.leagueId, leagueId), sql`upper(${teams.teamshort}) = ${teamShortUpper}`))
+      .limit(1);
+
+    const team = teamRows[0];
+    if (!team) {
+      return { teamName: '', players: [] };
+    }
+
+    const rows = await db
+      .select({ ...sharedSelect, nflTeam: players.nflTeam, scouting: players.scouting })
+      .from(players)
+      .innerJoin(teams, and(eq(players.teamId, teams.id), eq(teams.leagueId, leagueId)))
+      .where(and(eq(players.leagueId, leagueId), eq(players.teamId, team.id)));
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mapped = rows.map((p: any) => {
+      const { scouting, ...rest } = mapRow(p);
+      return {
+        ...rest,
+        nflTeam: rest.nflTeam ?? null,
+        gflStats: normalizeGflStats(scouting),
+      };
+    });
+
+    return { teamName: team.name, players: mapped };
+  },
+  ['team-roster-gfl-v1'],
+  { revalidate: 300, tags: ['players', 'teams'] },
+);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function getTeamRosterWithScouting(leagueId: number, teamShort: string): Promise<{ teamName: string; players: any[] }> {
+  try {
+    return await _getTeamRosterWithScouting(leagueId, teamShort.toUpperCase());
+  } catch (err) {
+    console.error('getTeamRosterWithScouting Error:', err);
+    return { teamName: '', players: [] };
   }
 }
 

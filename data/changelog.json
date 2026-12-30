@@ -1,5 +1,12 @@
 [
   {
+    "id": "2026-12-29-rosters-gfl-stats-tables",
+    "date": "2026-12-29",
+    "category": "Rosters",
+    "title": "New GFL Stats Tables & Inline Player Cards on Rosters",
+    "summary": "The Personnel & Depth view on the Rosters page now displays compact, sortable position-by-position GFL stats and ratings tables, with click-to-expand inline player cards and a Show Full Ratings toggle. Draft Capital and Schedule now have their own tabs on the Roster page tab bar, while the Tactical Depth Chart remains unchanged below."
+  },
+  {
     "id": "2026-12-16-lock-post-deadline-injury-pickups-on-cuts",
     "date": "2026-12-16",
     "category": "Rosters",
