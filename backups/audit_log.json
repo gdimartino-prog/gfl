@@ -26782,5 +26782,581 @@
     "team": "Vico",
     "action": "IR_FLAGS_RESTORED",
     "details": "Restored isIR flag for 22 player(s) after APCF sync"
+  },
+  {
+    "id": 2977,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:35:26.007Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (0 updated, 0 inserted, 153 unchanged), standings (0 updated, 18 unchanged)"
+  },
+  {
+    "id": 2978,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:41:28.802Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 2979,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:44:55.041Z",
+    "coach": "George Di Martino",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "QB - Dillon Gabriel for injury to QB - Carson Wentz in week 14 for 5 weeks"
+  },
+  {
+    "id": 2980,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:44:55.123Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Vico (QB) · Dec 30, 9:44 AM"
+  },
+  {
+    "id": 2981,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:44:55.984Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Vico:*\n• QB - Dillon Gabriel for injury to QB - Carson Wentz in week 14 for 5 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 2982,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:46:14.241Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1346 marked On Team"
+  },
+  {
+    "id": 2983,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:46:56.899Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #682 marked Done"
+  },
+  {
+    "id": 2984,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:47:24.551Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_EDIT",
+    "details": "Transaction #689 updated"
+  },
+  {
+    "id": 2985,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:47:59.228Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #543 marked Done"
+  },
+  {
+    "id": 2986,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:48:32.181Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1340 marked Done"
+  },
+  {
+    "id": 2987,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T14:49:04.953Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_EDIT",
+    "details": "Transaction #1335 updated"
+  },
+  {
+    "id": 2988,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:20:06.201Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2989,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:20:08.716Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2990,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:20:20.363Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2991,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:20:36.911Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 2992,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:20:54.587Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2993,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:21:05.899Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 2994,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T15:21:32.854Z",
+    "coach": "CT",
+    "team": "CT",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 2995,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T16:18:01.582Z",
+    "coach": "Mark Mari",
+    "team": "Las Vegas",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 2996,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T16:18:55.690Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 2997,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:02:48.250Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 2998,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:26.532Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 2999,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:29.096Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 0 protected, 0 pullback"
+  },
+  {
+    "id": 3000,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:35.208Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 1 protected, 0 pullback"
+  },
+  {
+    "id": 3001,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:37.571Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 2 protected, 0 pullback"
+  },
+  {
+    "id": 3002,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:39.875Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 3 protected, 0 pullback"
+  },
+  {
+    "id": 3003,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:44.427Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 5 protected, 0 pullback"
+  },
+  {
+    "id": 3004,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:47.014Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 6 protected, 0 pullback"
+  },
+  {
+    "id": 3005,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:49.402Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 7 protected, 0 pullback"
+  },
+  {
+    "id": 3006,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:04:51.995Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 8 protected, 0 pullback"
+  },
+  {
+    "id": 3007,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:01.420Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 12 protected, 0 pullback"
+  },
+  {
+    "id": 3008,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:04.674Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 13 protected, 0 pullback"
+  },
+  {
+    "id": 3009,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:07.002Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 14 protected, 0 pullback"
+  },
+  {
+    "id": 3010,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:13.497Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 15 protected, 0 pullback"
+  },
+  {
+    "id": 3011,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:19.212Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 16 protected, 0 pullback"
+  },
+  {
+    "id": 3012,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:24.351Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 18 protected, 0 pullback"
+  },
+  {
+    "id": 3013,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:29.873Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 21 protected, 0 pullback"
+  },
+  {
+    "id": 3014,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:38.641Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 22 protected, 0 pullback"
+  },
+  {
+    "id": 3015,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:46.610Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 23 protected, 0 pullback"
+  },
+  {
+    "id": 3016,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:05:52.130Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 24 protected, 0 pullback"
+  },
+  {
+    "id": 3017,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:06:00.841Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 25 protected, 0 pullback"
+  },
+  {
+    "id": 3018,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:06:04.607Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 26 protected, 0 pullback"
+  },
+  {
+    "id": 3019,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:06:28.845Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 28 protected, 0 pullback"
+  },
+  {
+    "id": 3020,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:06:34.445Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 0 pullback"
+  },
+  {
+    "id": 3021,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:02.422Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 1 pullback"
+  },
+  {
+    "id": 3022,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:09.832Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 2 pullback"
+  },
+  {
+    "id": 3023,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:16.425Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 3 pullback"
+  },
+  {
+    "id": 3024,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:25.254Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 4 pullback"
+  },
+  {
+    "id": 3025,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:39.583Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 5 pullback"
+  },
+  {
+    "id": 3026,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:07:55.640Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 6 pullback"
+  },
+  {
+    "id": 3027,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:08:34.894Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 7 pullback"
+  },
+  {
+    "id": 3028,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:08:53.668Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 3029,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:15:00.124Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 7 pullback"
+  },
+  {
+    "id": 3030,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:19:13.432Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 3031,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:19:24.295Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 7 pullback"
+  },
+  {
+    "id": 3032,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:19:26.609Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 3033,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:19:59.733Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 3034,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:20:22.587Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3035,
+    "leagueId": 1,
+    "timestamp": "2026-12-30T18:20:28.122Z",
+    "coach": "LV",
+    "team": "LV",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3036,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T02:58:50.179Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 3037,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T02:58:53.721Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2217 players."
+  },
+  {
+    "id": 3038,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T02:58:53.728Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 22 player(s) after APCF sync"
+  },
+  {
+    "id": 3039,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T05:13:55.410Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 3040,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T05:17:19.576Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
   }
 ]
