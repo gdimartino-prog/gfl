@@ -27358,5 +27358,428 @@
     "team": "CK",
     "action": "CUTS_SUBMITTED",
     "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3041,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:36:31.574Z",
+    "coach": "Alex Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "C-G - Graham Glasgow for injury to G - Cole Strange in week 14 for 2 weeks"
+  },
+  {
+    "id": 3042,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:36:31.674Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ DC (C-G) · Dec 31, 12:36 PM"
+  },
+  {
+    "id": 3043,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:36:32.180Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ DC:*\n• C-G - Graham Glasgow for injury to G - Cole Strange in week 14 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3044,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:37:25.787Z",
+    "coach": "Alex Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "RB/KR - Michael Carter for injury to RB - Quinshon Judkins in week 15 for 3 weeks"
+  },
+  {
+    "id": 3045,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:37:25.843Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ DC (RB/KR) · Dec 31, 12:37 PM"
+  },
+  {
+    "id": 3046,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:37:26.219Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ DC:*\n• RB/KR - Michael Carter for injury to RB - Quinshon Judkins in week 15 for 3 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3047,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:38:55.874Z",
+    "coach": "Alex Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "HB - Daniel Bellinger for injury to TE/KR - Dallas Goedert in week 15 for 2 weeks"
+  },
+  {
+    "id": 3048,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:38:55.940Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ DC (HB) · Dec 31, 12:38 PM"
+  },
+  {
+    "id": 3049,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:38:56.781Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ DC:*\n• HB - Daniel Bellinger for injury to TE/KR - Dallas Goedert in week 15 for 2 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3050,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:39:52.792Z",
+    "coach": "Alex Matsikoudis",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "DE-LB - Dante Fowler Jr. for injury to DE-LB - Laiatu Latu in week 15 for 1 weeks"
+  },
+  {
+    "id": 3051,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:39:52.842Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ DC (DE-LB) · Dec 31, 12:39 PM"
+  },
+  {
+    "id": 3052,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T17:39:53.167Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ DC:*\n• DE-LB - Dante Fowler Jr. for injury to DE-LB - Laiatu Latu in week 15 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3053,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:06:06.829Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1347 marked On Team"
+  },
+  {
+    "id": 3054,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:06:50.868Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1348 marked On Team"
+  },
+  {
+    "id": 3055,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:07:07.058Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1349 marked On Team"
+  },
+  {
+    "id": 3056,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:07:43.380Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1350 marked On Team"
+  },
+  {
+    "id": 3057,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:07:51.482Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "APCF_SYNC",
+    "details": "Synced 2026: schedule (1 updated, 0 inserted, 152 unchanged), standings (2 updated, 16 unchanged)"
+  },
+  {
+    "id": 3058,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:07:55.154Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IMPORT_PLAYERS",
+    "details": "Synced APCF players (2026): Successfully synced 2217 players."
+  },
+  {
+    "id": 3059,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:07:55.161Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "IR_FLAGS_RESTORED",
+    "details": "Restored isIR flag for 22 player(s) after APCF sync"
+  },
+  {
+    "id": 3060,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:08:54.487Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
+    "id": 3061,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:08:54.794Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n🏈 Amalfi @ Tetbury - Final: 33-22\n🏈 Crimson @ Jefferson - Final: 3-34\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n🏈 DC @ Newark Bay - Final: 23-14\n"
+  },
+  {
+    "id": 3062,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T18:08:54.818Z",
+    "coach": "George Di Martino",
+    "team": "Vico",
+    "action": "WEEKLY_UPDATE_SENT",
+    "details": "Manually sent weekly update email & WhatsApp (Week 14)"
+  },
+  {
+    "id": 3063,
+    "leagueId": 1,
+    "timestamp": "2026-12-31T20:09:37.069Z",
+    "coach": "Naz Kikta",
+    "team": "LE",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
+  },
+  {
+    "id": 3064,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T01:47:09.042Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 3065,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T01:47:13.895Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3066,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T01:47:18.382Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 3067,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T01:48:04.031Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 3068,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T01:57:18.870Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3069,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:35.243Z",
+    "coach": "Bob Glade",
+    "team": "Crimson",
+    "action": "WAIVE",
+    "details": "DT - Jerry Tillery"
+  },
+  {
+    "id": 3070,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:35.365Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Crimson ➔ FA (DT) · Dec 31, 9:31 PM"
+  },
+  {
+    "id": 3071,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:35.794Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Crimson ➔ FA:*\n• DT - Jerry Tillery\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3072,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:57.766Z",
+    "coach": "Bob Glade",
+    "team": "Crimson",
+    "action": "WAIVE",
+    "details": "TE/KR - Austin Hooper"
+  },
+  {
+    "id": 3073,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:57.816Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Crimson ➔ FA (TE/KR) · Dec 31, 9:31 PM"
+  },
+  {
+    "id": 3074,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:31:58.134Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Crimson ➔ FA:*\n• TE/KR - Austin Hooper\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3075,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:41:42.176Z",
+    "coach": "Pete Vuckovaz",
+    "team": "Carolina",
+    "action": "WAIVE",
+    "details": "WR - DeAndre Hopkins"
+  },
+  {
+    "id": 3076,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:41:42.235Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: WAIVE — Carolina ➔ FA (WR) · Dec 31, 9:41 PM"
+  },
+  {
+    "id": 3077,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T02:41:42.667Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: WAIVE*\n----------------------------\n*Carolina ➔ FA:*\n• WR - DeAndre Hopkins\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3078,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T05:00:17.297Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Roster Requirements (50d 18h remaining)"
+  },
+  {
+    "id": 3079,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T05:00:17.760Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "🚨 *GFL ROSTER ALERT*\nTime Left: 50d 18h remaining\n\n*Pending:* Pyongyang, Carolina, LBI, Tetbury, Satriale, Urban, Jefferson, Newark Bay, Kigali, LE, Tampa\n\n🔗 https://afl.gddevco.com\n/cuts"
+  },
+  {
+    "id": 3080,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T06:32:40.943Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 29 protected, 8 pullback"
+  },
+  {
+    "id": 3081,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T06:33:06.085Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 7 pullback"
+  },
+  {
+    "id": 3082,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T06:37:45.150Z",
+    "coach": "CK",
+    "team": "CK",
+    "action": "CUTS_SUBMITTED",
+    "details": "Year 2026: 30 protected, 8 pullback"
+  },
+  {
+    "id": 3083,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T13:00:18.177Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Update: 2026 Week 14"
+  },
+  {
+    "id": 3084,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T13:00:18.510Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📅 *GFL WEEKLY UPDATE: Week 14 (2026)*\n----------------------------------\n\n*WEEK 14*\n🏈 Amalfi @ Tetbury - Final: 33-22\n🏈 Crimson @ Jefferson - Final: 3-34\n🏈 LBI @ Old Bridge - Final: 7-40\n🏈 Fur Peace @ Pyongyang - Final: 45-28\n❌ Kigali @ Las Vegas - 🚨 PAST DUE\n🏈 DC @ Newark Bay - Final: 23-14\n"
+  },
+  {
+    "id": 3085,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T14:33:39.782Z",
+    "coach": "Pete Vuckovaz",
+    "team": "FA",
+    "action": "INJURY PICKUP",
+    "details": "CB - Darius Slay for injury to CB - Denzel Ward in week 14 for 1 weeks"
+  },
+  {
+    "id": 3086,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T14:33:39.892Z",
+    "coach": "System",
+    "team": "EMAIL",
+    "action": "ALERT_SENT",
+    "details": "GFL Activity: INJURY PICKUP — FA ➔ Carolina (CB) · Jan 1, 9:33 AM"
+  },
+  {
+    "id": 3087,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T14:33:40.290Z",
+    "coach": "System",
+    "team": "WHATSAPP",
+    "action": "ALERT_SENT",
+    "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Carolina:*\n• CB - Darius Slay for injury to CB - Denzel Ward in week 14 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
   }
 ]
