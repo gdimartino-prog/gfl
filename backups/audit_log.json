@@ -27781,5 +27781,86 @@
     "team": "WHATSAPP",
     "action": "ALERT_SENT",
     "details": "📝 *GFL TRANSACTION: INJURY PICKUP*\n----------------------------\n*FA ➔ Carolina:*\n• CB - Darius Slay for injury to CB - Denzel Ward in week 14 for 1 weeks\n\n🌐 https://afl.gddevco.com\n"
+  },
+  {
+    "id": 3088,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:14:56.616Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1334 marked Done"
+  },
+  {
+    "id": 3089,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:14:58.250Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1351 marked Done"
+  },
+  {
+    "id": 3090,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:15:13.986Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1332 marked Done"
+  },
+  {
+    "id": 3091,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:15:15.674Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1352 marked Done"
+  },
+  {
+    "id": 3092,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:15:48.181Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1331 marked Done"
+  },
+  {
+    "id": 3093,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:15:50.542Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1353 marked Done"
+  },
+  {
+    "id": 3094,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:16:17.382Z",
+    "coach": "George Di Martino",
+    "team": "VV",
+    "action": "TRANSACTION_STATUS",
+    "details": "Transaction #1354 marked On Team"
+  },
+  {
+    "id": 3095,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T16:17:04.807Z",
+    "coach": "admin",
+    "team": "admin",
+    "action": "RULE_UPDATED",
+    "details": "Updated rule: schedule_due=2"
+  },
+  {
+    "id": 3096,
+    "leagueId": 1,
+    "timestamp": "2027-01-01T23:05:23.434Z",
+    "coach": "Bill Matsikoudis",
+    "team": "Kigali",
+    "action": "LOGIN",
+    "details": "Coach entered Front Office"
   }
 ]

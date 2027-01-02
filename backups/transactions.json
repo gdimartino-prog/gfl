@@ -2449,7 +2449,7 @@
     "fromTeam": "FA",
     "toTeam": "Carolina",
     "owner": "Pete Vuckovaz",
-    "status": "Pending",
+    "status": "On Team",
     "weekBack": 15,
     "season": 2026,
     "fee": 0,
@@ -2457,7 +2457,7 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2027-01-01T14:33:39.686Z",
-    "touch_id": "Pete Vuckovaz"
+    "touch_id": "VV"
   },
   {
     "id": 1015,
@@ -10742,25 +10742,6 @@
     "touch_id": "VV"
   },
   {
-    "id": 1331,
-    "leagueId": 1,
-    "date": "2026-12-15T21:56:55.451Z",
-    "type": "INJURY PICKUP",
-    "description": "WR - DeAndre Hopkins for injury to WR - Tee Higgins in week 13 for 1 weeks",
-    "fromTeam": "FA",
-    "toTeam": "Carolina",
-    "owner": "Pete Vuckovaz",
-    "status": "On Team",
-    "weekBack": 14,
-    "season": 2026,
-    "fee": 0,
-    "emailStatus": null,
-    "pickIds": null,
-    "conditionalDetails": null,
-    "touch_dt": "2026-12-15T21:56:55.426Z",
-    "touch_id": "VV"
-  },
-  {
     "id": 1344,
     "leagueId": 1,
     "date": "2026-12-26T19:09:19.221Z",
@@ -10780,22 +10761,22 @@
     "touch_id": "VV"
   },
   {
-    "id": 1332,
+    "id": 1331,
     "leagueId": 1,
-    "date": "2026-12-15T22:43:12.672Z",
+    "date": "2026-12-15T21:56:55.451Z",
     "type": "INJURY PICKUP",
-    "description": "TE/KR - Austin Hooper for injury to TE - Greg Dulcich in week 12 for 3 weeks",
+    "description": "WR - DeAndre Hopkins for injury to WR - Tee Higgins in week 13 for 1 weeks",
     "fromTeam": "FA",
-    "toTeam": "Crimson",
-    "owner": "Bob Glade",
-    "status": "On Team",
-    "weekBack": 15,
+    "toTeam": "Carolina",
+    "owner": "Pete Vuckovaz",
+    "status": "Done",
+    "weekBack": 14,
     "season": 2026,
     "fee": 0,
     "emailStatus": null,
     "pickIds": null,
     "conditionalDetails": null,
-    "touch_dt": "2026-12-15T22:43:12.626Z",
+    "touch_dt": "2026-12-15T21:56:55.426Z",
     "touch_id": "VV"
   },
   {
@@ -10818,6 +10799,25 @@
     "touch_id": "VV"
   },
   {
+    "id": 1332,
+    "leagueId": 1,
+    "date": "2026-12-15T22:43:12.672Z",
+    "type": "INJURY PICKUP",
+    "description": "TE/KR - Austin Hooper for injury to TE - Greg Dulcich in week 12 for 3 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Crimson",
+    "owner": "Bob Glade",
+    "status": "Done",
+    "weekBack": 15,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-15T22:43:12.626Z",
+    "touch_id": "VV"
+  },
+  {
     "id": 1333,
     "leagueId": 1,
     "date": "2026-12-15T22:46:43.689Z",
@@ -10837,25 +10837,6 @@
     "touch_id": "VV"
   },
   {
-    "id": 1334,
-    "leagueId": 1,
-    "date": "2026-12-15T22:48:39.953Z",
-    "type": "INJURY PICKUP",
-    "description": "DT - Jerry Tillery for injury to DT - Tim Settle Jr. in week 12 for 3 weeks",
-    "fromTeam": "FA",
-    "toTeam": "Crimson",
-    "owner": "Bob Glade",
-    "status": "On Team",
-    "weekBack": 15,
-    "season": 2026,
-    "fee": 0,
-    "emailStatus": null,
-    "pickIds": null,
-    "conditionalDetails": null,
-    "touch_dt": "2026-12-15T22:48:39.937Z",
-    "touch_id": "VV"
-  },
-  {
     "id": 1346,
     "leagueId": 1,
     "date": "2026-12-30T14:44:55.004Z",
@@ -10872,6 +10853,25 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2026-12-30T14:44:54.963Z",
+    "touch_id": "VV"
+  },
+  {
+    "id": 1334,
+    "leagueId": 1,
+    "date": "2026-12-15T22:48:39.953Z",
+    "type": "INJURY PICKUP",
+    "description": "DT - Jerry Tillery for injury to DT - Tim Settle Jr. in week 12 for 3 weeks",
+    "fromTeam": "FA",
+    "toTeam": "Crimson",
+    "owner": "Bob Glade",
+    "status": "Done",
+    "weekBack": 15,
+    "season": 2026,
+    "fee": 0,
+    "emailStatus": null,
+    "pickIds": null,
+    "conditionalDetails": null,
+    "touch_dt": "2026-12-15T22:48:39.937Z",
     "touch_id": "VV"
   },
   {
@@ -10997,7 +10997,7 @@
     "fromTeam": "Crimson",
     "toTeam": "FA",
     "owner": "Bob Glade",
-    "status": "Pending",
+    "status": "Done",
     "weekBack": null,
     "season": 2026,
     "fee": 0,
@@ -11005,7 +11005,7 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2027-01-01T02:31:35.178Z",
-    "touch_id": "Bob Glade"
+    "touch_id": "VV"
   },
   {
     "id": 1352,
@@ -11016,7 +11016,7 @@
     "fromTeam": "Crimson",
     "toTeam": "FA",
     "owner": "Bob Glade",
-    "status": "Pending",
+    "status": "Done",
     "weekBack": null,
     "season": 2026,
     "fee": 0,
@@ -11024,7 +11024,7 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2027-01-01T02:31:57.738Z",
-    "touch_id": "Bob Glade"
+    "touch_id": "VV"
   },
   {
     "id": 1235,
@@ -12707,7 +12707,7 @@
     "fromTeam": "Carolina",
     "toTeam": "FA",
     "owner": "Pete Vuckovaz",
-    "status": "Pending",
+    "status": "Done",
     "weekBack": null,
     "season": 2026,
     "fee": 0,
@@ -12715,6 +12715,6 @@
     "pickIds": null,
     "conditionalDetails": null,
     "touch_dt": "2027-01-01T02:41:42.138Z",
-    "touch_id": "Pete Vuckovaz"
+    "touch_id": "VV"
   }
 ]
